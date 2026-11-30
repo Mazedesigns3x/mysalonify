@@ -1,13 +1,23 @@
-node_modules
+# Dependencies
+node_modules/
+
+# Next.js
 .next/
 out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets & Environment (NIEMALS ins Repo committen!)
 .env
 .env.*
+!.env.example
 *.local
 *.pem
 *.key
+secrets/
+
+# Logs & OS
 *.log
-*.tsbuildinfo
-next-env.d.ts
 .DS_Store
 Thumbs.db

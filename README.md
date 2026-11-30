@@ -1,25 +1,56 @@
-# MySalonify — private Team-Arbeitskopie
+# MySalonify.de — Saubere Unified Next.js App (Hauptseite + alle 5 Live-Demos)
 
-Dieses Repo enthält den freigegebenen MySalonify-Stand und fünf Framer-basierte Designvorlagen. Es ist kein Deployment. Inhalte und Vorlagen nicht öffentlich weitergeben; die jeweiligen Nutzungsrechte und Hinweise gelten weiter. Die mitgelieferte MIT-Lizenz in den einzelnen Projekten bezieht sich auf das technische Scaffold, nicht pauschal auf heruntergeladene Designs oder Medien.
+100 % eigener, rechtssicherer Next.js-16-Code (Tailwind CSS v4, TypeScript) — **0 Framer-Mirrors, 0 gescrapte Bilder, 0 npm-Schwachstellen**.
+
+## Enthaltene Routen (ein einziges Deployment!)
+
+- `/` — MySalonify.de Hauptseite (datengetrieben über `src/data/mysalonify_copy_data.json`)
+- `/demos/atelier-barbers` — Dark & Gold Premium-Barbershop (*Klinge & Kontur*)
+- `/demos/scissor` — Warm & Creme Friseur & Balayage (*Atelier Glanz*, inkl. Vorher/Nachher-Slider)
+- `/demos/strop` — Dark Editorial Urban-Barbershop (*Schnittwerk Nord*, inkl. Berlin Live-Status)
+- `/demos/ace-barbers` — Klassischer Gentlemen's Barbershop (*Herrenzimmer 1924*)
+- `/demos/silenus` — Moderner Warm-Braun Grooming- & Bart-Salon (*Bartsache Studio*)
+- `/impressum`, `/datenschutz`, `/agb` — Rechtstext-Entwürfe mit gelb markierten `[PLATZHALTER]`-Hinweisen
+- `/api/contact` — Kontaktformular (Resend API + Honeypot + Rate-Limit + sicherer Preview-Fallback)
+
+Alle `/demos/*`-Routen senden automatisch `X-Robots-Tag: noindex, nofollow`.
 
 ## Lokal starten
 
-GitHub-Zugang für dieses private Repo und Node.js 24 oder neuer sind nötig. Im geklonten Ordner:
-
-```sh
-node preview.mjs install
-node preview.mjs build
-node preview.mjs
+```bash
+npm install
+npm run dev
 ```
 
-Beim nächsten Start genügt `node preview.mjs`, außer der Quellcode oder die Abhängigkeiten wurden geändert. Links: [Startseite](http://localhost:3189/) und [Projektübersicht](http://localhost:3189/projekte). Alle sechs Server lauschen nur auf `127.0.0.1`. Falls schon MySalonify-Vorschauen auf diesen Ports laufen, beendet zuerst eure alte Vorschau. `Ctrl+C` beendet den gemeinsamen Start.
+Qualitäts-Check vor jedem Push:
 
-## Ordner
+```bash
+npm run check
+npm audit
+```
 
-- `site/`: der lokal freigegebene Stand (`f3ab81e` vor dem Import); Seiten in `site/content/pages/`, Bilddateien der Projektübersicht in `site/public/project-previews/`.
-- `templates/<name>/de/`: deutsche Startseite wie in der Projektübersicht, als Designvorschau ohne echte Buchung. Ports: Strop 3195, Ace Barbers 3196, Scissor 3197, Silenus 3198, Atelier Barbers 3199.
-- `templates/<name>/original/`: vollständige lokale Ausgangskopie als Referenz, nicht Teil des Vorschau-Starts. Änderungen in einer separaten Arbeitskopie oder in `de/` vornehmen.
+## Bilder über Pixabay & Pexels ziehen (`scripts/fetch-media.mjs`)
 
-## Zusammenarbeit
+1. Keys in `.env.local` (niemals committen!) oder als ENV-Variablen setzen:
+   ```bash
+   PIXABAY_API_KEY=...
+   PEXELS_API_KEY=...
+   ```
+2. Skript starten:
+   ```bash
+   npm run fetch-media
+   ```
+   - Lädt lizenzsichere Bilder für alle 25 Bildslots nach `public/images/<slot>.jpg`
+   - Aktualisiert automatisch `src/data/media-manifest.json`
+   - Erzeugt `MEDIA_CREDITS.json` (vollständiger Quellen- & Lizenznachweis je Bild)
 
-Von `main` aus mit einem eigenen Branch arbeiten und Änderungen per Pull Request vorschlagen. Keine Zugangsdaten, Kundendaten oder lokalen Dumps ins Repo legen. Agenten brauchen bereits berechtigte GitHub-Anmeldedaten; Repo-URL oder ein lokaler Port vergeben keine Zugriffsrechte. Kein GitHub Pages- oder Hosting-Setup enthalten.
+## Finale Copy von Mira einhängen
+
+```bash
+npm run import-copy -- "C:\pfad\zu\mysalonify_copy_data.json"
+npm run build
+```
+
+## Neues gemeinsames Vercel-Konto (Mazen & Maho)
+
+Siehe **[VERCEL_SETUP_5_SCHRITTE.md](./VERCEL_SETUP_5_SCHRITTE.md)**.

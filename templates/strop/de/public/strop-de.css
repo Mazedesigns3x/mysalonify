@@ -1,2 +1,0 @@
-[data-framer-name^="Buy Template"], #__framer-badge-container, #__framer-badge { display: none !important; }
-html body::after {content:"DESIGNVORSCHAU · KEINE ECHTE BUCHUNG";position:fixed;bottom:10px;right:10px;z-index:9999;max-width:calc(100vw - 20px);padding:6px 9px;border:1px solid #74624b;border-radius:4px;background:#1b1510;color:#f6eadb;font:700 10px/1.25 system-ui,sans-serif;letter-spacing:.06em;pointer-events:none;}

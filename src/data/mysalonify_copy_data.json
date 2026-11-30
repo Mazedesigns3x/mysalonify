@@ -1,0 +1,259 @@
+{
+  "brand": {
+    "name": "MySalonify",
+    "domain": "MySalonify.de",
+    "tagline": "Moderne Websites für Friseursalons, Barbershops & Beautystudios.",
+    "emailPlaceholder": "hallo@mysalonify.de",
+    "b2bNotice": "Angebot ausschließlich für gewerbliche Kunden (§ 14 BGB)."
+  },
+  "hero": {
+    "badge": "Speziell für Friseursalons & Barbershops im DACH-Raum",
+    "headline": "Ihre neue Salon-Website — modern, mobil-perfekt und in 3 Werktagen als Vorschau bereit.",
+    "subheadline": "Wählen Sie eine unserer 5 geprüften Salon-Vorlagen, senden Sie uns in 10 Minuten Ihre Preise, Fotos und Ihren bestehenden Buchungslink — wir bauen Ihre fertige Website ohne Agentur-Chaos und ohne Lock-in.",
+    "primaryCta": "Alle 5 Live-Demos ansehen",
+    "secondaryCta": "Unverbindlich anfragen",
+    "trustPoints": [
+      "Erste klickbare Vorschau in 3 Werktagen nach Material-Eingang",
+      "100 % Mobil-optimiert für Instagram- & Google-Besucher",
+      "Anbindung Ihres Buchungslinks (Treatwell, Planity, Shore, TIMIFY, WhatsApp)",
+      "Kein Lock-in: Ihre Domain bleibt immer Ihr Eigentum"
+    ]
+  },
+  "demosSection": {
+    "eyebrow": "5 Design-Vorlagen · 100 % sauberer eigener Code",
+    "title": "Klicken Sie sich live durch unsere 5 Salon-Stile",
+    "subtitle": "Jede Vorlage wird individuell auf Ihren Salon, Ihre Farben, Ihre Preisliste und Ihr Buchungssystem angepasst — schnell geladen, DSGVO-sauber und mobil einwandfrei bedienbar.",
+    "items": [
+      {
+        "slug": "atelier-barbers",
+        "href": "/demos/atelier-barbers",
+        "templateName": "Atelier Barbers",
+        "sampleBrand": "Klinge & Kontur",
+        "category": "Barbershop",
+        "styleTag": "Dark & Gold · Premium",
+        "imageSlot": "atelier-hero",
+        "summary": "Edler, kontrastreicher Premium-Barbershop in Tiefschwarz und gebürstetem Gold — ideal für gehobene Herrensalons.",
+        "highlights": [
+          "Markante Hero-Bühne & Signature-Leistungen",
+          "Übersichtliche mobile Preisliste",
+          "Team-Vorstellung & Buchungs-CTA"
+        ],
+        "accentClass": "from-amber-500/20 to-zinc-900"
+      },
+      {
+        "slug": "scissor",
+        "href": "/demos/scissor",
+        "templateName": "Scissor",
+        "sampleBrand": "Atelier Glanz",
+        "category": "Friseur & Balayage",
+        "styleTag": "Warm & Creme · Editorial",
+        "imageSlot": "scissor-hero",
+        "summary": "Helles, elegantes Friseur- & Colorations-Design in warmen Creme- und Sandtönen — inklusive interaktivem Vorher/Nachher-Slider.",
+        "highlights": [
+          "Interaktiver Vorher/Nachher-Vergleich für Balayage",
+          "Kategorisierte Leistungs- & Preisliste",
+          "Einladende, ruhige Damen-/Unisex-Ästhetik"
+        ],
+        "accentClass": "from-orange-200/40 to-stone-200"
+      },
+      {
+        "slug": "strop",
+        "href": "/demos/strop",
+        "templateName": "Strop",
+        "sampleBrand": "Schnittwerk Nord",
+        "category": "Barbershop",
+        "styleTag": "Dark Editorial · Urban",
+        "imageSlot": "strop-hero",
+        "summary": "Kompromisslos moderner Großstadt-Barbershop mit großer Editorial-Typografie, Lookbook-Raster und Live-Öffnungsstatus.",
+        "highlights": [
+          "Live-Öffnungsstatus (Europe/Berlin)",
+          "Starkes Lookbook & klare Tabellen-Preisliste",
+          "Gemacht für junge, urbane Lauf- & Stammkundschaft"
+        ],
+        "accentClass": "from-orange-600/25 to-zinc-950"
+      },
+      {
+        "slug": "ace-barbers",
+        "href": "/demos/ace-barbers",
+        "templateName": "Ace Barbers",
+        "sampleBrand": "Herrenzimmer 1924",
+        "category": "Barbershop",
+        "styleTag": "Leder & Tradition · Classic",
+        "imageSlot": "ace-hero",
+        "summary": "Klassisches Gentlemen's-Barbershop-Design in warmem Dunkelbraun, Leder-Akzenten und Messing — für traditionelle Handwerkskunst.",
+        "highlights": [
+          "Traditions-Story & klassisches Gentlemen's Menü",
+          "Meister-Profile mit Erfahrung & Spezialgebiet",
+          "Walk-in- & Termin-Hinweis klar getrennt"
+        ],
+        "accentClass": "from-amber-800/30 to-stone-950"
+      },
+      {
+        "slug": "silenus",
+        "href": "/demos/silenus",
+        "templateName": "Silenus",
+        "sampleBrand": "Bartsache Studio",
+        "category": "Grooming",
+        "styleTag": "Warm-Braun · Minimalistisch",
+        "imageSlot": "silenus-hero",
+        "summary": "Ruhiger, minimalistischer Grooming- & Bart-Salon mit warmen Erdtönen, großzügigem Weißraum und fokussierten Pflege-Ritualen.",
+        "highlights": [
+          "Klare Ritual-Pakete für Haar & Bart",
+          "Minimalistische Zwei-Spalten-Preistafel",
+          "Entspannte Boutique-Atmosphäre auf jedem Display"
+        ],
+        "accentClass": "from-amber-900/25 to-stone-900"
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Transparente B2B-Preise ohne versteckte Kosten",
+    "title": "Klare Pakete für Ihren Salon-Start",
+    "subtitle": "Keine fünfstelligen Agentur-Rechnungen. Wählen Sie zwischen dem günstigen Kombi-Preis mit Pflege-Abo oder dem freien Einzelkauf — alle Preise gemäß § 19 UStG (Kleinunternehmer-Regelung, keine USt.-Ausweisung).",
+    "setupPlans": [
+      {
+        "id": "kombi",
+        "name": "Website Salon-Start (Kombi)",
+        "badge": "Empfohlen · Pilot-Preis",
+        "price": "399 €",
+        "priceNote": "einmalig (in Verbindung mit 12-Monats-Pflege-Abo)",
+        "paymentSplit": "Zahlung in 2 fairen Raten: 50 % bei Start, 50 % erst vor Livegang.",
+        "highlighted": true,
+        "features": [
+          "1 Design-Vorlage nach Wahl aus unseren 5 geprüften Salon-Stilen",
+          "Individuelle Anpassung auf Ihren Salon (bis 7 Abschnitte, Deutsch, 1 Standort)",
+          "Einbindung Ihres Buchungslinks (Treatwell, Planity, Shore, TIMIFY, WhatsApp)",
+          "Technische Basis-SEO, mobile Perfektion & lokale DSGVO-Schriften",
+          "1 gebündelte Korrekturrunde + kurzes Übergabe-Erklärvideo",
+          "Erste klickbare Vorschau in 3 Werktagen nach Material-Eingang"
+        ],
+        "ctaLabel": "Kombi-Paket anfragen"
+      },
+      {
+        "id": "einzelkauf",
+        "name": "Website Einzelkauf (Ohne Abo)",
+        "badge": "Volle Unabhängigkeit",
+        "price": "699 €",
+        "priceNote": "einmalig · kein laufendes Abo",
+        "paymentSplit": "Zahlung in 2 Raten: 50 % bei Start, 50 % vor Übergabe/Livegang.",
+        "highlighted": false,
+        "features": [
+          "Identischer kompletter Website-Umfang wie im Kombi-Paket",
+          "Übergabe als fertiges statisches Website-Paket oder einmalige Einrichtung auf Ihrem Hosting",
+          "Keine monatliche Bindung an MySalonify",
+          "Spätere Einzeländerungen flexibel buchbar (39 € je 30-Min.-Slot)",
+          "100 % Domain-Eigentum & kein Vendor-Lock-in"
+        ],
+        "ctaLabel": "Einzelkauf anfragen"
+      }
+    ],
+    "carePlansTitle": "Pflege- & Betreuungs-Abos (zum 399 € Kombi-Preis)",
+    "carePlansSubtitle": "12 Monate Mindestlaufzeit ab Livegang, danach monatlich mit 30 Tagen Frist zum Monatsende kündbar. Nach Vertragsende erhalten Sie auf Wunsch kostenfrei Ihren Website-Export.",
+    "carePlans": [
+      {
+        "id": "basic",
+        "name": "Basic",
+        "price": "29 €",
+        "period": "/ Monat",
+        "promo": "Ab Monat 1",
+        "highlighted": false,
+        "description": "Rundum-sorglos Technikbetrieb für Salons mit seltenen Preisänderungen.",
+        "features": [
+          "Technisches Hosting, SSL-Zertifikat & automatische Backups",
+          "Laufende technische Wartung & Sicherheitsupdates",
+          "Kostenfreie Behebung eigener technischer Fehler (Reaktion: 2 Werktage)",
+          "Inhaltsänderungen bei Bedarf einzeln buchbar (39 € / 30 Min.)"
+        ]
+      },
+      {
+        "id": "premium",
+        "name": "Premium",
+        "price": "49 €",
+        "period": "/ Monat",
+        "promo": "Monate 1–3 kostenfrei im 12-Monats-Abo (Zahlung ab Monat 4)",
+        "highlighted": true,
+        "description": "Unser Standard für aktive Salons, die Preise, Zeiten oder Aktionen laufend aktuell halten.",
+        "features": [
+          "Alle technischen Leistungen aus Basic enthalten",
+          "Monatlicher Funktions- & Basis-SEO-Check",
+          "1 gebündelte kleine Inhaltsänderung pro Monat (bis 15 Min.: Preise, Zeiten, Fotos, Banner)",
+          "Direkter Kontakt per E-Mail oder WhatsApp (Mo–Fr)"
+        ]
+      },
+      {
+        "id": "vip",
+        "name": "Business VIP",
+        "price": "149 €",
+        "period": "/ Monat",
+        "promo": "Phase 2 · Warteliste ab Kunde #6",
+        "highlighted": false,
+        "description": "Für wachsende Studios mit regelmäßigem Bedarf und Zusatzmodulen.",
+        "features": [
+          "Alle Leistungen aus Premium enthalten",
+          "Priorisierter Support (Reaktionszeit 1 Werktag, Mo–Fr)",
+          "Änderungskontingent bis 2 Stunden / Monat",
+          "1 definiertes Zusatzmodul (z. B. Buchungs- oder Social-Media-Integration)"
+        ]
+      }
+    ],
+    "transparencyNote": "Nicht enthalten sind externe Drittanbieterkosten (eigene Domain-Gebühren, externe Buchungssoftware wie Treatwell/Planity/Shore, Werbebudget). Keine 24/7-Notdienste, keine unverbindlichen Ranking-Garantien — dafür ehrliche, saubere Technik."
+  },
+  "process": {
+    "eyebrow": "In 3 klaren Schritten online",
+    "title": "So schnell geht Ihr Salon live",
+    "subtitle": "Unser 2-Phasen-Ablauf spart Ihnen Zeit am Stuhl — kein stundenlanges Technik-Gerede.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Vorlage wählen & Start sichern",
+        "description": "Sie suchen sich eines der 5 Designs aus und wählen Kombi-Paket (399 €) oder Einzelkauf (699 €). Mit der 50-%-Anzahlung reservieren Sie Ihren festen Bau-Slot."
+      },
+      {
+        "number": "02",
+        "title": "10-Minuten-Onboarding",
+        "description": "Sie senden uns über unseren kompakten Fragebogen (per WhatsApp oder E-Mail) Ihre Preisliste, Öffnungszeiten, Fotos, Ihr Logo, Ihren Buchungslink und Ihre Impressumsdaten."
+      },
+      {
+        "number": "03",
+        "title": "Vorschau in 3 Werktagen & Livegang",
+        "description": "Spätestens 3 Werktage nach komplettem Material-Eingang erhalten Sie Ihre klickbare Vorschau. Nach Ihrer gebündelten Korrekturrunde und der zweiten Rate gehen wir auf Ihrer Domain live."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Häufige Fragen",
+    "title": "Ehrliche Antworten vor dem Start",
+    "items": [
+      {
+        "question": "Bleibt meine Domain wirklich mein Eigentum?",
+        "answer": "Ja, zu 100 %. Ihre Domain läuft auf Ihren Namen bzw. Ihr Unternehmen. Wir unterstützen auf Wunsch bei der technischen DNS-Verknüpfung — aber Sie behalten jederzeit die volle Kontrolle."
+      },
+      {
+        "question": "Kann mein bestehendes Buchungssystem (Treatwell, Planity, Shore, TIMIFY) eingebunden werden?",
+        "answer": "Ja. Wir binden Ihren bestehenden Buchungslink oder Ihr offizielles Buchungs-Widget prominent auf allen Buttons der Website ein. Wenn Sie Termine lieber über WhatsApp oder Telefon annehmen, richten wir genau das sauber ein."
+      },
+      {
+        "question": "Wie funktioniert die 3-Werktage-Vorschau genau?",
+        "answer": "Die 3 Werktage (Mo–Fr) starten, sobald drei Dinge komplett bei uns sind: die 50-%-Anzahlung, Ihre gewählte Design-Vorlage und die ausgefüllten Pflichtangaben aus dem 10-Minuten-Onboarding (Preise, Zeiten, Buchungslink, Fotos, Rechtstext-Angaben)."
+      },
+      {
+        "question": "Sind Impressum und Datenschutzerklärung rechtssicher?",
+        "answer": "Technisch liefern wir Ihre Website sauber mit lokalen Schriften (kein Google-Fonts-CDN) und ohne unnötige Werbe-Tracker aus. Die konkreten rechtlichen Angaben (Impressum & Datenschutzerklärung für Ihren Salon inkl. Ihres Buchungsanbieters) liefern und prüfen Sie selbst oder mit Ihrem Rechtsbeistand — wir binden sie sauber für Sie ein."
+      },
+      {
+        "question": "Was passiert, wenn ich mein Pflege-Abo irgendwann kündige?",
+        "answer": "Kein Lock-in: Nach Ablauf der 12 Monate Mindestlaufzeit können Sie monatlich mit 30 Tagen Frist kündigen. Auf Wunsch erhalten Sie einmalig kostenfrei den fertigen statischen Export Ihrer Website (HTML/CSS/JS/Bilder) zum Weiterbetrieb auf jedem eigenen Hosting."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Kostenlose Ersteinschätzung",
+    "title": "Bereit für eine Website, die zu Ihrem Salon passt?",
+    "subtitle": "Schreiben Sie uns kurz Ihren Salonnamen und welches der 5 Designs Ihnen gefällt. Wir melden uns werktags innerhalb von 24 Stunden — ohne Verkaufsdruck.",
+    "directPoints": [
+      "Antwort innerhalb von 1 Werktag (Mo–Fr)",
+      "Wahlweise Rückmeldung per E-Mail oder WhatsApp",
+      "Transparente Konditionen vor jedem Schritt"
+    ]
+  }
+}
