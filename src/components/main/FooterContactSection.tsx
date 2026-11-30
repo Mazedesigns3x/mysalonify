@@ -18,7 +18,7 @@ export function FooterContactSection({
       className="mx-auto max-w-[1440px] px-5 pt-[70px] pb-[50px] lg:px-10 lg:pt-[100px] lg:pb-[65px]"
     >
       <div className="mx-auto flex max-w-[1360px] flex-col gap-[36px] lg:gap-[40px]">
-        {/* Top Row: Giant Display CTA Left + Glass Form Container Right (matches 81ed1df Logo And Form) */}
+        {/* Top Row: Giant Display CTA Left + Glass Form Container Right */}
         <div className="grid grid-cols-1 items-start gap-[30px] lg:grid-cols-[0.95fr_1.05fr]">
           <div className="flex flex-col justify-center lg:pt-8">
             <span className="w-fit rounded-[39px] bg-white/10 px-3 py-[3px] text-[11px] leading-[22px] font-bold tracking-[0.04em] text-[#ADFFFF] uppercase">
@@ -32,7 +32,7 @@ export function FooterContactSection({
               {contact.headline}
             </p>
             <p className="mt-3 max-w-[500px] text-[16px] leading-[24px] text-white/65">
-              {contact.subline}
+              Schreiben Sie uns kurz, welches Design Ihnen gefällt – wir melden uns persönlich innerhalb eines Werktags.
             </p>
           </div>
 
@@ -44,7 +44,7 @@ export function FooterContactSection({
           </div>
         </div>
 
-        {/* Details Card (exact 81ed1df Footer Card bg:rgba(255,255,255,0.05) r:30px) */}
+        {/* Details Card */}
         <div className="grid grid-cols-1 gap-8 rounded-[30px] border border-white/[0.06] bg-white/5 p-5 sm:p-[24px_30px] lg:grid-cols-[1.05fr_1fr] lg:items-center">
           {/* 3 Stacked Contact Info Pills */}
           <div className="flex flex-col gap-[10px]">
@@ -85,16 +85,16 @@ export function FooterContactSection({
               <MapPin className="h-6 w-6 shrink-0 text-[#ADFFFF]" strokeWidth={1.7} />
               <div>
                 <p className="text-[11px] font-bold tracking-[0.06em] text-white/45 uppercase">
-                  Region
+                  Für wen wir arbeiten
                 </p>
                 <p className="text-[16px] leading-[24px] text-white">
-                  Für Friseursalons &amp; Barbershops im gesamten DACH-Raum
+                  Für Friseursalons, Barbershops &amp; Beauty-Studios
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Right Link Columns: Menü + 5 Live-Demos + Rechtliches */}
+          {/* Right Link Columns: Menü + 5 Designs + Rechtliches */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:pl-6">
             <div className="flex flex-col gap-3">
               <p className="font-[family-name:var(--font-unbounded)] text-[14px] leading-[20px] font-medium text-[#ADFFFF]">
@@ -108,7 +108,7 @@ export function FooterContactSection({
                 </li>
                 <li>
                   <Link href="/#demos" className="transition hover:text-[#ADFFFF]">
-                    Demo-Vorlagen
+                    Designs
                   </Link>
                 </li>
                 <li>
@@ -136,7 +136,7 @@ export function FooterContactSection({
 
             <div className="flex flex-col gap-3">
               <p className="font-[family-name:var(--font-unbounded)] text-[14px] leading-[20px] font-medium text-[#ADFFFF]">
-                5 Live-Demos
+                5 Designs
               </p>
               <ul className="space-y-2.5 text-[15px] text-white/80">
                 {allDemos.map((demo) => (
@@ -172,10 +172,9 @@ export function FooterContactSection({
           </div>
         </div>
 
-        {/* Bottom Bar (matches 81ed1df Bottom Bar — zero Framer links/badges!) */}
+        {/* Bottom Bar */}
         <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-between gap-3 pt-2 text-center text-[13px] text-white/55 sm:flex-row sm:text-left">
           <p className="font-medium text-[#ADFFFF]">{footer.copyright}</p>
-          <p className="max-w-[540px] text-[12px] text-white/50">{footer.note}</p>
         </div>
       </div>
     </footer>
