@@ -1,59 +1,85 @@
 import Link from "next/link";
 import { ArrowUpRight, CalendarCheck2, Palette, Smartphone, Zap } from "lucide-react";
-import { mainSiteCopy } from "@/data/content";
 import { Reveal } from "./Reveal";
 import { AccentPillButton, SectionHeading } from "./UiPrimitives";
 
-const PILLAR_ICONS = [Palette, Smartphone, CalendarCheck2, Zap];
+const SOLUTION_PILLARS = [
+  {
+    icon: Palette,
+    title: "Design auf Salon-Niveau",
+    description:
+      "5 Designs speziell für Barbershops, Friseure und Beauty-Studios – abgestimmt auf Ihre Farben, Bilder und Preise.",
+    href: "#demos",
+  },
+  {
+    icon: Smartphone,
+    title: "Perfekt fürs Handy gebaut",
+    description:
+      "Klare Preisliste, schnelle Ladezeit, Öffnungszeiten, Anfahrt und ein unübersehbarer Termin-Button.",
+    href: "#kontakt",
+  },
+  {
+    icon: CalendarCheck2,
+    title: "Ihr Buchungssystem bleibt drin",
+    description:
+      "Treatwell, Planity, Shore, TIMIFY oder studiolution – wir binden Ihren bestehenden Buchungslink direkt ein.",
+    href: "#kontakt",
+  },
+  {
+    icon: Zap,
+    title: "In 3 Werktagen auf Ihrem Handy",
+    description:
+      "Kurzer WhatsApp-Fragebogen, Fotos schicken – nach 3 Werktagen prüfen Sie Ihre fertige Vorschau.",
+    href: "#ablauf",
+  },
+];
 
 export function SolutionServicesSection() {
-  const { solution } = mainSiteCopy;
-
   return (
     <section
       id="loesung"
-      className="mx-auto max-w-[1440px] px-5 py-[50px] lg:px-10 lg:pt-[120px] lg:pb-[100px]"
+      className="mx-auto max-w-[1440px] px-5 py-[50px] lg:px-10 lg:pt-[110px] lg:pb-[100px]"
     >
-      <div className="mx-auto flex max-w-[1360px] flex-col gap-[48px] lg:gap-[60px]">
-        {/* Top Row: Left 2-Lines Heading + Right AccentPillButton */}
+      <div className="mx-auto flex max-w-[1360px] flex-col gap-[44px] lg:gap-[56px]">
+        {/* Top Row: Left Heading + Right AccentPillButton */}
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
-            eyebrow={solution.eyebrow}
-            title={solution.headline}
-            subline={solution.subline}
+            eyebrow="Unsere Lösung"
+            title="Ihre neue Salon-Website – schnell, mobil-perfekt und klar."
+            subline="Design wählen, Infos per WhatsApp schicken, nach 3 Werktagen auf dem Handy prüfen."
             align="left"
-            className="max-w-[920px]"
+            className="max-w-[860px]"
           />
           <AccentPillButton
             href="#demos"
-            label="Alle 5 Demos ansehen"
+            label="Alle 5 Designs ansehen"
             className="shrink-0"
           />
         </div>
 
-        {/* 2x2 Elevated Card Grid (exact 81ed1df Section - Services bg:#1F1D1D r:30px p:20px gap:10px) */}
+        {/* 2x2 Elevated Card Grid */}
         <div className="grid grid-cols-1 gap-[10px] md:grid-cols-2">
-          {solution.pillars.map((pillar, idx) => {
-            const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
+          {SOLUTION_PILLARS.map((pillar, idx) => {
+            const Icon = pillar.icon;
             return (
               <Reveal key={pillar.title} delayMs={idx * 60}>
                 <Link
-                  href={idx === 0 ? "#demos" : idx === 3 ? "#ablauf" : "#kontakt"}
-                  className="group flex h-full min-h-[240px] flex-col justify-between rounded-[26px] border border-white/[0.05] bg-[#1F1D1D] p-5 transition-all duration-300 hover:border-[#ADFFFF]/35 hover:bg-[#252222] sm:min-h-[320px] sm:rounded-[30px] sm:p-7"
+                  href={pillar.href}
+                  className="group flex h-full min-h-[220px] flex-col justify-between rounded-[26px] border border-white/[0.05] bg-[#1F1D1D] p-5 transition-all duration-300 hover:border-[#ADFFFF]/35 hover:bg-[#252222] sm:min-h-[270px] sm:rounded-[30px] sm:p-7"
                 >
-                  <div className="flex flex-col gap-5">
-                    <div className="flex h-[56px] w-[56px] items-center justify-center rounded-[20px] bg-white/5 text-[#ADFFFF] transition-colors duration-300 group-hover:bg-[#ADFFFF] group-hover:text-[#0A0A0A]">
+                  <div className="flex flex-col gap-4">
+                    <div className="flex h-[54px] w-[54px] items-center justify-center rounded-[18px] bg-white/5 text-[#ADFFFF] transition-colors duration-300 group-hover:bg-[#ADFFFF] group-hover:text-[#0A0A0A]">
                       <Icon className="h-6 w-6" strokeWidth={1.8} />
                     </div>
                     <h3 className="font-[family-name:var(--font-unbounded)] text-[20px] leading-[26px] font-normal tracking-[-0.1px] text-white">
                       {pillar.title}
                     </h3>
-                    <p className="max-w-[560px] text-[15px] leading-[24px] font-normal text-white/60 sm:text-[16px]">
+                    <p className="max-w-[540px] text-[15px] leading-[23px] font-normal text-white/65">
                       {pillar.description}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center gap-3 pt-2">
+                  <div className="mt-5 flex items-center gap-3 pt-2">
                     <span className="font-[family-name:var(--font-unbounded)] text-[12px] leading-[24px] font-normal tracking-[-0.1px] text-white uppercase transition-colors group-hover:text-[#ADFFFF]">
                       Mehr erfahren
                     </span>

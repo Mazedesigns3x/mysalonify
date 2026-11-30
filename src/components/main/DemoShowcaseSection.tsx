@@ -22,7 +22,7 @@ function DemoProjectCard({
   return (
     <Reveal delayMs={index * 70}>
       <article className="group flex flex-col gap-[10px]">
-        {/* Large Rounded Image Container (matches 81ed1df Project Slide 665x665 r:30px + grayscale->color hover) */}
+        {/* Large Rounded Website Preview Container */}
         <Link
           href={`/demos/${demo.id}`}
           className="relative block aspect-[16/10] w-full overflow-hidden rounded-[26px] bg-[#141414] sm:aspect-[16/12] lg:rounded-[30px]"
@@ -32,15 +32,15 @@ function DemoProjectCard({
             src={slot.src || `/images/d${index + 1}-hero.jpg`}
             alt={slot.alt}
             loading="lazy"
-            className="h-full w-full object-cover grayscale-[0.55] brightness-90 transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0 group-hover:brightness-100"
+            className="h-full w-full object-cover grayscale-[0.45] brightness-95 transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0 group-hover:brightness-100"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/75 via-transparent to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/70 via-transparent to-transparent"
           />
           <div className="absolute top-5 left-5 flex items-center gap-2">
             <span className="rounded-[39px] bg-[#0A0A0A]/80 px-3 py-1 text-[11px] font-bold tracking-[0.06em] text-[#ADFFFF] uppercase backdrop-blur-md">
-              Designvorschau {num}
+              Design {num}
             </span>
             <span className="rounded-[39px] bg-white/15 px-3 py-1 text-[11px] font-bold tracking-[0.04em] text-white uppercase backdrop-blur-md">
               {demo.templateBase}
@@ -51,18 +51,15 @@ function DemoProjectCard({
           </div>
         </Link>
 
-        {/* Glass Content Box (matches 81ed1df rgba(255,255,255,0.05) r:30px p:20px) */}
-        <div className="flex flex-col justify-between gap-6 rounded-[30px] border border-white/[0.06] bg-white/5 p-5 transition-colors duration-300 group-hover:border-[#ADFFFF]/30 sm:p-6">
-          <div className="flex flex-col gap-2.5">
+        {/* Glass Content Box — kompakt: Überschrift, Ideal für, Highlights */}
+        <div className="flex flex-col justify-between gap-5 rounded-[30px] border border-white/[0.06] bg-white/5 p-5 transition-colors duration-300 group-hover:border-[#ADFFFF]/30 sm:p-6">
+          <div className="flex flex-col gap-2">
             <span className="w-fit rounded-[39px] bg-white/10 px-3 py-[3px] text-[11px] leading-[22px] font-bold tracking-[0.04em] text-[#ADFFFF] uppercase">
               {demo.style}
             </span>
             <h3 className="font-[family-name:var(--font-unbounded)] text-[20px] leading-[26px] font-normal tracking-[-0.1px] text-white">
               {demo.demoBrandName}
             </h3>
-            <p className="text-[15px] leading-[24px] font-normal text-white/75">
-              {demo.shortDescription}
-            </p>
           </div>
 
           {/* 2-Column Details Row */}
@@ -99,7 +96,7 @@ function DemoProjectCard({
               href={`/demos/${demo.id}`}
               className="inline-flex h-[42px] items-center gap-2 rounded-[30px] bg-[#ADFFFF] px-5 font-[family-name:var(--font-unbounded)] text-[11px] font-normal tracking-[-0.1px] text-[#0A0A0A] uppercase transition hover:bg-[#c9ffff]"
             >
-              <span>{mainSiteCopy.demoShowcase.cardCta}</span>
+              <span>Vorschau ansehen</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <Link
@@ -107,7 +104,7 @@ function DemoProjectCard({
               prefetch={false}
               className="inline-flex h-[42px] items-center rounded-[30px] border border-white/15 bg-white/5 px-5 font-[family-name:var(--font-unbounded)] text-[11px] font-normal tracking-[-0.1px] text-white uppercase transition hover:border-[#ADFFFF]/60 hover:text-[#ADFFFF]"
             >
-              {mainSiteCopy.demoShowcase.selectCta}
+              Dieses Design wählen
             </Link>
           </div>
         </div>
@@ -118,7 +115,6 @@ function DemoProjectCard({
 
 export function DemoShowcaseSection() {
   const { demoShowcase } = mainSiteCopy;
-  // Staggered 2-column distribution (3 left, 2 right with 150px top offset just like 81ed1df!)
   const leftDemos = [
     { demo: demoShowcase.demos[0], idx: 0 },
     { demo: demoShowcase.demos[2], idx: 2 },
@@ -133,17 +129,17 @@ export function DemoShowcaseSection() {
   return (
     <section
       id="demos"
-      className="mx-auto max-w-[1440px] px-5 py-[50px] lg:px-10 lg:pt-[100px] lg:pb-[140px]"
+      className="mx-auto max-w-[1440px] px-5 pt-[24px] pb-[56px] lg:px-10 lg:pt-[40px] lg:pb-[120px]"
     >
-      <div className="flex flex-col items-center gap-[50px] lg:gap-[60px]">
+      <div className="flex flex-col items-center gap-[44px] lg:gap-[56px]">
         <SectionHeading
-          eyebrow={demoShowcase.eyebrow}
-          title={demoShowcase.headline}
-          subline={demoShowcase.subline}
+          eyebrow="Unsere Salon-Designs"
+          title="So kann Ihr Salon online aussehen."
+          subline="Wählen Sie Ihren Stil – Farben, Texte, Preise, Bilder und Ihren Buchungslink passen wir komplett auf Ihren Salon an."
           align="center"
         />
 
-        {/* Staggered 2-Column Projects Grid (matches 81ed1df 665px / 665px gap:30px + right pt:150px) */}
+        {/* Staggered 2-Column Projects Grid */}
         <div className="grid w-full max-w-[1360px] grid-cols-1 items-start gap-[30px] lg:grid-cols-2">
           <div className="flex flex-col gap-[40px]">
             {leftDemos.map(({ demo, idx }) => (
@@ -151,29 +147,29 @@ export function DemoShowcaseSection() {
             ))}
           </div>
 
-          <div className="flex flex-col gap-[40px] lg:pt-[150px]">
+          <div className="flex flex-col gap-[40px] lg:pt-[140px]">
             {rightDemos.map(({ demo, idx }) => (
               <DemoProjectCard key={demo.id} demo={demo} index={idx} />
             ))}
 
-            {/* Clean editorial balance card in right column under Demo 4 */}
+            {/* Compact balance card in right column under Design 4 */}
             <Reveal delayMs={220}>
-              <div className="flex flex-col justify-between gap-6 rounded-[30px] border border-[#ADFFFF]/25 bg-gradient-to-br from-[#ADFFFF]/15 via-white/5 to-white/[0.02] p-7 sm:p-8">
-                <div className="space-y-3">
+              <div className="flex flex-col justify-between gap-5 rounded-[30px] border border-[#ADFFFF]/25 bg-gradient-to-br from-[#ADFFFF]/15 via-white/5 to-white/[0.02] p-7 sm:p-8">
+                <div className="space-y-2.5">
                   <span className="inline-flex rounded-[39px] bg-[#ADFFFF] px-3 py-1 text-[11px] font-bold tracking-[0.04em] text-[#0A0A0A] uppercase">
-                    100 % auf Ihren Salon angepasst
+                    Individuell für Ihren Salon
                   </span>
                   <h3 className="font-[family-name:var(--font-unbounded)] text-[22px] leading-[28px] font-normal tracking-[-0.5px] text-white">
-                    Noch unsicher, welche Stilrichtung passt?
+                    Noch unsicher, welcher Stil passt?
                   </h3>
-                  <p className="text-[15px] leading-[24px] text-white/75">
-                    {demoShowcase.disclaimer}
+                  <p className="text-[15px] leading-[23px] text-white/75">
+                    Wir empfehlen Ihnen in 2 Minuten das passende Design für Ihren Laden.
                   </p>
                 </div>
                 <div>
                   <AccentPillButton
                     href="#kontakt"
-                    label="Kurze Stil-Empfehlung anfragen"
+                    label="Kurze Stil-Empfehlung"
                     size="sm"
                   />
                 </div>
@@ -182,7 +178,7 @@ export function DemoShowcaseSection() {
           </div>
         </div>
 
-        <AccentPillButton href="#kontakt" label="Wunsch-Vorlage unverbindlich anfragen" />
+        <AccentPillButton href="#kontakt" label="Wunsch-Design unverbindlich anfragen" />
       </div>
     </section>
   );

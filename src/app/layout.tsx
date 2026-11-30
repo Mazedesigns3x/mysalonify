@@ -8,6 +8,7 @@ import {
   Unbounded,
 } from "next/font/google";
 import { mainSiteCopy } from "@/data/content";
+import { DevReviewOverlay } from "@/components/DevReviewOverlay";
 import "./globals.css";
 
 const unbounded = Unbounded({
@@ -96,6 +97,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-[#0A0A0A] text-white antialiased selection:bg-[#ADFFFF] selection:text-[#0A0A0A]">
         {children}
+        {process.env.NODE_ENV === "development" && <DevReviewOverlay />}
       </body>
     </html>
   );

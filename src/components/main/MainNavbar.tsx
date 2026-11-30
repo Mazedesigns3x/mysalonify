@@ -39,18 +39,18 @@ export function MainNavbar({ activeHref = "/#start" }: { activeHref?: string }) 
     >
       <nav
         aria-label="Hauptnavigation"
-        className="mx-auto flex h-[64px] max-w-[1440px] items-center justify-between px-5 lg:h-[74px] lg:px-10"
+        className="mx-auto flex h-[64px] max-w-[1440px] items-center justify-between px-5 lg:grid lg:h-[74px] lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:px-10"
       >
         <Link
           href="/"
           onClick={() => setCurrentHash("/#start")}
-          className="font-[family-name:var(--font-inter)] text-[20px] leading-none font-extrabold tracking-[-0.045em] text-[#ADFFFF] transition-opacity hover:opacity-85 sm:text-[21px]"
+          className="justify-self-start font-[family-name:var(--font-inter)] text-[20px] leading-none font-extrabold tracking-[-0.045em] text-[#ADFFFF] transition-opacity hover:opacity-85 sm:text-[21px]"
         >
           MySalonify
         </Link>
 
-        {/* Desktop Floating Pill Bar (matches 81ed1df:site/ Nav [Links]) */}
-        <div className="hidden items-center rounded-[160px] border border-white/[0.08] bg-[#0A0A0A]/95 p-[7px] shadow-[0_8px_32px_rgba(0,0,0,0.45)] lg:flex">
+        {/* Desktop Floating Pill Bar — exakt mittig */}
+        <div className="hidden justify-self-center items-center rounded-[160px] border border-white/[0.08] bg-[#0A0A0A]/95 p-[7px] shadow-[0_8px_32px_rgba(0,0,0,0.45)] lg:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = currentHash === item.href;
             return (
@@ -58,7 +58,7 @@ export function MainNavbar({ activeHref = "/#start" }: { activeHref?: string }) 
                 key={item.href}
                 href={item.href}
                 onClick={() => setCurrentHash(item.href)}
-                className={`group relative flex h-[40px] items-center justify-center overflow-hidden rounded-[30px] px-[16px] xl:px-[20px] font-[family-name:var(--font-unbounded)] text-[11px] xl:text-[12px] leading-[24px] font-normal tracking-[-0.1px] uppercase transition-colors duration-200 ${
+                className={`group relative flex h-[40px] items-center justify-center overflow-hidden rounded-[30px] px-[14px] xl:px-[18px] font-[family-name:var(--font-unbounded)] text-[11px] xl:text-[12px] leading-[24px] font-normal tracking-[-0.1px] uppercase transition-colors duration-200 ${
                   isActive
                     ? "bg-white/10 text-[#ADFFFF]"
                     : "text-white hover:bg-white/[0.08] hover:text-[#ADFFFF]"
@@ -69,6 +69,9 @@ export function MainNavbar({ activeHref = "/#start" }: { activeHref?: string }) 
             );
           })}
         </div>
+
+        {/* Right spacer on desktop so pill bar stays dead center */}
+        <div className="hidden lg:block" aria-hidden="true" />
 
         {/* Mobile Menu Trigger */}
         <button
@@ -104,7 +107,7 @@ export function MainNavbar({ activeHref = "/#start" }: { activeHref?: string }) 
               onClick={() => setMobileOpen(false)}
               className="mt-3 flex h-[46px] items-center justify-center rounded-[30px] bg-[#ADFFFF] font-[family-name:var(--font-unbounded)] text-[12px] font-normal text-[#0A0A0A] uppercase"
             >
-              Alle 5 Demos ansehen
+              Designs ansehen
             </Link>
           </div>
         </div>
