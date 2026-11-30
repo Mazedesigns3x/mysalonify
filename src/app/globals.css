@@ -1,18 +1,66 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-unbounded: var(--font-unbounded), system-ui, sans-serif;
+  --font-inter: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-playfair), Georgia, serif;
   --font-display: var(--font-oswald), Impact, sans-serif;
   --font-editorial: var(--font-cormorant), Georgia, serif;
 }
 
+:root {
+  --ms-bg: #0a0a0a;
+  --ms-accent: #adffff;
+  --ms-ink: #0a0a0a;
+  --ms-surface: #1f1d1d;
+  --ms-glass-5: rgba(255, 255, 255, 0.05);
+  --ms-glass-10: rgba(255, 255, 255, 0.1);
+  --ms-glass-15: rgba(255, 255, 255, 0.15);
+}
+
 html {
   scroll-behavior: smooth;
+  background-color: #0a0a0a;
 }
 
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes ms-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ms-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ms-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.ms-marquee-track-fast {
+  display: flex;
+  width: max-content;
+  animation: ms-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.ms-marquee-track:hover,
+.ms-marquee-track-fast:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-marquee-track,
+  .ms-marquee-track-fast {
+    animation: none;
+  }
 }

@@ -1,12 +1,28 @@
 import type { Metadata, Viewport } from "next";
 import {
   Cormorant_Garamond,
+  Inter,
   Oswald,
   Playfair_Display,
   Plus_Jakarta_Sans,
+  Unbounded,
 } from "next/font/google";
 import { mainSiteCopy } from "@/data/content";
 import "./globals.css";
+
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-unbounded",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -65,7 +81,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#111113",
+  themeColor: "#0a0a0a",
 };
 
 export default function RootLayout({
@@ -76,9 +92,9 @@ export default function RootLayout({
   return (
     <html
       lang="de"
-      className={`${plusJakartaSans.variable} ${playfairDisplay.variable} ${oswald.variable} ${cormorantGaramond.variable}`}
+      className={`${unbounded.variable} ${inter.variable} ${plusJakartaSans.variable} ${playfairDisplay.variable} ${oswald.variable} ${cormorantGaramond.variable}`}
     >
-      <body className="min-h-screen bg-[#FAF8F5] text-stone-900 antialiased">
+      <body className="min-h-screen bg-[#0A0A0A] text-white antialiased selection:bg-[#ADFFFF] selection:text-[#0A0A0A]">
         {children}
       </body>
     </html>

@@ -1,65 +1,59 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { mainSiteCopy } from "@/data/content";
 
-function matchOption(
-  queryValue: string | null,
-  options: string[],
-  fallback: string
-): string {
-  if (!queryValue) return fallback;
-  const q = queryValue.toLowerCase();
-  return (
-    options.find((opt) => opt.toLowerCase().includes(q)) ||
-    options.find((opt) => q.split(/\s+/).some((w) => w.length > 3 && opt.toLowerCase().includes(w))) ||
-    fallback
-  );
+interface ContactFormProps {
+  defaultTemplate?: string;
+  defaultPackage?: string;
 }
 
-export function ContactForm() {
+export function ContactForm({
+  defaultTemplate,
+  defaultPackage,
+}: ContactFormProps) {
   const { form } = mainSiteCopy.contact;
   const { fields } = form;
-  const searchParams = useSearchParams();
 
-  const [contactName, setContactName] = useState("");
   const [salonName, setSalonName] = useState("");
-  const [email, setEmail] = useState("");
+  const [contactName, setContactName] = useState("");
   const [phoneOrWhatsApp, setPhoneOrWhatsApp] = useState("");
-  const [bookingLink, setBookingLink] = useState("");
+  const [email, setEmail] = useState("");
   const [templateOverride, setTemplateOverride] = useState<string | null>(null);
   const [packageOverride, setPackageOverride] = useState<string | null>(null);
+  const [bookingLink, setBookingLink] = useState("");
   const [message, setMessage] = useState("");
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
-  const [website, setWebsite] = useState(""); // Honeypot
+  const [honeypot, setHoneypot] = useState("");
 
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
-  const [responseMode, setResponseMode] = useState<"live" | "preview" | null>(null);
+  const [responseMode, setResponseMode] = useState<"live" | "preview" | "accepted">("live");
+
+  const matchedTemplate =
+    defaultTemplate &&
+    fields.templateChoice.options.find((opt) =>
+      opt.toLowerCase().includes(defaultTemplate.toLowerCase())
+    );
+  const matchedPackage =
+    defaultPackage &&
+    fields.packageChoice.options.find((opt) =>
+      opt.toLowerCase().includes(defaultPackage.toLowerCase())
+    );
 
   const templateChoice =
-    templateOverride ??
-    matchOption(
-      searchParams.get("vorlage"),
-      fields.templateChoice.options,
-      fields.templateChoice.options[0]
-    );
+    templateOverride ?? matchedTemplate ?? fields.templateChoice.options[0];
   const packageChoice =
-    packageOverride ??
-    matchOption(
-      searchParams.get("paket"),
-      fields.packageChoice.options,
-      fields.packageChoice.options[0]
-    );
+    packageOverride ?? matchedPackage ?? fields.packageChoice.options[0];
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
     if (!privacyAccepted) {
       setStatus("error");
-      setFeedback("Bitte bestätigen Sie kurz den Datenschutzhinweis.");
+      setFeedback("Bitte bestätigen Sie kurz die Datenschutzerklärung.");
       return;
     }
 
@@ -71,20 +65,21 @@ export function ContactForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          contactName,
           salonName,
-          email,
+          contactName,
           phoneOrWhatsApp,
+          email,
           templateChoice,
           packageChoice,
           bookingLink,
           message,
-          website,
+          website: honeypot,
         }),
       });
-      const data = (await res.json().catch(() => ({}))) as {
+
+      const data = (await res.json()) as {
         ok?: boolean;
-        mode?: "live" | "preview";
+        mode?: "live" | "preview" | "accepted";
         message?: string;
         error?: string;
       };
@@ -96,12 +91,12 @@ export function ContactForm() {
       }
 
       setStatus("success");
-      setResponseMode(data.mode || "live");
+      setResponseMode(data.mode ?? "live");
       setFeedback(data.message || form.successMessage);
-      setContactName("");
       setSalonName("");
-      setEmail("");
+      setContactName("");
       setPhoneOrWhatsApp("");
+      setEmail("");
       setBookingLink("");
       setMessage("");
       setPrivacyAccepted(false);
@@ -111,13 +106,14 @@ export function ContactForm() {
     }
   }
 
+  const labelClass =
+    "block text-[11px] leading-[20px] font-bold tracking-[0.04em] text-white uppercase";
+  const inputClass =
+    "mt-2 w-full rounded-[18px] border border-white/10 bg-white/10 px-4 py-3 text-[15px] text-white placeholder:text-white/40 transition outline-none focus:border-[#ADFFFF] focus:bg-white/[0.13]";
+
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="space-y-4 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8"
-      noValidate
-    >
-      {/* Unsichtbares Honeypot-Feld gegen Bots */}
+    <form onSubmit={handleSubmit} className="space-y-4">
+      {/* Honeypot */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="contact-website">Website</label>
         <input
@@ -126,17 +122,14 @@ export function ContactForm() {
           type="text"
           tabIndex={-1}
           autoComplete="off"
-          value={website}
-          onChange={(e) => setWebsite(e.target.value)}
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
         />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor="contact-salon"
-            className="block text-xs font-semibold tracking-wide text-stone-700 uppercase"
-          >
+          <label htmlFor="contact-salon" className={labelClass}>
             {fields.salonName.label}
           </label>
           <input
@@ -146,15 +139,12 @@ export function ContactForm() {
             placeholder={fields.salonName.placeholder}
             value={salonName}
             onChange={(e) => setSalonName(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:bg-white"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label
-            htmlFor="contact-name"
-            className="block text-xs font-semibold tracking-wide text-stone-700 uppercase"
-          >
+          <label htmlFor="contact-name" className={labelClass}>
             {fields.contactName.label} *
           </label>
           <input
@@ -165,17 +155,14 @@ export function ContactForm() {
             placeholder={fields.contactName.placeholder}
             value={contactName}
             onChange={(e) => setContactName(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:bg-white"
+            className={inputClass}
           />
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor="contact-phone"
-            className="block text-xs font-semibold tracking-wide text-stone-700 uppercase"
-          >
+          <label htmlFor="contact-phone" className={labelClass}>
             {fields.phoneOrWhatsApp.label}
           </label>
           <input
@@ -185,15 +172,12 @@ export function ContactForm() {
             placeholder={fields.phoneOrWhatsApp.placeholder}
             value={phoneOrWhatsApp}
             onChange={(e) => setPhoneOrWhatsApp(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:bg-white"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label
-            htmlFor="contact-email"
-            className="block text-xs font-semibold tracking-wide text-stone-700 uppercase"
-          >
+          <label htmlFor="contact-email" className={labelClass}>
             {fields.email.label} *
           </label>
           <input
@@ -204,17 +188,14 @@ export function ContactForm() {
             placeholder={fields.email.placeholder}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:bg-white"
+            className={inputClass}
           />
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor="contact-template"
-            className="block text-xs font-semibold tracking-wide text-stone-700 uppercase"
-          >
+          <label htmlFor="contact-template" className={labelClass}>
             {fields.templateChoice.label}
           </label>
           <select
@@ -222,7 +203,7 @@ export function ContactForm() {
             name="templateChoice"
             value={templateChoice}
             onChange={(e) => setTemplateOverride(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:bg-white"
+            className={`${inputClass} [&>option]:bg-[#141414] [&>option]:text-white`}
           >
             {fields.templateChoice.options.map((opt) => (
               <option key={opt} value={opt}>
@@ -233,10 +214,7 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label
-            htmlFor="contact-plan"
-            className="block text-xs font-semibold tracking-wide text-stone-700 uppercase"
-          >
+          <label htmlFor="contact-plan" className={labelClass}>
             {fields.packageChoice.label}
           </label>
           <select
@@ -244,7 +222,7 @@ export function ContactForm() {
             name="packageChoice"
             value={packageChoice}
             onChange={(e) => setPackageOverride(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:bg-white"
+            className={`${inputClass} [&>option]:bg-[#141414] [&>option]:text-white`}
           >
             {fields.packageChoice.options.map((opt) => (
               <option key={opt} value={opt}>
@@ -256,10 +234,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label
-          htmlFor="contact-booking-link"
-          className="block text-xs font-semibold tracking-wide text-stone-700 uppercase"
-        >
+        <label htmlFor="contact-booking-link" className={labelClass}>
           {fields.bookingLink.label}
         </label>
         <input
@@ -269,15 +244,12 @@ export function ContactForm() {
           placeholder={fields.bookingLink.placeholder}
           value={bookingLink}
           onChange={(e) => setBookingLink(e.target.value)}
-          className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:bg-white"
+          className={inputClass}
         />
       </div>
 
       <div>
-        <label
-          htmlFor="contact-message"
-          className="block text-xs font-semibold tracking-wide text-stone-700 uppercase"
-        >
+        <label htmlFor="contact-message" className={labelClass}>
           {fields.message.label}
         </label>
         <textarea
@@ -287,20 +259,23 @@ export function ContactForm() {
           placeholder={fields.message.placeholder}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:bg-white"
+          className={inputClass}
         />
       </div>
 
-      <label className="flex items-start gap-2.5 text-xs leading-relaxed text-stone-600">
+      <label className="flex items-start gap-2.5 text-[12px] leading-[18px] text-white/65">
         <input
           type="checkbox"
           checked={privacyAccepted}
           onChange={(e) => setPrivacyAccepted(e.target.checked)}
-          className="mt-0.5 h-4 w-4 rounded border-stone-300 text-stone-950"
+          className="mt-0.5 h-4 w-4 rounded border-white/25 bg-white/10 accent-[#ADFFFF]"
         />
         <span>
           {form.privacyCheckbox}{" "}
-          <Link href="/datenschutz" className="underline hover:text-stone-950">
+          <Link
+            href="/datenschutz"
+            className="text-[#ADFFFF] underline hover:opacity-80"
+          >
             Datenschutzerklärung öffnen
           </Link>
         </span>
@@ -309,7 +284,7 @@ export function ContactForm() {
       {status === "error" && (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+          className="rounded-[16px] border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200"
         >
           {feedback}
         </div>
@@ -318,24 +293,25 @@ export function ContactForm() {
       {status === "success" && (
         <div
           role="status"
-          className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm ${
+          className={`flex items-start gap-2.5 rounded-[16px] border px-4 py-3 text-sm ${
             responseMode === "preview"
-              ? "border-amber-300 bg-amber-50 text-amber-950"
-              : "border-emerald-200 bg-emerald-50 text-emerald-900"
+              ? "border-[#ADFFFF]/35 bg-[#ADFFFF]/10 text-[#ADFFFF]"
+              : "border-emerald-400/35 bg-emerald-500/10 text-emerald-200"
           }`}
         >
           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
           <div>
-            <p className="font-semibold">{form.successTitle}</p>
-            <p className="mt-0.5 text-xs opacity-90">{feedback}</p>
+            <p className="font-semibold text-white">{form.successTitle}</p>
+            <p className="mt-0.5 text-xs text-white/80">{feedback}</p>
           </div>
         </div>
       )}
 
+      {/* Exact 81ed1df Footer Submit Button: bg:#ADFFFF r:10px Unbounded 12px uppercase #0A0A0A */}
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-stone-900 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-stone-800 disabled:opacity-60"
+        className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#ADFFFF] px-6 font-[family-name:var(--font-unbounded)] text-[12px] leading-[24px] font-normal tracking-[-0.1px] text-[#0A0A0A] uppercase transition hover:bg-[#c9ffff] disabled:opacity-60"
       >
         {status === "sending" ? (
           <>
