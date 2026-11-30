@@ -8,6 +8,7 @@ interface BookingDemoModalProps {
   salonName: string;
   templateName: string;
   services: { name: string; price: string; duration: string }[];
+  demoNotice?: string;
   buttonLabel?: string;
   buttonClassName?: string;
 }
@@ -16,7 +17,8 @@ export function BookingDemoModal({
   salonName,
   templateName,
   services,
-  buttonLabel = "Termin buchen",
+  demoNotice,
+  buttonLabel = "Termin buchen – Demo",
   buttonClassName = "inline-flex items-center justify-center rounded-full bg-amber-400 px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-amber-300",
 }: BookingDemoModalProps) {
   const [open, setOpen] = useState(false);
@@ -27,6 +29,9 @@ export function BookingDemoModal({
 
   const days = ["Mittwoch", "Donnerstag", "Freitag", "Samstag"];
   const times = ["10:30", "12:00", "14:30", "16:15", "17:45"];
+  const noticeText =
+    demoNotice ||
+    "Dies ist eine MySalonify-Vorschau. Bei Ihrem echten Salon führt dieser Button direkt zu Ihrem bestehenden Buchungslink (z. B. Treatwell, Planity, Shore oder TIMIFY).";
 
   return (
     <>
@@ -86,14 +91,11 @@ export function BookingDemoModal({
                   <strong>{selectedDay}</strong> um <strong>{selectedTime} Uhr</strong>.
                 </p>
                 <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-left text-xs leading-relaxed text-amber-950">
-                  <strong>Hinweis für Salon-Inhaber:</strong> Auf Ihrer echten
-                  Website verknüpfen wir diesen Button direkt mit Ihrem bestehenden
-                  Buchungssystem (z. B. Treatwell, Planity, Shore, TIMIFY) oder
-                  Ihrem WhatsApp-Geschäftskonto — ganz ohne doppelte Kalender.
+                  <strong>Hinweis für Salon-Inhaber:</strong> {noticeText}
                 </div>
                 <div className="mt-5 flex flex-wrap justify-center gap-3">
                   <Link
-                    href={`/?vorlage=${encodeURIComponent(templateName)}#kontakt`}
+                    href={`/?vorlage=${encodeURIComponent(salonName)}#kontakt`}
                     className="rounded-full bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-stone-700"
                   >
                     Dieses Design für meinen Salon anfragen
@@ -111,7 +113,7 @@ export function BookingDemoModal({
               <div className="mt-4 space-y-4">
                 <div>
                   <label className="block text-xs font-semibold tracking-wider text-stone-500 uppercase">
-                    1. Leistung wählen
+                    1. Leistung wählen ({templateName})
                   </label>
                   <div className="mt-2 grid gap-2">
                     {services.slice(0, 4).map((svc) => (
@@ -181,9 +183,7 @@ export function BookingDemoModal({
                 </div>
 
                 <p className="rounded-xl bg-stone-100 p-3 text-xs text-stone-600">
-                  <strong>Demo-Hinweis:</strong> Es wird kein echter Termin
-                  gebucht. Auf Ihrer fertigen Website verlinkt dieser Button auf
-                  Treatwell, Planity, Shore, TIMIFY oder WhatsApp.
+                  <strong>Demo-Hinweis:</strong> {noticeText}
                 </p>
 
                 <button

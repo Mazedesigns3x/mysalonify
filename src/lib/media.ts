@@ -2,12 +2,13 @@ import manifestJson from "@/data/media-manifest.json";
 
 export interface MediaSlot {
   id: string;
+  group: string;
   section: string;
   src: string | null;
   alt: string;
-  orientation: "landscape" | "portrait";
-  pixabayQuery: string;
-  pexelsQuery: string;
+  orientation: "landscape" | "portrait" | "square";
+  query: string;
+  fallbackQuery: string;
   fallbackColors: [string, string, string];
   fallbackLabel: string;
   fallbackSublabel: string;
@@ -15,6 +16,7 @@ export interface MediaSlot {
 
 type ManifestShape = {
   version: number;
+  totalSlots: number;
   updatedAt: string;
   slots: Record<string, MediaSlot>;
 };
@@ -26,12 +28,13 @@ export function getMediaSlot(id: string): MediaSlot {
   if (slot) return slot;
   return {
     id,
+    group: "fallback",
     section: "Fallback",
     src: null,
     alt: "MySalonify Vorschau-Motiv",
     orientation: "landscape",
-    pixabayQuery: "hair salon",
-    pexelsQuery: "hair salon",
+    query: "hair salon",
+    fallbackQuery: "hair salon",
     fallbackColors: ["#18181B", "#27272A", "#C8A45D"],
     fallbackLabel: "MySalonify",
     fallbackSublabel: "Vorschau-Bild",

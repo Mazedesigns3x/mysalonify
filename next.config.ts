@@ -7,6 +7,19 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      { source: "/demos/kronenklinge", destination: "/demos/atelier-barbers", permanent: false },
+      { source: "/demos/atelier-lichtblick", destination: "/demos/scissor", permanent: false },
+      { source: "/demos/kiezschnitt", destination: "/demos/strop", permanent: false },
+      {
+        source: "/demos/herrensalon-berliner-klassik",
+        destination: "/demos/ace-barbers",
+        permanent: false,
+      },
+      { source: "/demos/nordkante", destination: "/demos/silenus", permanent: false },
+    ];
+  },
   async headers() {
     const baseSecurityHeaders = [
       { key: "X-Content-Type-Options", value: "nosniff" },

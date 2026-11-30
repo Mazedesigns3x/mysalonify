@@ -4,23 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
-
-const TEMPLATE_OPTIONS = [
-  "Noch offen / Empfehlung gewünscht",
-  "Atelier Barbers (Dark & Gold Barbershop)",
-  "Scissor (Warm & Creme Friseur & Balayage)",
-  "Strop (Dark Editorial Urban Barbershop)",
-  "Ace Barbers (Klassischer Gentlemen's Barbershop)",
-  "Silenus (Warm-Braun Grooming & Bart)",
-];
-
-const PLAN_OPTIONS = [
-  "Kombi-Paket 399 € + Premium-Abo (49 €/Monat, 3 Monate frei)",
-  "Kombi-Paket 399 € + Basic-Abo (29 €/Monat)",
-  "Einzelkauf ohne Abo (699 € einmalig)",
-  "Business VIP Warteliste (149 €/Monat)",
-  "Erstmal unverbindlich beraten lassen",
-];
+import { mainSiteCopy } from "@/data/content";
 
 function matchOption(
   queryValue: string | null,
@@ -28,37 +12,57 @@ function matchOption(
   fallback: string
 ): string {
   if (!queryValue) return fallback;
+  const q = queryValue.toLowerCase();
   return (
-    options.find((opt) =>
-      opt.toLowerCase().includes(queryValue.toLowerCase())
-    ) || fallback
+    options.find((opt) => opt.toLowerCase().includes(q)) ||
+    options.find((opt) => q.split(/\s+/).some((w) => w.length > 3 && opt.toLowerCase().includes(w))) ||
+    fallback
   );
 }
 
 export function ContactForm() {
+  const { form } = mainSiteCopy.contact;
+  const { fields } = form;
   const searchParams = useSearchParams();
-  const [name, setName] = useState("");
+
+  const [contactName, setContactName] = useState("");
   const [salonName, setSalonName] = useState("");
   const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
+  const [phoneOrWhatsApp, setPhoneOrWhatsApp] = useState("");
+  const [bookingLink, setBookingLink] = useState("");
   const [templateOverride, setTemplateOverride] = useState<string | null>(null);
-  const [planOverride, setPlanOverride] = useState<string | null>(null);
+  const [packageOverride, setPackageOverride] = useState<string | null>(null);
   const [message, setMessage] = useState("");
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [website, setWebsite] = useState(""); // Honeypot
 
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
   const [responseMode, setResponseMode] = useState<"live" | "preview" | null>(null);
 
-  const template =
+  const templateChoice =
     templateOverride ??
-    matchOption(searchParams.get("vorlage"), TEMPLATE_OPTIONS, TEMPLATE_OPTIONS[0]);
-  const plan =
-    planOverride ??
-    matchOption(searchParams.get("paket"), PLAN_OPTIONS, PLAN_OPTIONS[0]);
+    matchOption(
+      searchParams.get("vorlage"),
+      fields.templateChoice.options,
+      fields.templateChoice.options[0]
+    );
+  const packageChoice =
+    packageOverride ??
+    matchOption(
+      searchParams.get("paket"),
+      fields.packageChoice.options,
+      fields.packageChoice.options[0]
+    );
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!privacyAccepted) {
+      setStatus("error");
+      setFeedback("Bitte bestätigen Sie kurz den Datenschutzhinweis.");
+      return;
+    }
+
     setStatus("sending");
     setFeedback("");
 
@@ -67,12 +71,13 @@ export function ContactForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name,
+          contactName,
           salonName,
           email,
-          phone,
-          template,
-          plan,
+          phoneOrWhatsApp,
+          templateChoice,
+          packageChoice,
+          bookingLink,
           message,
           website,
         }),
@@ -86,27 +91,23 @@ export function ContactForm() {
 
       if (!res.ok || !data.ok) {
         setStatus("error");
-        setFeedback(
-          data.error ||
-            "Beim Senden ist ein Fehler aufgetreten. Bitte erneut versuchen."
-        );
+        setFeedback(data.error || form.errorMessage);
         return;
       }
 
       setStatus("success");
       setResponseMode(data.mode || "live");
-      setFeedback(
-        data.message ||
-          "Vielen Dank! Wir melden uns werktags innerhalb von 24 Stunden."
-      );
-      setName("");
+      setFeedback(data.message || form.successMessage);
+      setContactName("");
       setSalonName("");
       setEmail("");
-      setPhone("");
+      setPhoneOrWhatsApp("");
+      setBookingLink("");
       setMessage("");
+      setPrivacyAccepted(false);
     } catch {
       setStatus("error");
-      setFeedback("Netzwerkfehler beim Senden. Bitte erneut versuchen.");
+      setFeedback(form.errorMessage);
     }
   }
 
@@ -133,37 +134,37 @@ export function ContactForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label
-            htmlFor="contact-name"
+            htmlFor="contact-salon"
             className="block text-xs font-semibold tracking-wide text-stone-700 uppercase"
           >
-            Ihr Name *
+            {fields.salonName.label}
           </label>
           <input
-            id="contact-name"
-            name="name"
+            id="contact-salon"
+            name="salonName"
             type="text"
-            required
-            placeholder="z. B. Ali Demir"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            placeholder={fields.salonName.placeholder}
+            value={salonName}
+            onChange={(e) => setSalonName(e.target.value)}
             className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:bg-white"
           />
         </div>
 
         <div>
           <label
-            htmlFor="contact-salon"
+            htmlFor="contact-name"
             className="block text-xs font-semibold tracking-wide text-stone-700 uppercase"
           >
-            Salonname &amp; Stadt
+            {fields.contactName.label} *
           </label>
           <input
-            id="contact-salon"
-            name="salonName"
+            id="contact-name"
+            name="contactName"
             type="text"
-            placeholder="z. B. Salon Schnittkunst, Köln"
-            value={salonName}
-            onChange={(e) => setSalonName(e.target.value)}
+            required
+            placeholder={fields.contactName.placeholder}
+            value={contactName}
+            onChange={(e) => setContactName(e.target.value)}
             className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:bg-white"
           />
         </div>
@@ -172,37 +173,37 @@ export function ContactForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label
-            htmlFor="contact-email"
+            htmlFor="contact-phone"
             className="block text-xs font-semibold tracking-wide text-stone-700 uppercase"
           >
-            E-Mail-Adresse *
+            {fields.phoneOrWhatsApp.label}
           </label>
           <input
-            id="contact-email"
-            name="email"
-            type="email"
-            required
-            placeholder="name@ihr-salon.de"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            id="contact-phone"
+            name="phoneOrWhatsApp"
+            type="tel"
+            placeholder={fields.phoneOrWhatsApp.placeholder}
+            value={phoneOrWhatsApp}
+            onChange={(e) => setPhoneOrWhatsApp(e.target.value)}
             className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:bg-white"
           />
         </div>
 
         <div>
           <label
-            htmlFor="contact-phone"
+            htmlFor="contact-email"
             className="block text-xs font-semibold tracking-wide text-stone-700 uppercase"
           >
-            Telefon / WhatsApp (optional)
+            {fields.email.label} *
           </label>
           <input
-            id="contact-phone"
-            name="phone"
-            type="tel"
-            placeholder="+49 170 ..."
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            id="contact-email"
+            name="email"
+            type="email"
+            required
+            placeholder={fields.email.placeholder}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:bg-white"
           />
         </div>
@@ -214,16 +215,16 @@ export function ContactForm() {
             htmlFor="contact-template"
             className="block text-xs font-semibold tracking-wide text-stone-700 uppercase"
           >
-            Favorisierte Vorlage
+            {fields.templateChoice.label}
           </label>
           <select
             id="contact-template"
-            name="template"
-            value={template}
+            name="templateChoice"
+            value={templateChoice}
             onChange={(e) => setTemplateOverride(e.target.value)}
             className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:bg-white"
           >
-            {TEMPLATE_OPTIONS.map((opt) => (
+            {fields.templateChoice.options.map((opt) => (
               <option key={opt} value={opt}>
                 {opt}
               </option>
@@ -236,16 +237,16 @@ export function ContactForm() {
             htmlFor="contact-plan"
             className="block text-xs font-semibold tracking-wide text-stone-700 uppercase"
           >
-            Paket-Interesse
+            {fields.packageChoice.label}
           </label>
           <select
             id="contact-plan"
-            name="plan"
-            value={plan}
-            onChange={(e) => setPlanOverride(e.target.value)}
+            name="packageChoice"
+            value={packageChoice}
+            onChange={(e) => setPackageOverride(e.target.value)}
             className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:bg-white"
           >
-            {PLAN_OPTIONS.map((opt) => (
+            {fields.packageChoice.options.map((opt) => (
               <option key={opt} value={opt}>
                 {opt}
               </option>
@@ -256,32 +257,54 @@ export function ContactForm() {
 
       <div>
         <label
+          htmlFor="contact-booking-link"
+          className="block text-xs font-semibold tracking-wide text-stone-700 uppercase"
+        >
+          {fields.bookingLink.label}
+        </label>
+        <input
+          id="contact-booking-link"
+          name="bookingLink"
+          type="text"
+          placeholder={fields.bookingLink.placeholder}
+          value={bookingLink}
+          onChange={(e) => setBookingLink(e.target.value)}
+          className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:bg-white"
+        />
+      </div>
+
+      <div>
+        <label
           htmlFor="contact-message"
           className="block text-xs font-semibold tracking-wide text-stone-700 uppercase"
         >
-          Kurze Nachricht *
+          {fields.message.label}
         </label>
         <textarea
           id="contact-message"
           name="message"
-          rows={4}
-          required
-          placeholder="Haben Sie schon eine Domain oder ein Buchungstool (z. B. Treatwell, Planity, Shore)? Wann möchten Sie starten?"
+          rows={3}
+          placeholder={fields.message.placeholder}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:bg-white"
         />
       </div>
 
-      <p className="text-xs leading-relaxed text-stone-500">
-        Mit dem Absenden erklären Sie sich einverstanden, dass wir Ihre Angaben
-        zur Bearbeitung Ihrer geschäftlichen Anfrage verarbeiten. Details finden
-        Sie in unserer{" "}
-        <Link href="/datenschutz" className="underline hover:text-stone-900">
-          Datenschutzerklärung
-        </Link>
-        .
-      </p>
+      <label className="flex items-start gap-2.5 text-xs leading-relaxed text-stone-600">
+        <input
+          type="checkbox"
+          checked={privacyAccepted}
+          onChange={(e) => setPrivacyAccepted(e.target.checked)}
+          className="mt-0.5 h-4 w-4 rounded border-stone-300 text-stone-950"
+        />
+        <span>
+          {form.privacyCheckbox}{" "}
+          <Link href="/datenschutz" className="underline hover:text-stone-950">
+            Datenschutzerklärung öffnen
+          </Link>
+        </span>
+      </label>
 
       {status === "error" && (
         <div
@@ -302,7 +325,10 @@ export function ContactForm() {
           }`}
         >
           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
-          <span>{feedback}</span>
+          <div>
+            <p className="font-semibold">{form.successTitle}</p>
+            <p className="mt-0.5 text-xs opacity-90">{feedback}</p>
+          </div>
         </div>
       )}
 
@@ -314,12 +340,12 @@ export function ContactForm() {
         {status === "sending" ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" />
-            <span>Wird gesendet …</span>
+            <span>{form.submittingLabel}</span>
           </>
         ) : (
           <>
             <Send className="h-4 w-4" />
-            <span>Unverbindliche Anfrage absenden</span>
+            <span>{form.submitButton}</span>
           </>
         )}
       </button>

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * MySalonify — Lizenzsicheres Medien-Pull-Skript (Pixabay & Pexels)
+ * MySalonify — Lizenzsicheres Medien-Pull-Skript fuer alle 46 Bildslots (Pexels & Pixabay)
  *
  * Liest PIXABAY_API_KEY und/oder PEXELS_API_KEY aus:
  *   1. Umgebungsvariablen (PIXABAY_API_KEY, PEXELS_API_KEY)
@@ -12,11 +12,12 @@
  *   node scripts/fetch-media.mjs --provider=pexels
  *   node scripts/fetch-media.mjs --provider=pixabay --force
  *   node scripts/fetch-media.mjs --dry-run
- *   node scripts/fetch-media.mjs --only=atelier-hero
+ *   node scripts/fetch-media.mjs --only=d1-hero
+ *   node scripts/fetch-media.mjs --group=scissor
  *   node scripts/fetch-media.mjs --key-file=C:\pfad\zu\keys.env
  *
  * Ausgabe:
- *   - Lokale Bilder unter public/images/<slot-id>.jpg
+ *   - Lokale Bilder unter public/images/<slotId>.jpg
  *   - Aktualisiert src/data/media-manifest.json
  *   - Schreibt MEDIA_CREDITS.json (Root + public/MEDIA_CREDITS.json) als Lizenznachweis
  */
@@ -38,6 +39,7 @@ function parseArgs(argv) {
     force: false,
     dryRun: false,
     only: null,
+    group: null,
     keyFile: null,
   };
   for (const arg of argv) {
@@ -45,6 +47,7 @@ function parseArgs(argv) {
     else if (arg === "--dry-run") args.dryRun = true;
     else if (arg.startsWith("--provider=")) args.provider = arg.split("=")[1].toLowerCase();
     else if (arg.startsWith("--only=")) args.only = arg.split("=")[1].trim();
+    else if (arg.startsWith("--group=")) args.group = arg.split("=")[1].trim();
     else if (arg.startsWith("--key-file=")) args.keyFile = arg.slice("--key-file=".length).trim();
   }
   return args;
@@ -103,11 +106,23 @@ async function loadKeys(args) {
   return { pixabayKey, pexelsKey };
 }
 
+function pexelsOrientation(orientation) {
+  if (orientation === "portrait") return "portrait";
+  if (orientation === "square") return "square";
+  return "landscape";
+}
+
+function pixabayOrientation(orientation) {
+  if (orientation === "portrait") return "vertical";
+  if (orientation === "square") return "all";
+  return "horizontal";
+}
+
 async function searchPexels(query, orientation, apiKey, usedIds) {
   const url = new URL("https://api.pexels.com/v1/search");
   url.searchParams.set("query", query);
-  url.searchParams.set("per_page", "12");
-  url.searchParams.set("orientation", orientation === "portrait" ? "portrait" : "landscape");
+  url.searchParams.set("per_page", "15");
+  url.searchParams.set("orientation", pexelsOrientation(orientation));
 
   const res = await fetch(url, {
     headers: { Authorization: apiKey },
@@ -117,14 +132,14 @@ async function searchPexels(query, orientation, apiKey, usedIds) {
   }
   const data = await res.json();
   const photos = Array.isArray(data.photos) ? data.photos : [];
-  const pick =
-    photos.find((p) => !usedIds.has(`pexels:${p.id}`)) || photos[0] || null;
+  const pick = photos.find((p) => !usedIds.has(`pexels:${p.id}`)) || null;
   if (!pick) return null;
 
   const downloadUrl = pick.src?.large2x || pick.src?.large || pick.src?.original;
   return {
     provider: "pexels",
     externalId: `pexels:${pick.id}`,
+    queryUsed: query,
     downloadUrl,
     sourcePageUrl: pick.url,
     photographer: pick.photographer || "Pexels Contributor",
@@ -141,8 +156,8 @@ async function searchPixabay(query, orientation, apiKey, usedIds) {
   url.searchParams.set("q", query);
   url.searchParams.set("image_type", "photo");
   url.searchParams.set("safesearch", "true");
-  url.searchParams.set("per_page", "12");
-  url.searchParams.set("orientation", orientation === "portrait" ? "vertical" : "horizontal");
+  url.searchParams.set("per_page", "15");
+  url.searchParams.set("orientation", pixabayOrientation(orientation));
 
   const res = await fetch(url);
   if (!res.ok) {
@@ -150,19 +165,22 @@ async function searchPixabay(query, orientation, apiKey, usedIds) {
   }
   const data = await res.json();
   const hits = Array.isArray(data.hits) ? data.hits : [];
-  const pick =
-    hits.find((h) => !usedIds.has(`pixabay:${h.id}`)) || hits[0] || null;
+  const pick = hits.find((h) => !usedIds.has(`pixabay:${h.id}`)) || null;
   if (!pick) return null;
 
   const downloadUrl = pick.largeImageURL || pick.webformatURL;
   return {
     provider: "pixabay",
     externalId: `pixabay:${pick.id}`,
+    queryUsed: query,
     downloadUrl,
     sourcePageUrl: pick.pageURL,
     photographer: pick.user || "Pixabay Contributor",
-    photographerUrl: pick.user_id ? `https://pixabay.com/users/${pick.user}-${pick.user_id}/` : "https://pixabay.com",
-    license: "Pixabay Content License (free commercial use, no standalone resale, documented for audit)",
+    photographerUrl: pick.user_id
+      ? `https://pixabay.com/users/${pick.user}-${pick.user_id}/`
+      : "https://pixabay.com",
+    license:
+      "Pixabay Content License (free commercial use, no standalone resale, documented for audit)",
     width: pick.imageWidth || null,
     height: pick.imageHeight || null,
   };
@@ -183,27 +201,35 @@ async function downloadImage(downloadUrl, targetPath) {
   return { bytes: buffer.length, contentType };
 }
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const { pixabayKey, pexelsKey } = await loadKeys(args);
 
   const manifestRaw = await fs.readFile(MANIFEST_PATH, "utf8");
   const manifest = JSON.parse(manifestRaw);
-  const slotEntries = Object.values(manifest.slots).filter((slot) =>
-    args.only ? slot.id === args.only : true
-  );
+  const slotEntries = Object.values(manifest.slots).filter((slot) => {
+    if (args.only && slot.id !== args.only) return false;
+    if (args.group && slot.group !== args.group) return false;
+    return true;
+  });
 
   if (slotEntries.length === 0) {
-    console.error(`Kein Bild-Slot gefunden (Filter: ${args.only || "alle"}).`);
+    console.error(`Kein Bild-Slot gefunden (only=${args.only || "-"}, group=${args.group || "-"}).`);
     process.exit(1);
   }
 
-  console.log(`MySalonify Media-Pull — ${slotEntries.length} Bild-Slots, Modus: ${args.provider}${args.dryRun ? " (DRY RUN)" : ""}`);
+  console.log(
+    `MySalonify Media-Pull — ${slotEntries.length} Bild-Slots, Modus: ${args.provider}${args.dryRun ? " (DRY RUN)" : ""}`
+  );
   console.log(`Verfuegbare Keys: Pexels=${pexelsKey ? "JA" : "NEIN"}, Pixabay=${pixabayKey ? "JA" : "NEIN"}`);
 
   if (!args.dryRun && !pexelsKey && !pixabayKey) {
     console.error(
-      "\nKein API-Key gefunden. Setze PIXABAY_API_KEY und/oder PEXELS_API_KEY in .env.local oder als ENV-Variable und starte erneut:\n" +
+      "\nKein API-Key gefunden. Setze PIXABAY_API_KEY und/oder PEXELS_API_KEY in .env.local oder als ENV-Variable:\n" +
         "  $env:PEXELS_API_KEY='...'; $env:PIXABAY_API_KEY='...'; npm run fetch-media\n" +
         "Hinweis: Die Website baut und funktioniert bereits jetzt fehlerfrei mit den eingebauten SVG-Platzhaltern."
     );
@@ -233,7 +259,8 @@ async function main() {
   let skippedCount = 0;
   let failedCount = 0;
 
-  for (const slot of slotEntries) {
+  for (let i = 0; i < slotEntries.length; i++) {
+    const slot = slotEntries[i];
     const fileName = `${slot.id}.jpg`;
     const diskPath = path.join(IMAGES_DIR, fileName);
     const publicPath = `/images/${fileName}`;
@@ -242,15 +269,21 @@ async function main() {
       try {
         await fs.access(diskPath);
         skippedCount++;
-        console.log(`  [SKIP] ${slot.id} (bereits lokal vorhanden: ${publicPath})`);
+        console.log(`  [SKIP] ${slot.id} (bereits vorhanden: ${publicPath})`);
         continue;
       } catch {
         // Datei fehlt lokal, neu laden
       }
     }
 
+    const queries = Array.from(
+      new Set([slot.query, slot.fallbackQuery, slot.pexelsQuery, slot.pixabayQuery].filter(Boolean))
+    );
+
     if (args.dryRun) {
-      console.log(`  [DRY]  ${slot.id} -> Pexels:"${slot.pexelsQuery}" | Pixabay:"${slot.pixabayQuery}" (${slot.orientation})`);
+      console.log(
+        `  [DRY]  ${slot.id.padEnd(20)} (${slot.orientation.padEnd(9)}) -> "${queries[0]}" | fallback: "${queries[1] || "-"}"`
+      );
       continue;
     }
 
@@ -260,7 +293,9 @@ async function main() {
         : args.provider === "pixabay"
           ? ["pixabay"]
           : pexelsKey && pixabayKey
-            ? ["pexels", "pixabay"]
+            ? i % 2 === 0
+              ? ["pexels", "pixabay"]
+              : ["pixabay", "pexels"]
             : pexelsKey
               ? ["pexels"]
               : ["pixabay"];
@@ -268,16 +303,18 @@ async function main() {
     let result = null;
     let lastErr = null;
 
-    for (const prov of order) {
-      try {
-        if (prov === "pexels" && pexelsKey) {
-          result = await searchPexels(slot.pexelsQuery, slot.orientation, pexelsKey, usedIds);
-        } else if (prov === "pixabay" && pixabayKey) {
-          result = await searchPixabay(slot.pixabayQuery, slot.orientation, pixabayKey, usedIds);
+    outer: for (const q of queries) {
+      for (const prov of order) {
+        try {
+          if (prov === "pexels" && pexelsKey) {
+            result = await searchPexels(q, slot.orientation, pexelsKey, usedIds);
+          } else if (prov === "pixabay" && pixabayKey) {
+            result = await searchPixabay(q, slot.orientation, pixabayKey, usedIds);
+          }
+          if (result) break outer;
+        } catch (err) {
+          lastErr = err;
         }
-        if (result) break;
-      } catch (err) {
-        lastErr = err;
       }
     }
 
@@ -293,10 +330,12 @@ async function main() {
       manifest.slots[slot.id].src = publicPath;
       existingCredits.items[slot.id] = {
         slotId: slot.id,
+        group: slot.group,
         section: slot.section,
         localPath: publicPath,
         provider: result.provider,
         externalId: result.externalId,
+        queryUsed: result.queryUsed,
         photographer: result.photographer,
         photographerUrl: result.photographerUrl,
         sourcePageUrl: result.sourcePageUrl,
@@ -308,8 +347,9 @@ async function main() {
       };
       fetchedCount++;
       console.log(
-        `  [OK]   ${slot.id} <- ${result.provider} (${result.photographer}, ${Math.round(dl.bytes / 1024)} KB)`
+        `  [OK]   ${slot.id.padEnd(20)} <- ${result.provider.padEnd(7)} (${result.photographer}, ${Math.round(dl.bytes / 1024)} KB)`
       );
+      await sleep(180);
     } catch (err) {
       failedCount++;
       console.warn(`  [ERR]  ${slot.id}: ${err.message}`);
@@ -327,7 +367,7 @@ async function main() {
     await fs.writeFile(CREDITS_PUBLIC_PATH, creditsText, "utf8");
 
     console.log(
-      `\nFertig! Geladen: ${fetchedCount}, uebersprungen: ${skippedCount}, fehlgeschlagen: ${failedCount}.`
+      `\nFertig! Geladen: ${fetchedCount}, uebersprungen: ${skippedCount}, fehlgeschlagen: ${failedCount} (Gesamt dokumentiert: ${existingCredits.totalDocumentedImages}/${Object.keys(manifest.slots).length}).`
     );
     console.log(`Manifest aktualisiert: ${path.relative(ROOT, MANIFEST_PATH)}`);
     console.log(`Lizenz-Nachweis geschrieben: MEDIA_CREDITS.json`);

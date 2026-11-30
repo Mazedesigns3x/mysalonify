@@ -1,307 +1,791 @@
 {
-  "version": 1,
-  "updatedAt": "2026-11-30T11:55:00+01:00",
-  "note": "Nach `npm run fetch-media` werden echte lizenzsichere Bilder aus Pixabay/Pexels unter public/images/ gespeichert und hier automatisch verknuepft. Ohne lokale Bilddatei rendert <SalonImage /> elegante thematische SVG-Platzhalter.",
+  "version": 2,
+  "source": "src/data/mysalonify_copy_data.json",
+  "totalSlots": 46,
+  "updatedAt": "2026-11-30T11:08:21.488Z",
+  "note": "Alle 46 Bildslots direkt aus Miras mysalonify_copy_data.json. Nach `npm run fetch-media` werden lokale Bilder unter public/images/<slotId>.jpg gespeichert und automatisch hier verknuepft.",
   "slots": {
-    "home-hero": {
-      "id": "home-hero",
-      "section": "MySalonify Startseite — Hero",
+    "main-hero": {
+      "id": "main-hero",
+      "group": "mainSite",
+      "section": "MySalonify.de ? Hero",
       "src": null,
-      "alt": "Moderner Premium-Friseursalon mit klarem Licht und minimalistischem Interior",
+      "alt": "Moderner Friseursalon mit warmem Licht und gepflegten Bedienplätzen",
       "orientation": "landscape",
-      "pixabayQuery": "modern hair salon interior luxury",
-      "pexelsQuery": "modern hair salon interior",
-      "fallbackColors": ["#151311", "#2C241B", "#C8A45D"],
-      "fallbackLabel": "MySalonify Studio",
-      "fallbackSublabel": "Salon-Websites nach Mass"
+      "query": "modern hair salon interior styling chair warm lighting",
+      "fallbackQuery": "barbershop craftsman cutting hair professional lighting",
+      "fallbackColors": [
+        "#151311",
+        "#2C241B",
+        "#C8A45D"
+      ],
+      "fallbackLabel": "MySalonify ? Hero",
+      "fallbackSublabel": "Moderner Friseursalon mit warmem Licht und gepflegten Bedienpl"
     },
-    "atelier-hero": {
-      "id": "atelier-hero",
-      "section": "Demo 1 — Atelier Barbers (Hero)",
+    "main-pain-phone": {
+      "id": "main-pain-phone",
+      "group": "mainSite",
+      "section": "MySalonify.de ? Schmerzpunkte",
       "src": null,
-      "alt": "Edler Dark-Gold Barbershop mit Lederstuehlen und warmem Licht",
+      "alt": "Kundin sucht abends auf dem Smartphone nach einem Friseurtermin",
       "orientation": "landscape",
-      "pixabayQuery": "luxury barbershop dark interior barber",
-      "pexelsQuery": "barbershop haircut dark moody",
-      "fallbackColors": ["#0B0B0D", "#1E1912", "#C8A45D"],
-      "fallbackLabel": "KLINGE & KONTUR",
-      "fallbackSublabel": "Dark & Gold Barbershop"
+      "query": "person booking appointment on smartphone evening couch",
+      "fallbackQuery": "woman checking phone salon booking cozy evening",
+      "fallbackColors": [
+        "#151311",
+        "#2C241B",
+        "#C8A45D"
+      ],
+      "fallbackLabel": "MySalonify ? Schmerzpunkte",
+      "fallbackSublabel": "Kundin sucht abends auf dem Smartphone nach einem Friseurtermi"
     },
-    "atelier-fade": {
-      "id": "atelier-fade",
-      "section": "Demo 1 — Atelier Barbers (Fade & Schnitt)",
+    "main-pain-craft": {
+      "id": "main-pain-craft",
+      "group": "mainSite",
+      "section": "MySalonify.de ? Schmerzpunkte",
       "src": null,
-      "alt": "Praeziser Skin Fade Haarschnitt im Barbershop",
+      "alt": "Friseur konzentriert sich voll auf den Haarschnitt am Bedienplatz",
       "orientation": "landscape",
-      "pixabayQuery": "barber fade haircut men",
-      "pexelsQuery": "barber cutting hair fade",
-      "fallbackColors": ["#121216", "#272118", "#C8A45D"],
-      "fallbackLabel": "Signature Skin Fade",
-      "fallbackSublabel": "Praezision bis ins Detail"
+      "query": "hairdresser cutting hair focused precision scissors",
+      "fallbackQuery": "barber fade haircut focus detail close up",
+      "fallbackColors": [
+        "#151311",
+        "#2C241B",
+        "#C8A45D"
+      ],
+      "fallbackLabel": "MySalonify ? Schmerzpunkte",
+      "fallbackSublabel": "Friseur konzentriert sich voll auf den Haarschnitt am Bedienpl"
     },
-    "atelier-beard": {
-      "id": "atelier-beard",
-      "section": "Demo 1 — Atelier Barbers (Bartpflege)",
+    "main-solution-mobile": {
+      "id": "main-solution-mobile",
+      "group": "mainSite",
+      "section": "MySalonify.de ? Lösung",
       "src": null,
-      "alt": "Professionelle Bartpflege und Konturenrasur mit heissem Tuch",
-      "orientation": "landscape",
-      "pixabayQuery": "barber beard trim shave",
-      "pexelsQuery": "barber beard trim razor",
-      "fallbackColors": ["#101014", "#261E14", "#B8934A"],
-      "fallbackLabel": "Hot-Towel Bart-Ritual",
-      "fallbackSublabel": "Messer & Pflegeoel"
-    },
-    "atelier-studio": {
-      "id": "atelier-studio",
-      "section": "Demo 1 — Atelier Barbers (Studio)",
-      "src": null,
-      "alt": "Barbershop Arbeitsplatz mit Scheren, Rasiermesser und Lederstuhl",
-      "orientation": "landscape",
-      "pixabayQuery": "barbershop tools scissors chair",
-      "pexelsQuery": "barbershop interior chair",
-      "fallbackColors": ["#0F0F12", "#221C16", "#D4B06A"],
-      "fallbackLabel": "Atelier Atmosphaere",
-      "fallbackSublabel": "Ruhig · Privat · Praezise"
-    },
-    "atelier-team-1": {
-      "id": "atelier-team-1",
-      "section": "Demo 1 — Atelier Barbers (Team 1)",
-      "src": null,
-      "alt": "Master Barber im dunklen Barbershop",
+      "alt": "Hochwertige Werkzeuge und klares Ambiente eines modernen Salons",
       "orientation": "portrait",
-      "pixabayQuery": "barber portrait man salon",
-      "pexelsQuery": "barber man portrait",
-      "fallbackColors": ["#161412", "#2D251C", "#C8A45D"],
-      "fallbackLabel": "Master Barber",
-      "fallbackSublabel": "Skin Fade & Classic Cut"
+      "query": "modern barbershop tools scissors comb clean aesthetic",
+      "fallbackQuery": "luxury hair salon mirror minimalist interior",
+      "fallbackColors": [
+        "#151311",
+        "#2C241B",
+        "#C8A45D"
+      ],
+      "fallbackLabel": "MySalonify ? Lösung",
+      "fallbackSublabel": "Hochwertige Werkzeuge und klares Ambiente eines modernen Salon"
     },
-    "atelier-team-2": {
-      "id": "atelier-team-2",
-      "section": "Demo 1 — Atelier Barbers (Team 2)",
+    "main-process": {
+      "id": "main-process",
+      "group": "mainSite",
+      "section": "MySalonify.de ? Ablauf",
       "src": null,
-      "alt": "Senior Barber Spezialist fuer Bartpflege",
+      "alt": "Saloninhaber prüft die fertige Website-Vorschau direkt auf dem Smartphone",
+      "orientation": "landscape",
+      "query": "salon owner smiling holding smartphone in hair salon",
+      "fallbackQuery": "hairstylist looking at phone in modern salon",
+      "fallbackColors": [
+        "#151311",
+        "#2C241B",
+        "#C8A45D"
+      ],
+      "fallbackLabel": "MySalonify ? Ablauf",
+      "fallbackSublabel": "Saloninhaber prüft die fertige Website-Vorschau direkt auf dem"
+    },
+    "main-trust": {
+      "id": "main-trust",
+      "group": "mainSite",
+      "section": "MySalonify.de ? Vertrauen",
+      "src": null,
+      "alt": "Zufriedener Gast nach einem frischen Haarschnitt im Salon",
+      "orientation": "landscape",
+      "query": "happy customer hair salon mirror fresh haircut",
+      "fallbackQuery": "barber smiling with satisfied client barbershop",
+      "fallbackColors": [
+        "#151311",
+        "#2C241B",
+        "#C8A45D"
+      ],
+      "fallbackLabel": "MySalonify ? Vertrauen",
+      "fallbackSublabel": "Zufriedener Gast nach einem frischen Haarschnitt im Salon"
+    },
+    "d1-hero": {
+      "id": "d1-hero",
+      "group": "atelier-barbers",
+      "section": "Kronenklinge (Atelier Barbers) ? Hero Hintergrund",
+      "src": null,
+      "alt": "Barbier arbeitet konzentriert an einem präzisen Fade im dunklen Premium-Barbershop",
+      "orientation": "landscape",
+      "query": "barbershop fade haircut dark moody lighting",
+      "fallbackQuery": "luxury barbershop interior dark leather chair",
+      "fallbackColors": [
+        "#0B0B0D",
+        "#1E1912",
+        "#C8A45D"
+      ],
+      "fallbackLabel": "Kronenklinge",
+      "fallbackSublabel": "Hero Hintergrund"
+    },
+    "d1-about": {
+      "id": "d1-about",
+      "group": "atelier-barbers",
+      "section": "Kronenklinge (Atelier Barbers) ? Über uns",
+      "src": null,
+      "alt": "Klassische Rasurvorbereitung mit Rasiermesser und warmem Handtuch",
       "orientation": "portrait",
-      "pixabayQuery": "male hairstylist barber portrait",
-      "pexelsQuery": "barber smiling portrait",
-      "fallbackColors": ["#141312", "#27211B", "#C8A45D"],
-      "fallbackLabel": "Senior Barber",
-      "fallbackSublabel": "Bartkultur & Nassrasur"
+      "query": "barber straight razor shave hot towel dark aesthetic",
+      "fallbackQuery": "barbershop tools razor comb dark background",
+      "fallbackColors": [
+        "#0B0B0D",
+        "#1E1912",
+        "#C8A45D"
+      ],
+      "fallbackLabel": "Kronenklinge",
+      "fallbackSublabel": "Über uns"
     },
-    "scissor-hero": {
-      "id": "scissor-hero",
-      "section": "Demo 2 — Scissor (Hero)",
+    "d1-gallery-1": {
+      "id": "d1-gallery-1",
+      "group": "atelier-barbers",
+      "section": "Kronenklinge (Atelier Barbers) ? Galerie 1 (Skin Fade)",
       "src": null,
-      "alt": "Heller warmer Damen- und Unisex-Friseursalon mit natuerlichem Licht",
+      "alt": "Präziser Skin Fade mit sauber gearbeiteter Kontur",
+      "orientation": "square",
+      "query": "men skin fade haircut close up barbershop",
+      "fallbackQuery": "sharp men haircut barber styling dark",
+      "fallbackColors": [
+        "#0B0B0D",
+        "#1E1912",
+        "#C8A45D"
+      ],
+      "fallbackLabel": "Kronenklinge",
+      "fallbackSublabel": "Galerie 1 (Skin Fade)"
+    },
+    "d1-gallery-2": {
+      "id": "d1-gallery-2",
+      "group": "atelier-barbers",
+      "section": "Kronenklinge (Atelier Barbers) ? Galerie 2 (Bartpflege)",
+      "src": null,
+      "alt": "Präzise Bartpflege und Konturenschnitt mit der Schere",
+      "orientation": "square",
+      "query": "barber trimming beard precision scissors moody",
+      "fallbackQuery": "man beard grooming oil barbershop",
+      "fallbackColors": [
+        "#0B0B0D",
+        "#1E1912",
+        "#C8A45D"
+      ],
+      "fallbackLabel": "Kronenklinge",
+      "fallbackSublabel": "Galerie 2 (Bartpflege)"
+    },
+    "d1-gallery-3": {
+      "id": "d1-gallery-3",
+      "group": "atelier-barbers",
+      "section": "Kronenklinge (Atelier Barbers) ? Galerie 3 (Interieur)",
+      "src": null,
+      "alt": "Edles Interieur eines dunklen Barbershops mit warmen Lichtakzenten",
       "orientation": "landscape",
-      "pixabayQuery": "bright modern hair salon woman styling",
-      "pexelsQuery": "hair salon woman styling bright",
-      "fallbackColors": ["#FAF6F0", "#E5D5C3", "#B47B5B"],
-      "fallbackLabel": "Atelier Glanz",
-      "fallbackSublabel": "Schnitt · Balayage · Glossing"
+      "query": "upscale dark barbershop interior mirror warm gold lights",
+      "fallbackQuery": "vintage luxury barber chairs dark interior",
+      "fallbackColors": [
+        "#0B0B0D",
+        "#1E1912",
+        "#C8A45D"
+      ],
+      "fallbackLabel": "Kronenklinge",
+      "fallbackSublabel": "Galerie 3 (Interieur)"
     },
-    "scissor-before": {
-      "id": "scissor-before",
-      "section": "Demo 2 — Scissor (Vorher-Bild)",
+    "d1-team-1": {
+      "id": "d1-team-1",
+      "group": "atelier-barbers",
+      "section": "Kronenklinge (Atelier Barbers) ? Team 1 (Tarik)",
       "src": null,
-      "alt": "Natuerliches Haar vor einer Balayage- und Glossing-Behandlung",
-      "orientation": "landscape",
-      "pixabayQuery": "woman brown hair salon back view",
-      "pexelsQuery": "woman hair salon styling",
-      "fallbackColors": ["#E8DDD0", "#CBB7A1", "#6D5544"],
-      "fallbackLabel": "Vorher — Ausgangston",
-      "fallbackSublabel": "Muster-Vergleich"
-    },
-    "scissor-after": {
-      "id": "scissor-after",
-      "section": "Demo 2 — Scissor (Nachher-Bild)",
-      "src": null,
-      "alt": "Glaenzendes Balayage-Ergebnis mit sanften Wellen",
-      "orientation": "landscape",
-      "pixabayQuery": "woman balayage blonde waves hair salon",
-      "pexelsQuery": "woman wavy hair salon shiny",
-      "fallbackColors": ["#F6ECE0", "#DEC1A0", "#B47B5B"],
-      "fallbackLabel": "Nachher — Soft Balayage",
-      "fallbackSublabel": "Glossing & Dimension"
-    },
-    "scissor-balayage": {
-      "id": "scissor-balayage",
-      "section": "Demo 2 — Scissor (Balayage Look)",
-      "src": null,
-      "alt": "Feine Balayage-Coloration im Friseursalon",
-      "orientation": "landscape",
-      "pixabayQuery": "hair coloring salon stylist",
-      "pexelsQuery": "hairdresser coloring hair salon",
-      "fallbackColors": ["#F3EAE0", "#DFCBB5", "#A66D4F"],
-      "fallbackLabel": "Balayage & Farbe",
-      "fallbackSublabel": "Sanfte Uebergaenge"
-    },
-    "scissor-styling": {
-      "id": "scissor-styling",
-      "section": "Demo 2 — Scissor (Schnitt & Styling)",
-      "src": null,
-      "alt": "Professionelles Foehnstyling und Haarpflege im Salon",
-      "orientation": "landscape",
-      "pixabayQuery": "hairdresser blow dry woman hair",
-      "pexelsQuery": "hairdresser styling woman hair",
-      "fallbackColors": ["#EFE6DC", "#D8C1AA", "#8E5E45"],
-      "fallbackLabel": "Cut & Blowout",
-      "fallbackSublabel": "Typgerechtes Finish"
-    },
-    "scissor-team-1": {
-      "id": "scissor-team-1",
-      "section": "Demo 2 — Scissor (Stylist 1)",
-      "src": null,
-      "alt": "Friseurmeisterin und Colorations-Spezialistin",
+      "alt": "Musterporträt Master Barber im Barbershop",
       "orientation": "portrait",
-      "pixabayQuery": "female hairdresser portrait salon",
-      "pexelsQuery": "female hairstylist portrait",
-      "fallbackColors": ["#EFE6DC", "#D6C0AA", "#8C5D44"],
-      "fallbackLabel": "Salonleitung",
-      "fallbackSublabel": "Balayage & Schnitt"
+      "query": "male barber portrait dark background apron",
+      "fallbackQuery": "confident barber man holding scissors portrait",
+      "fallbackColors": [
+        "#0B0B0D",
+        "#1E1912",
+        "#C8A45D"
+      ],
+      "fallbackLabel": "Kronenklinge",
+      "fallbackSublabel": "Team 1 (Tarik)"
     },
-    "scissor-team-2": {
-      "id": "scissor-team-2",
-      "section": "Demo 2 — Scissor (Stylist 2)",
+    "d1-team-2": {
+      "id": "d1-team-2",
+      "group": "atelier-barbers",
+      "section": "Kronenklinge (Atelier Barbers) ? Team 2 (Lukas)",
       "src": null,
-      "alt": "Top-Stylistin fuer Schnitt und Pflege",
+      "alt": "Musterporträt Senior Barber für Scherenschnitte",
       "orientation": "portrait",
-      "pixabayQuery": "woman stylist salon smiling",
-      "pexelsQuery": "hairdresser woman salon",
-      "fallbackColors": ["#F3EBE2", "#D9C3AE", "#9D6B51"],
-      "fallbackLabel": "Top-Stylistin",
-      "fallbackSublabel": "Glossing & Styling"
+      "query": "young male hairstylist portrait barbershop moody",
+      "fallbackQuery": "barber man smiling studio portrait dark",
+      "fallbackColors": [
+        "#0B0B0D",
+        "#1E1912",
+        "#C8A45D"
+      ],
+      "fallbackLabel": "Kronenklinge",
+      "fallbackSublabel": "Team 2 (Lukas)"
     },
-    "strop-hero": {
-      "id": "strop-hero",
-      "section": "Demo 3 — Strop (Hero)",
+    "d1-team-3": {
+      "id": "d1-team-3",
+      "group": "atelier-barbers",
+      "section": "Kronenklinge (Atelier Barbers) ? Team 3 (Samir)",
       "src": null,
-      "alt": "Urbaner Editorial-Barbershop in dunkler minimalistischer Optik",
-      "orientation": "landscape",
-      "pixabayQuery": "urban barbershop haircut stylish",
-      "pexelsQuery": "barbershop monochrome dark haircut",
-      "fallbackColors": ["#09090B", "#1F1D20", "#D95D39"],
-      "fallbackLabel": "SCHNITTWERK NORD",
-      "fallbackSublabel": "Dark Editorial Urban Barber"
-    },
-    "strop-look-1": {
-      "id": "strop-look-1",
-      "section": "Demo 3 — Strop (Editorial Look 1)",
-      "src": null,
-      "alt": "Moderner Crop-Haarschnitt mit sauberem Taper",
+      "alt": "Musterporträt Bart- und Konturenspezialist",
       "orientation": "portrait",
-      "pixabayQuery": "men haircut taper fade modern",
-      "pexelsQuery": "men modern haircut barbershop",
-      "fallbackColors": ["#111114", "#27272A", "#D95D39"],
-      "fallbackLabel": "LOOK 01 · CROP",
-      "fallbackSublabel": "Textured Taper"
+      "query": "bearded barber portrait modern barbershop",
+      "fallbackQuery": "barber specialist portrait holding comb",
+      "fallbackColors": [
+        "#0B0B0D",
+        "#1E1912",
+        "#C8A45D"
+      ],
+      "fallbackLabel": "Kronenklinge",
+      "fallbackSublabel": "Team 3 (Samir)"
     },
-    "strop-look-2": {
-      "id": "strop-look-2",
-      "section": "Demo 3 — Strop (Editorial Look 2)",
+    "d2-hero": {
+      "id": "d2-hero",
+      "group": "scissor",
+      "section": "Atelier Lichtblick (Scissor) ? Hero Hintergrund",
       "src": null,
-      "alt": "Urbaner Barbershop mit praeziser Maschinen- und Scherenarbeit",
+      "alt": "Heller Friseursalon bei einer sanften Balayage- und Styling-Behandlung",
+      "orientation": "landscape",
+      "query": "hair salon balayage styling bright natural light",
+      "fallbackQuery": "modern bright minimalist hair salon interior",
+      "fallbackColors": [
+        "#FAF6F0",
+        "#E5D5C3",
+        "#B47B5B"
+      ],
+      "fallbackLabel": "Atelier Lichtblick",
+      "fallbackSublabel": "Hero Hintergrund"
+    },
+    "d2-about": {
+      "id": "d2-about",
+      "group": "scissor",
+      "section": "Atelier Lichtblick (Scissor) ? Über uns",
+      "src": null,
+      "alt": "Persönliche Farb- und Typberatung in ruhiger Salon-Atmosphäre",
       "orientation": "portrait",
-      "pixabayQuery": "barber clippers haircut closeup",
-      "pexelsQuery": "barber hair clipper closeup",
-      "fallbackColors": ["#141418", "#2B2625", "#D95D39"],
-      "fallbackLabel": "LOOK 02 · FADE",
-      "fallbackSublabel": "Clean Lineup"
+      "query": "hairstylist consulting female client bright hair salon",
+      "fallbackQuery": "woman healthy shiny blonde hair waves salon",
+      "fallbackColors": [
+        "#FAF6F0",
+        "#E5D5C3",
+        "#B47B5B"
+      ],
+      "fallbackLabel": "Atelier Lichtblick",
+      "fallbackSublabel": "Über uns"
     },
-    "strop-studio": {
-      "id": "strop-studio",
-      "section": "Demo 3 — Strop (Studio)",
+    "d2-gallery-1": {
+      "id": "d2-gallery-1",
+      "group": "scissor",
+      "section": "Atelier Lichtblick (Scissor) ? Galerie 1 (Balayage)",
       "src": null,
-      "alt": "Minimalistischer Urban Barbershop mit Beton und Schwarzstahl",
-      "orientation": "landscape",
-      "pixabayQuery": "minimalist barbershop interior dark",
-      "pexelsQuery": "barbershop interior mirror dark",
-      "fallbackColors": ["#0D0D10", "#222024", "#D95D39"],
-      "fallbackLabel": "STUDIO ATMOSPHAERE",
-      "fallbackSublabel": "Urban · Direkt · Lautlos gut"
+      "alt": "Weicher Balayage-Farbverlauf mit gesundem Glanz",
+      "orientation": "portrait",
+      "query": "blonde balayage wavy hair back view salon result",
+      "fallbackQuery": "natural honey balayage hair styling portrait",
+      "fallbackColors": [
+        "#FAF6F0",
+        "#E5D5C3",
+        "#B47B5B"
+      ],
+      "fallbackLabel": "Atelier Lichtblick",
+      "fallbackSublabel": "Galerie 1 (Balayage)"
     },
-    "ace-hero": {
-      "id": "ace-hero",
-      "section": "Demo 4 — Ace Barbers (Hero)",
+    "d2-gallery-2": {
+      "id": "d2-gallery-2",
+      "group": "scissor",
+      "section": "Atelier Lichtblick (Scissor) ? Galerie 2 (Schnitt & Blowout)",
       "src": null,
-      "alt": "Klassischer Gentlemen's Barbershop mit dunklem Holz, Leder und Messing",
-      "orientation": "landscape",
-      "pixabayQuery": "vintage barbershop leather chair classic",
-      "pexelsQuery": "classic barbershop vintage chair",
-      "fallbackColors": ["#12100E", "#2C1E15", "#C9A24B"],
-      "fallbackLabel": "HERRENZIMMER 1924",
-      "fallbackSublabel": "Klassische Herrenpflege & Tradition"
+      "alt": "Voluminöses Föhnstyling nach einem präzisen Damenhaarschnitt",
+      "orientation": "portrait",
+      "query": "hairdresser blow drying woman hair brush bright salon",
+      "fallbackQuery": "fresh bob haircut woman smiling salon",
+      "fallbackColors": [
+        "#FAF6F0",
+        "#E5D5C3",
+        "#B47B5B"
+      ],
+      "fallbackLabel": "Atelier Lichtblick",
+      "fallbackSublabel": "Galerie 2 (Schnitt & Blowout)"
     },
-    "ace-shave": {
-      "id": "ace-shave",
-      "section": "Demo 4 — Ace Barbers (Nassrasur)",
+    "d2-gallery-3": {
+      "id": "d2-gallery-3",
+      "group": "scissor",
+      "section": "Atelier Lichtblick (Scissor) ? Galerie 3 (Salon-Interieur)",
       "src": null,
-      "alt": "Traditionelle Nassrasur mit Rasiermesser und Rasierschaum",
+      "alt": "Lichtdurchfluteter Damenfriseur mit warmen Naturtönen",
       "orientation": "landscape",
-      "pixabayQuery": "traditional straight razor shave barber",
-      "pexelsQuery": "barber shaving razor foam",
-      "fallbackColors": ["#17120F", "#3B2417", "#C9A24B"],
-      "fallbackLabel": "Messer-Nassrasur",
-      "fallbackSublabel": "Traditionelles Handwerk"
+      "query": "scandinavian bright hair salon mirrors wooden details",
+      "fallbackQuery": "aesthetic hair salon wash station clean bright",
+      "fallbackColors": [
+        "#FAF6F0",
+        "#E5D5C3",
+        "#B47B5B"
+      ],
+      "fallbackLabel": "Atelier Lichtblick",
+      "fallbackSublabel": "Galerie 3 (Salon-Interieur)"
     },
-    "ace-craft": {
-      "id": "ace-craft",
-      "section": "Demo 4 — Ace Barbers (Handwerk)",
+    "d2-team-1": {
+      "id": "d2-team-1",
+      "group": "scissor",
+      "section": "Atelier Lichtblick (Scissor) ? Team 1 (Hannah)",
       "src": null,
-      "alt": "Klassischer Herrenschnitt mit Schere und Kamm",
-      "orientation": "landscape",
-      "pixabayQuery": "barber scissors comb classic haircut",
-      "pexelsQuery": "barber scissors comb haircut",
-      "fallbackColors": ["#14110E", "#332217", "#B8903D"],
-      "fallbackLabel": "Scherenschnitt & Pomade",
-      "fallbackSublabel": "Zeitloser Stil"
+      "alt": "Musterporträt Friseurmeisterin und Inhaberin",
+      "orientation": "portrait",
+      "query": "female hair salon owner portrait warm natural light",
+      "fallbackQuery": "confident woman hairstylist smiling salon portrait",
+      "fallbackColors": [
+        "#FAF6F0",
+        "#E5D5C3",
+        "#B47B5B"
+      ],
+      "fallbackLabel": "Atelier Lichtblick",
+      "fallbackSublabel": "Team 1 (Hannah)"
     },
-    "ace-lounge": {
-      "id": "ace-lounge",
-      "section": "Demo 4 — Ace Barbers (Lounge)",
+    "d2-team-2": {
+      "id": "d2-team-2",
+      "group": "scissor",
+      "section": "Atelier Lichtblick (Scissor) ? Team 2 (Miriam)",
       "src": null,
-      "alt": "Gepflegte Gentlemen's Barbershop-Lounge mit Holz- und Lederdetails",
-      "orientation": "landscape",
-      "pixabayQuery": "barbershop vintage tools leather",
-      "pexelsQuery": "barber tools leather vintage",
-      "fallbackColors": ["#15110E", "#362318", "#C9A24B"],
-      "fallbackLabel": "Gentlemen's Lounge",
-      "fallbackSublabel": "Espresso · Ruhe · Handwerk"
+      "alt": "Musterporträt Master Colorist",
+      "orientation": "portrait",
+      "query": "female hair colorist portrait modern salon",
+      "fallbackQuery": "woman stylist holding hairbrush smiling portrait",
+      "fallbackColors": [
+        "#FAF6F0",
+        "#E5D5C3",
+        "#B47B5B"
+      ],
+      "fallbackLabel": "Atelier Lichtblick",
+      "fallbackSublabel": "Team 2 (Miriam)"
     },
-    "silenus-hero": {
-      "id": "silenus-hero",
-      "section": "Demo 5 — Silenus (Hero)",
+    "d2-team-3": {
+      "id": "d2-team-3",
+      "group": "scissor",
+      "section": "Atelier Lichtblick (Scissor) ? Team 3 (Nora)",
       "src": null,
-      "alt": "Moderner minimalistischer Grooming- und Bartsalon in warmen Erd- und Brauntonen",
-      "orientation": "landscape",
-      "pixabayQuery": "grooming beard care barber warm",
-      "pexelsQuery": "men grooming beard barber warm",
-      "fallbackColors": ["#1E1916", "#4A3A2E", "#9A7B56"],
-      "fallbackLabel": "BARTSACHE STUDIO",
-      "fallbackSublabel": "Modern Grooming & Beard Care"
+      "alt": "Musterporträt Top-Stylistin",
+      "orientation": "portrait",
+      "query": "young female hairdresser portrait natural light",
+      "fallbackQuery": "creative female hairstylist portrait studio",
+      "fallbackColors": [
+        "#FAF6F0",
+        "#E5D5C3",
+        "#B47B5B"
+      ],
+      "fallbackLabel": "Atelier Lichtblick",
+      "fallbackSublabel": "Team 3 (Nora)"
     },
-    "silenus-ritual": {
-      "id": "silenus-ritual",
-      "section": "Demo 5 — Silenus (Pflegeritual)",
+    "d3-hero": {
+      "id": "d3-hero",
+      "group": "strop",
+      "section": "Kiezschnitt (Strop) ? Hero Hintergrund",
       "src": null,
-      "alt": "Hochwertige Bartpflege mit Oel, Buerste und praeziser Kontur",
+      "alt": "Moderner Urban-Barbershop beim Schneiden eines frischen Taper Fades",
       "orientation": "landscape",
-      "pixabayQuery": "beard oil grooming brush men",
-      "pexelsQuery": "beard grooming salon men",
-      "fallbackColors": ["#241D18", "#574435", "#B5956F"],
-      "fallbackLabel": "Beard Sculpting",
-      "fallbackSublabel": "Kontur · Pflege · Ruhe"
+      "query": "urban barbershop haircut clippers fade neon modern",
+      "fallbackQuery": "modern street style barbershop cutting hair",
+      "fallbackColors": [
+        "#09090B",
+        "#1F1D20",
+        "#D95D39"
+      ],
+      "fallbackLabel": "Kiezschnitt",
+      "fallbackSublabel": "Hero Hintergrund"
     },
-    "silenus-space": {
-      "id": "silenus-space",
-      "section": "Demo 5 — Silenus (Space)",
+    "d3-about": {
+      "id": "d3-about",
+      "group": "strop",
+      "section": "Kiezschnitt (Strop) ? Über uns",
       "src": null,
-      "alt": "Minimalistisches Salon-Interior in warmem Holz und Sandtonen",
+      "alt": "Detailaufnahme präziser Maschinenarbeit im Kiez-Barbershop",
+      "orientation": "portrait",
+      "query": "barber clippers trim close up urban barbershop",
+      "fallbackQuery": "barbershop crew working modern interior",
+      "fallbackColors": [
+        "#09090B",
+        "#1F1D20",
+        "#D95D39"
+      ],
+      "fallbackLabel": "Kiezschnitt",
+      "fallbackSublabel": "Über uns"
+    },
+    "d3-gallery-1": {
+      "id": "d3-gallery-1",
+      "group": "strop",
+      "section": "Kiezschnitt (Strop) ? Galerie 1 (Taper Fade)",
+      "src": null,
+      "alt": "Sauberer Taper Fade im Seitenprofil",
+      "orientation": "square",
+      "query": "fresh taper fade haircut young man side profile",
+      "fallbackQuery": "modern men haircut fade clean line",
+      "fallbackColors": [
+        "#09090B",
+        "#1F1D20",
+        "#D95D39"
+      ],
+      "fallbackLabel": "Kiezschnitt",
+      "fallbackSublabel": "Galerie 1 (Taper Fade)"
+    },
+    "d3-gallery-2": {
+      "id": "d3-gallery-2",
+      "group": "strop",
+      "section": "Kiezschnitt (Strop) ? Galerie 2 (Bart-Lineup)",
+      "src": null,
+      "alt": "Exakt gezogene Bartkontur mit dem Rasiermesser",
+      "orientation": "square",
+      "query": "barber beard lineup razor sharp contour",
+      "fallbackQuery": "man fresh beard trim barbershop",
+      "fallbackColors": [
+        "#09090B",
+        "#1F1D20",
+        "#D95D39"
+      ],
+      "fallbackLabel": "Kiezschnitt",
+      "fallbackSublabel": "Galerie 2 (Bart-Lineup)"
+    },
+    "d3-gallery-3": {
+      "id": "d3-gallery-3",
+      "group": "strop",
+      "section": "Kiezschnitt (Strop) ? Galerie 3 (Atmosphäre)",
+      "src": null,
+      "alt": "Urbanes Barbershop-Interieur im modernen Kiez-Stil",
       "orientation": "landscape",
-      "pixabayQuery": "minimalist salon interior wood warm",
-      "pexelsQuery": "warm minimalist salon interior",
-      "fallbackColors": ["#EAE0D5", "#C7B29B", "#6B533E"],
-      "fallbackLabel": "Ruhiger Raum",
-      "fallbackSublabel": "Warm-Braun & Minimalismus"
+      "query": "industrial modern barbershop chairs concrete brick interior",
+      "fallbackQuery": "stylish urban barber studio interior",
+      "fallbackColors": [
+        "#09090B",
+        "#1F1D20",
+        "#D95D39"
+      ],
+      "fallbackLabel": "Kiezschnitt",
+      "fallbackSublabel": "Galerie 3 (Atmosphäre)"
+    },
+    "d3-team-1": {
+      "id": "d3-team-1",
+      "group": "strop",
+      "section": "Kiezschnitt (Strop) ? Team 1 (Emre)",
+      "src": null,
+      "alt": "Musterporträt Gründer und Lead Barber",
+      "orientation": "portrait",
+      "query": "young urban barber portrait tattoos casual",
+      "fallbackQuery": "modern male barber smiling portrait shop",
+      "fallbackColors": [
+        "#09090B",
+        "#1F1D20",
+        "#D95D39"
+      ],
+      "fallbackLabel": "Kiezschnitt",
+      "fallbackSublabel": "Team 1 (Emre)"
+    },
+    "d3-team-2": {
+      "id": "d3-team-2",
+      "group": "strop",
+      "section": "Kiezschnitt (Strop) ? Team 2 (Nico)",
+      "src": null,
+      "alt": "Musterporträt Urban Barber",
+      "orientation": "portrait",
+      "query": "stylish male barber portrait holding clippers",
+      "fallbackQuery": "young hairdresser man modern portrait",
+      "fallbackColors": [
+        "#09090B",
+        "#1F1D20",
+        "#D95D39"
+      ],
+      "fallbackLabel": "Kiezschnitt",
+      "fallbackSublabel": "Team 2 (Nico)"
+    },
+    "d3-team-3": {
+      "id": "d3-team-3",
+      "group": "strop",
+      "section": "Kiezschnitt (Strop) ? Team 3 (Karim)",
+      "src": null,
+      "alt": "Musterporträt Barber und Bart-Spezialist",
+      "orientation": "portrait",
+      "query": "barber man portrait modern barbershop background",
+      "fallbackQuery": "male barber smiling crossing arms portrait",
+      "fallbackColors": [
+        "#09090B",
+        "#1F1D20",
+        "#D95D39"
+      ],
+      "fallbackLabel": "Kiezschnitt",
+      "fallbackSublabel": "Team 3 (Karim)"
+    },
+    "d4-hero": {
+      "id": "d4-hero",
+      "group": "ace-barbers",
+      "section": "Berliner Klassik (Ace Barbers) ? Hero Hintergrund",
+      "src": null,
+      "alt": "Klassischer Gentlemen's Barbershop mit Holz, Leder und warmem Licht",
+      "orientation": "landscape",
+      "query": "classic vintage barbershop interior wood leather warm light",
+      "fallbackQuery": "traditional barber cutting gentleman hair scissors",
+      "fallbackColors": [
+        "#12100E",
+        "#2C1E15",
+        "#C9A24B"
+      ],
+      "fallbackLabel": "Berliner Klassik",
+      "fallbackSublabel": "Hero Hintergrund"
+    },
+    "d4-about": {
+      "id": "d4-about",
+      "group": "ace-barbers",
+      "section": "Berliner Klassik (Ace Barbers) ? Über uns",
+      "src": null,
+      "alt": "Traditionelles Rasierwerkzeug mit Pinsel, Seife und Messer",
+      "orientation": "portrait",
+      "query": "traditional shaving brush foam straight razor barbershop",
+      "fallbackQuery": "gentleman hot towel shave barbershop close up",
+      "fallbackColors": [
+        "#12100E",
+        "#2C1E15",
+        "#C9A24B"
+      ],
+      "fallbackLabel": "Berliner Klassik",
+      "fallbackSublabel": "Über uns"
+    },
+    "d4-gallery-1": {
+      "id": "d4-gallery-1",
+      "group": "ace-barbers",
+      "section": "Berliner Klassik (Ace Barbers) ? Galerie 1 (Scherenschnitt)",
+      "src": null,
+      "alt": "Präziser klassischer Herrenhaarschnitt mit Schere und Kamm",
+      "orientation": "square",
+      "query": "barber scissor haircut gentleman classic side part",
+      "fallbackQuery": "classic men haircut comb scissors close up",
+      "fallbackColors": [
+        "#12100E",
+        "#2C1E15",
+        "#C9A24B"
+      ],
+      "fallbackLabel": "Berliner Klassik",
+      "fallbackSublabel": "Galerie 1 (Scherenschnitt)"
+    },
+    "d4-gallery-2": {
+      "id": "d4-gallery-2",
+      "group": "ace-barbers",
+      "section": "Berliner Klassik (Ace Barbers) ? Galerie 2 (Nassrasur)",
+      "src": null,
+      "alt": "Klassische Nassrasur mit heißer Kompresse",
+      "orientation": "square",
+      "query": "classic wet shave barber foam towel gentleman",
+      "fallbackQuery": "barber applying warm towel man face",
+      "fallbackColors": [
+        "#12100E",
+        "#2C1E15",
+        "#C9A24B"
+      ],
+      "fallbackLabel": "Berliner Klassik",
+      "fallbackSublabel": "Galerie 2 (Nassrasur)"
+    },
+    "d4-gallery-3": {
+      "id": "d4-gallery-3",
+      "group": "ace-barbers",
+      "section": "Berliner Klassik (Ace Barbers) ? Galerie 3 (Details)",
+      "src": null,
+      "alt": "Gepflegte Ledersessel und klassische Spiegel im Herrensalon",
+      "orientation": "landscape",
+      "query": "vintage barber chairs mirror warm wood gentleman salon",
+      "fallbackQuery": "classic barbershop leather chair aesthetic",
+      "fallbackColors": [
+        "#12100E",
+        "#2C1E15",
+        "#C9A24B"
+      ],
+      "fallbackLabel": "Berliner Klassik",
+      "fallbackSublabel": "Galerie 3 (Details)"
+    },
+    "d4-team-1": {
+      "id": "d4-team-1",
+      "group": "ace-barbers",
+      "section": "Berliner Klassik (Ace Barbers) ? Team 1 (Stefan)",
+      "src": null,
+      "alt": "Musterporträt Friseurmeister und Inhaber",
+      "orientation": "portrait",
+      "query": "mature master barber portrait classic barbershop apron",
+      "fallbackQuery": "experienced male hairdresser portrait warm light",
+      "fallbackColors": [
+        "#12100E",
+        "#2C1E15",
+        "#C9A24B"
+      ],
+      "fallbackLabel": "Berliner Klassik",
+      "fallbackSublabel": "Team 1 (Stefan)"
+    },
+    "d4-team-2": {
+      "id": "d4-team-2",
+      "group": "ace-barbers",
+      "section": "Berliner Klassik (Ace Barbers) ? Team 2 (Marco)",
+      "src": null,
+      "alt": "Musterporträt Master Barber für Nassrasur",
+      "orientation": "portrait",
+      "query": "classic italian barber portrait well groomed",
+      "fallbackQuery": "male barber portrait vintage shop",
+      "fallbackColors": [
+        "#12100E",
+        "#2C1E15",
+        "#C9A24B"
+      ],
+      "fallbackLabel": "Berliner Klassik",
+      "fallbackSublabel": "Team 2 (Marco)"
+    },
+    "d4-team-3": {
+      "id": "d4-team-3",
+      "group": "ace-barbers",
+      "section": "Berliner Klassik (Ace Barbers) ? Team 3 (Janis)",
+      "src": null,
+      "alt": "Musterporträt Herrenfriseur",
+      "orientation": "portrait",
+      "query": "gentleman barber portrait shirt classic salon",
+      "fallbackQuery": "male hairstylist portrait holding scissors warm",
+      "fallbackColors": [
+        "#12100E",
+        "#2C1E15",
+        "#C9A24B"
+      ],
+      "fallbackLabel": "Berliner Klassik",
+      "fallbackSublabel": "Team 3 (Janis)"
+    },
+    "d5-hero": {
+      "id": "d5-hero",
+      "group": "silenus",
+      "section": "Nordkante (Silenus) ? Hero Hintergrund",
+      "src": null,
+      "alt": "Minimalistischer Grooming- und Bart-Salon mit ruhigen Naturtönen",
+      "orientation": "landscape",
+      "query": "minimalist scandinavian grooming salon interior natural light",
+      "fallbackQuery": "modern clean barber studio green plants wood",
+      "fallbackColors": [
+        "#1E1916",
+        "#4A3A2E",
+        "#9A7B56"
+      ],
+      "fallbackLabel": "Nordkante",
+      "fallbackSublabel": "Hero Hintergrund"
+    },
+    "d5-about": {
+      "id": "d5-about",
+      "group": "silenus",
+      "section": "Nordkante (Silenus) ? Über uns",
+      "src": null,
+      "alt": "Pflanzliche Bartpflege-Produkte in ruhigem, minimalistischem Ambiente",
+      "orientation": "portrait",
+      "query": "men beard oil grooming bottle minimalist wood stone",
+      "fallbackQuery": "barber applying beard oil natural care",
+      "fallbackColors": [
+        "#1E1916",
+        "#4A3A2E",
+        "#9A7B56"
+      ],
+      "fallbackLabel": "Nordkante",
+      "fallbackSublabel": "Über uns"
+    },
+    "d5-gallery-1": {
+      "id": "d5-gallery-1",
+      "group": "silenus",
+      "section": "Nordkante (Silenus) ? Galerie 1 (Bart-Architektur)",
+      "src": null,
+      "alt": "Natürlich geformter Vollbart mit sauberer Kontur",
+      "orientation": "square",
+      "query": "well groomed beard man minimalist portrait natural light",
+      "fallbackQuery": "barber shaping full beard scissors clean studio",
+      "fallbackColors": [
+        "#1E1916",
+        "#4A3A2E",
+        "#9A7B56"
+      ],
+      "fallbackLabel": "Nordkante",
+      "fallbackSublabel": "Galerie 1 (Bart-Architektur)"
+    },
+    "d5-gallery-2": {
+      "id": "d5-gallery-2",
+      "group": "silenus",
+      "section": "Nordkante (Silenus) ? Galerie 2 (Kopfhaut & Dampf)",
+      "src": null,
+      "alt": "Entspannendes Dampf- und Kopfhaut-Treatment für Herren",
+      "orientation": "square",
+      "query": "man relaxing facial steam towel spa grooming",
+      "fallbackQuery": "scalp massage hair wash men salon relaxing",
+      "fallbackColors": [
+        "#1E1916",
+        "#4A3A2E",
+        "#9A7B56"
+      ],
+      "fallbackLabel": "Nordkante",
+      "fallbackSublabel": "Galerie 2 (Kopfhaut & Dampf)"
+    },
+    "d5-gallery-3": {
+      "id": "d5-gallery-3",
+      "group": "silenus",
+      "section": "Nordkante (Silenus) ? Galerie 3 (Studio-Detail)",
+      "src": null,
+      "alt": "Aufgeräumtes Studio-Design mit klaren Linien und warmen Materialien",
+      "orientation": "landscape",
+      "query": "minimalist salon mirror ceramic sink neutral aesthetic",
+      "fallbackQuery": "scandinavian hair studio interior clean lines",
+      "fallbackColors": [
+        "#1E1916",
+        "#4A3A2E",
+        "#9A7B56"
+      ],
+      "fallbackLabel": "Nordkante",
+      "fallbackSublabel": "Galerie 3 (Studio-Detail)"
+    },
+    "d5-team-1": {
+      "id": "d5-team-1",
+      "group": "silenus",
+      "section": "Nordkante (Silenus) ? Team 1 (Malte)",
+      "src": null,
+      "alt": "Musterporträt Gründer und Grooming-Spezialist",
+      "orientation": "portrait",
+      "query": "scandinavian male barber portrait minimalist bright",
+      "fallbackQuery": "bearded stylist man neutral background portrait",
+      "fallbackColors": [
+        "#1E1916",
+        "#4A3A2E",
+        "#9A7B56"
+      ],
+      "fallbackLabel": "Nordkante",
+      "fallbackSublabel": "Team 1 (Malte)"
+    },
+    "d5-team-2": {
+      "id": "d5-team-2",
+      "group": "silenus",
+      "section": "Nordkante (Silenus) ? Team 2 (Bastian)",
+      "src": null,
+      "alt": "Musterporträt Senior Stylist",
+      "orientation": "portrait",
+      "query": "male hairstylist portrait minimalist modern salon",
+      "fallbackQuery": "young barber man clean shirt natural light portrait",
+      "fallbackColors": [
+        "#1E1916",
+        "#4A3A2E",
+        "#9A7B56"
+      ],
+      "fallbackLabel": "Nordkante",
+      "fallbackSublabel": "Team 2 (Bastian)"
+    },
+    "d5-team-3": {
+      "id": "d5-team-3",
+      "group": "silenus",
+      "section": "Nordkante (Silenus) ? Team 3 (Klara)",
+      "src": null,
+      "alt": "Musterporträt Bart- und Kopfhaut-Therapeutin",
+      "orientation": "portrait",
+      "query": "female esthetician skincare specialist portrait bright minimal",
+      "fallbackQuery": "smiling female salon therapist neutral portrait",
+      "fallbackColors": [
+        "#1E1916",
+        "#4A3A2E",
+        "#9A7B56"
+      ],
+      "fallbackLabel": "Nordkante",
+      "fallbackSublabel": "Team 3 (Klara)"
     }
   }
 }

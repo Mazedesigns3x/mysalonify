@@ -2,20 +2,22 @@
 
 100 % eigener, rechtssicherer Next.js-16-Code (Tailwind CSS v4, TypeScript) — **0 Framer-Mirrors, 0 gescrapte Bilder, 0 npm-Schwachstellen**.
 
-## Enthaltene Routen (ein einziges Deployment!)
+## Enthaltene Routen (ein einziges Deployment, Root Directory `./`)
 
-- `/` — MySalonify.de Hauptseite (datengetrieben über `src/data/mysalonify_copy_data.json`)
-- `/demos/atelier-barbers` — Dark & Gold Premium-Barbershop (*Klinge & Kontur*)
-- `/demos/scissor` — Warm & Creme Friseur & Balayage (*Atelier Glanz*, inkl. Vorher/Nachher-Slider)
-- `/demos/strop` — Dark Editorial Urban-Barbershop (*Schnittwerk Nord*, inkl. Berlin Live-Status)
-- `/demos/ace-barbers` — Klassischer Gentlemen's Barbershop (*Herrenzimmer 1924*)
-- `/demos/silenus` — Moderner Warm-Braun Grooming- & Bart-Salon (*Bartsache Studio*)
+Alle Inhalte der Hauptseite und aller 5 Demos kommen direkt aus `src/data/mysalonify_copy_data.json` (Miras validierte Copy-Datei):
+
+- `/` — **MySalonify.de** Hauptseite (Hero, Problem, Lösung, 5 Demos, Pakete 490 € / 890 € / 1.490 €, 7-Tage-Ablauf, Team/Trust, FAQ, Kontaktformular)
+- `/demos/atelier-barbers` *(Redirect: `/demos/kronenklinge`)* — **Kronenklinge Barber Atelier** (Dark & Gold Premium-Barbershop)
+- `/demos/scissor` *(Redirect: `/demos/atelier-lichtblick`)* — **Atelier Lichtblick Haarkunst** (Warm & Creme Friseur & Balayage, inkl. Vorher/Nachher-Slider)
+- `/demos/strop` *(Redirect: `/demos/kiezschnitt`)* — **Kiezschnitt Barbershop** (Dark Editorial Urban-Barbershop, inkl. Berlin Live-Öffnungsstatus)
+- `/demos/ace-barbers` *(Redirect: `/demos/herrensalon-berliner-klassik`)* — **Herrensalon Berliner Klassik** (Klassischer Gentlemen's Barbershop)
+- `/demos/silenus` *(Redirect: `/demos/nordkante`)* — **Nordkante Grooming & Bartkultur** (Moderner Warm-Braun Grooming- & Bart-Salon)
 - `/impressum`, `/datenschutz`, `/agb` — Rechtstext-Entwürfe mit gelb markierten `[PLATZHALTER]`-Hinweisen
 - `/api/contact` — Kontaktformular (Resend API + Honeypot + Rate-Limit + sicherer Preview-Fallback)
 
-Alle `/demos/*`-Routen senden automatisch `X-Robots-Tag: noindex, nofollow`.
+Alle `/demos/*`-Routen senden immer `X-Robots-Tag: noindex, nofollow` (die Hauptseite standardmäßig ebenfalls, bis in Production `ENABLE_INDEXING=true` gesetzt wird).
 
-## Lokal starten
+## Lokal starten (Node.js 24)
 
 ```bash
 npm install
@@ -29,28 +31,28 @@ npm run check
 npm audit
 ```
 
-## Bilder über Pixabay & Pexels ziehen (`scripts/fetch-media.mjs`)
+## Alle 46 Bildslots über Pexels & Pixabay ziehen (`scripts/fetch-media.mjs`)
+
+Alle **46 Bildslots** aus `mysalonify_copy_data.json` (6 Hauptseite + 5 × 8 Demo-Slots) sind in `src/data/media-manifest.json` verdrahtet (inkl. `query`, `fallbackQuery`, `orientation` & deutschem `alt`-Text).
 
 1. Keys in `.env.local` (niemals committen!) oder als ENV-Variablen setzen:
    ```bash
-   PIXABAY_API_KEY=...
    PEXELS_API_KEY=...
+   PIXABAY_API_KEY=...
    ```
 2. Skript starten:
    ```bash
    npm run fetch-media
+   # Optional zuerst prüfen:
+   node scripts/fetch-media.mjs --dry-run
+   # Optional nur eine Gruppe oder mit bestehender Key-Datei:
+   node scripts/fetch-media.mjs --group=main
+   node scripts/fetch-media.mjs --key-file="C:\pfad\zu\keys.env"
    ```
-   - Lädt lizenzsichere Bilder für alle 25 Bildslots nach `public/images/<slot>.jpg`
+   - Lädt lizenzsichere Bilder für alle **46 Slots** nach `public/images/<slot>.jpg` (Duplikat-Schutz aktiv)
    - Aktualisiert automatisch `src/data/media-manifest.json`
-   - Erzeugt `MEDIA_CREDITS.json` (vollständiger Quellen- & Lizenznachweis je Bild)
+   - Erzeugt `MEDIA_CREDITS.json` & `public/MEDIA_CREDITS.json` (vollständiger Quellen- & Lizenznachweis je Bild)
 
-## Finale Copy von Mira einhängen
+## Neues gemeinsames Vercel-Konto (`Mysalonify@gmail.com` / `my-salonify`)
 
-```bash
-npm run import-copy -- "C:\pfad\zu\mysalonify_copy_data.json"
-npm run build
-```
-
-## Neues gemeinsames Vercel-Konto (Mazen & Maho)
-
-Siehe **[VERCEL_SETUP_5_SCHRITTE.md](./VERCEL_SETUP_5_SCHRITTE.md)**.
+Siehe **[VERCEL_SETUP_5_SCHRITTE.md](./VERCEL_SETUP_5_SCHRITTE.md)** (`Root Directory: ./`, Branch `launch/clean-mysalonify-all-demos`, Node.js `24.x`).

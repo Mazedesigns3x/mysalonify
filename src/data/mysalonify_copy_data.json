@@ -1,259 +1,1687 @@
 {
-  "brand": {
-    "name": "MySalonify",
-    "domain": "MySalonify.de",
-    "tagline": "Moderne Websites für Friseursalons, Barbershops & Beautystudios.",
-    "emailPlaceholder": "hallo@mysalonify.de",
-    "b2bNotice": "Angebot ausschließlich für gewerbliche Kunden (§ 14 BGB)."
-  },
-  "hero": {
-    "badge": "Speziell für Friseursalons & Barbershops im DACH-Raum",
-    "headline": "Ihre neue Salon-Website — modern, mobil-perfekt und in 3 Werktagen als Vorschau bereit.",
-    "subheadline": "Wählen Sie eine unserer 5 geprüften Salon-Vorlagen, senden Sie uns in 10 Minuten Ihre Preise, Fotos und Ihren bestehenden Buchungslink — wir bauen Ihre fertige Website ohne Agentur-Chaos und ohne Lock-in.",
-    "primaryCta": "Alle 5 Live-Demos ansehen",
-    "secondaryCta": "Unverbindlich anfragen",
-    "trustPoints": [
-      "Erste klickbare Vorschau in 3 Werktagen nach Material-Eingang",
-      "100 % Mobil-optimiert für Instagram- & Google-Besucher",
-      "Anbindung Ihres Buchungslinks (Treatwell, Planity, Shore, TIMIFY, WhatsApp)",
-      "Kein Lock-in: Ihre Domain bleibt immer Ihr Eigentum"
-    ]
-  },
-  "demosSection": {
-    "eyebrow": "5 Design-Vorlagen · 100 % sauberer eigener Code",
-    "title": "Klicken Sie sich live durch unsere 5 Salon-Stile",
-    "subtitle": "Jede Vorlage wird individuell auf Ihren Salon, Ihre Farben, Ihre Preisliste und Ihr Buchungssystem angepasst — schnell geladen, DSGVO-sauber und mobil einwandfrei bedienbar.",
-    "items": [
+  "meta": {
+    "version": "1.0.0",
+    "createdAt": "2026-11-30",
+    "author": "Mira (Markt & Inbound-Strategin)",
+    "targetDomain": "mysalonify.de",
+    "locale": "de-DE",
+    "currency": "EUR",
+    "priceBasis": "netto (zzgl. gesetzl. MwSt. bzw. ggf. § 19 UStG Hinweis bei Kleinunternehmerregelung)",
+    "pilotScope": "Pilotangebot für Kunden 1–5: Fertige, mobil-perfekte Salon-Website mit integriertem bestehendem Buchungslink (z. B. Treatwell, Planity, Shore, TIMIFY). Eigene Software- oder KI-Module folgen erst in späteren Ausbaustufen.",
+    "researchSources": [
       {
-        "slug": "atelier-barbers",
-        "href": "/demos/atelier-barbers",
-        "templateName": "Atelier Barbers",
-        "sampleBrand": "Klinge & Kontur",
-        "category": "Barbershop",
-        "styleTag": "Dark & Gold · Premium",
-        "imageSlot": "atelier-hero",
-        "summary": "Edler, kontrastreicher Premium-Barbershop in Tiefschwarz und gebürstetem Gold — ideal für gehobene Herrensalons.",
-        "highlights": [
-          "Markante Hero-Bühne & Signature-Leistungen",
-          "Übersichtliche mobile Preisliste",
-          "Team-Vorstellung & Buchungs-CTA"
-        ],
-        "accentClass": "from-amber-500/20 to-zinc-900"
+        "id": "branchenpuls-2026",
+        "title": "Branchenpuls der Beauty-Branche (studiolution Echtzeit-Daten Deutschland)",
+        "date": "2026-10",
+        "finding": "Rund 40 % der Online-Buchungen in deutschen Salons erfolgen außerhalb der Öffnungszeiten; der Ø-Anteil online gebuchter Termine lag im Okt. 2026 bei 23,9 %."
       },
       {
-        "slug": "scissor",
-        "href": "/demos/scissor",
-        "templateName": "Scissor",
-        "sampleBrand": "Atelier Glanz",
-        "category": "Friseur & Balayage",
-        "styleTag": "Warm & Creme · Editorial",
-        "imageSlot": "scissor-hero",
-        "summary": "Helles, elegantes Friseur- & Colorations-Design in warmen Creme- und Sandtönen — inklusive interaktivem Vorher/Nachher-Slider.",
-        "highlights": [
-          "Interaktiver Vorher/Nachher-Vergleich für Balayage",
-          "Kategorisierte Leistungs- & Preisliste",
-          "Einladende, ruhige Damen-/Unisex-Ästhetik"
-        ],
-        "accentClass": "from-orange-200/40 to-stone-200"
+        "id": "phorest-dach",
+        "title": "Phorest DACH-Auswertung (Analyse von über 5.000 Salons & Spas)",
+        "date": "2025",
+        "finding": "Im DACH-Raum erfolgen 32 % der Online-Buchungen morgens vor 9 Uhr und 18 % abends nach 18 Uhr (zusammen 50 % außerhalb typischer Kernzeiten)."
       },
       {
-        "slug": "strop",
-        "href": "/demos/strop",
-        "templateName": "Strop",
-        "sampleBrand": "Schnittwerk Nord",
-        "category": "Barbershop",
-        "styleTag": "Dark Editorial · Urban",
-        "imageSlot": "strop-hero",
-        "summary": "Kompromisslos moderner Großstadt-Barbershop mit großer Editorial-Typografie, Lookbook-Raster und Live-Öffnungsstatus.",
-        "highlights": [
-          "Live-Öffnungsstatus (Europe/Berlin)",
-          "Starkes Lookbook & klare Tabellen-Preisliste",
-          "Gemacht für junge, urbane Lauf- & Stammkundschaft"
-        ],
-        "accentClass": "from-orange-600/25 to-zinc-950"
+        "id": "calendall-2026",
+        "title": "Calendall-Studie „Digitalisierung im Friseursalon“ (n = 173 DACH-Salons)",
+        "date": "2026-10",
+        "finding": "Mit Online-Buchung sinken tägliche Terminanrufe im Schnitt von 7,0 auf 3,2 pro Tag (−54 %); Salons sparen Ø 2,8 Stunden pro Woche."
       },
       {
-        "slug": "ace-barbers",
-        "href": "/demos/ace-barbers",
-        "templateName": "Ace Barbers",
-        "sampleBrand": "Herrenzimmer 1924",
-        "category": "Barbershop",
-        "styleTag": "Leder & Tradition · Classic",
-        "imageSlot": "ace-hero",
-        "summary": "Klassisches Gentlemen's-Barbershop-Design in warmem Dunkelbraun, Leder-Akzenten und Messing — für traditionelle Handwerkskunst.",
-        "highlights": [
-          "Traditions-Story & klassisches Gentlemen's Menü",
-          "Meister-Profile mit Erfahrung & Spezialgebiet",
-          "Walk-in- & Termin-Hinweis klar getrennt"
-        ],
-        "accentClass": "from-amber-800/30 to-stone-950"
+        "id": "bitkom-2025",
+        "title": "Bitkom Research Umfrage zu Terminbuchung & Telefonverhalten (n = 1.004 ab 16 J.)",
+        "date": "2025-04",
+        "finding": "32 % vereinbaren Dienstleister-/Friseurtermine lieber online als per Anruf; 36 % (und 44 % der 16–29-Jährigen) haben Anrufe schon aus Unbehagen aufgeschoben."
       },
       {
-        "slug": "silenus",
-        "href": "/demos/silenus",
-        "templateName": "Silenus",
-        "sampleBrand": "Bartsache Studio",
-        "category": "Grooming",
-        "styleTag": "Warm-Braun · Minimalistisch",
-        "imageSlot": "silenus-hero",
-        "summary": "Ruhiger, minimalistischer Grooming- & Bart-Salon mit warmen Erdtönen, großzügigem Weißraum und fokussierten Pflege-Ritualen.",
-        "highlights": [
-          "Klare Ritual-Pakete für Haar & Bart",
-          "Minimalistische Zwei-Spalten-Preistafel",
-          "Entspannte Boutique-Atmosphäre auf jedem Display"
-        ],
-        "accentClass": "from-amber-900/25 to-stone-900"
+        "id": "treatwell-2026",
+        "title": "Treatwell Deutschland Preis- & Provisionsmodell",
+        "date": "2026",
+        "finding": "35 % Neukunden-Provision (zzgl. MwSt.) bei Buchung über den Marktplatz (erneut nach 12 Monaten Pause), aber 0 % Provision über das eigene Website-Buchungswidget."
+      },
+      {
+        "id": "agenturpreise-de-2026",
+        "title": "Marktvergleich Website-Kosten Friseur/Barbershop Deutschland & Berlin",
+        "date": "2026",
+        "finding": "Spezialisierte Salon-/Webagenturen liegen in DE typischerweise bei 1.500–4.000 €+ (Buchungsintegration oft 300–800 € extra) und mehrwöchigen Abstimmungen."
       }
     ]
   },
-  "pricing": {
-    "eyebrow": "Transparente B2B-Preise ohne versteckte Kosten",
-    "title": "Klare Pakete für Ihren Salon-Start",
-    "subtitle": "Keine fünfstelligen Agentur-Rechnungen. Wählen Sie zwischen dem günstigen Kombi-Preis mit Pflege-Abo oder dem freien Einzelkauf — alle Preise gemäß § 19 UStG (Kleinunternehmer-Regelung, keine USt.-Ausweisung).",
-    "setupPlans": [
+  "mainSite": {
+    "seo": {
+      "title": "MySalonify – Websites für Friseursalons, Barbershops & Beauty-Studios",
+      "description": "Ihre mobil-perfekte Salon-Website mit integriertem Buchungslink – in 3 Werktagen nach Material-Eingang als fertige Handy-Vorschau. Fair, klar und ohne Agentur-Stress. Ab 399 € netto im Kombi-Paket."
+    },
+    "nav": {
+      "brandName": "MySalonify",
+      "links": [
+        { "label": "Warum MySalonify", "href": "#problem" },
+        { "label": "Demo-Vorlagen", "href": "#demos" },
+        { "label": "Ablauf", "href": "#ablauf" },
+        { "label": "Preise", "href": "#preise" },
+        { "label": "Fragen", "href": "#faq" }
+      ],
+      "primaryCta": "Demo ansehen",
+      "secondaryCta": "Kostenlos anfragen"
+    },
+    "hero": {
+      "eyebrow": "Für Friseursalons, Barbershops & Beauty-Studios im DACH-Raum",
+      "headline": "Ihr Handwerk am Stuhl ist erstklassig. Ihre Website sollte es auch sein.",
+      "subline": "Viele Salons verlieren täglich Wunschkunden an die Konkurrenz – nicht wegen schlechter Arbeit, sondern wegen einer fehlenden oder veralteten Website. Wir bauen Ihre mobil-perfekte Salon-Website mit Ihrem bestehenden Buchungslink. Ohne Agentur-Preise, ohne Technik-Chaos, in 3 Werktagen nach Material-Eingang als fertige Handy-Vorschau.",
+      "primaryCta": "Alle 5 Demo-Vorlagen ansehen",
+      "secondaryCta": "Unverbindlich anfragen",
+      "trustBar": [
+        "Pilotangebot für Kunden 1–5: ab 399 € netto im Kombi-Paket",
+        "Fertige Handy-Vorschau in 3 Werktagen nach Material-Eingang",
+        "Funktioniert mit Treatwell, Planity, Shore, TIMIFY & mehr",
+        "Erst freigeben, dann live gehen – keine versteckten Kosten"
+      ]
+    },
+    "painPoints": {
+      "eyebrow": "Die ehrliche Realität im Salon-Alltag",
+      "headline": "Sie stehen zehn Stunden am Stuhl – und verlieren genau dann Kunden, wenn das Licht im Laden aus ist.",
+      "intro": "Gute Friseure und Barbiere sind Handwerker, keine Webdesigner. Trotzdem entscheidet heute oft der erste Blick aufs Handy darüber, wer einen Termin bekommt.",
+      "items": [
+        {
+          "id": "abend-google",
+          "badge": "Nach Feierabend",
+          "title": "Kunden suchen abends auf dem Sofa – und klicken weiter",
+          "body": "Laut aktuellen Branchenauswertungen im DACH-Raum (Branchenpuls/studiolution 2026; Phorest DACH) werden rund 40 bis 50 % aller Online-Termine außerhalb der Öffnungszeiten gebucht. Wer auf Google keine überzeugende, mobil lesbare Website mit klaren Preisen und Buchungsbutton findet, landet binnen Sekunden beim nächsten Salon in der Liste.",
+          "impact": "Verlorene Neukunden, von denen Sie nie erfahren."
+        },
+        {
+          "id": "telefon-stress",
+          "badge": "Am Stuhl",
+          "title": "Dauernd klingelt das Telefon mitten im Schnitt oder bei der Farbe",
+          "body": "Entweder lassen Sie Ihren zahlenden Gast warten, um ans Telefon zu gehen – oder der Anruf geht ins Leere. Dabei zeigt eine repräsentative Bitkom-Umfrage (2025): Jeder dritte Mensch in Deutschland bucht Friseurtermine ohnehin lieber online statt anzurufen. Salons mit klarer Online-Buchung halbieren ihre täglichen Terminanrufe im Schnitt (Calendall-Studie 2026).",
+          "impact": "Unruhe im Salon und rund 2–3 Stunden verlorene Zeit pro Woche."
+        },
+        {
+          "id": "portal-falle",
+          "badge": "Ihre Marge",
+          "title": "Buchungsportale kassieren mit – und zeigen direkt Ihre Konkurrenz",
+          "body": "Marktplätze wie Treatwell nehmen für vermittelte Neukunden oft 35 % Provision auf den ersten Termin – und blenden unter Ihrem Profil gleich andere Salons ein. Über den Buchungslink auf Ihrer eigenen Website fallen diese Marktplatz-Provisionen in der Regel weg (0 % über das eigene Widget) und der Kunde gehört Ihrer eigenen Marke.",
+          "impact": "Mehr Marge pro Termin und echte Stammkunden statt Portal-Abhängigkeit."
+        },
+        {
+          "id": "agentur-angst",
+          "badge": "Kosten & Zeit",
+          "title": "Teure Agenturen oder nächtelanger Frust im Baukasten",
+          "body": "Klassische Webagenturen verlangen in Deutschland schnell 1.500 bis 4.000 € und mehr – inklusive wochenlanger Abstimmungen und Fachchinesisch. Und wer sich sonntags selbst am Baukasten versucht, bricht oft genervt ab oder lebt mit einer Seite, die billiger wirkt als der eigene Laden.",
+          "impact": "Das Thema Website bleibt monatelang liegen – obwohl es jeden Tag Geld kostet."
+        }
+      ],
+      "sourceNote": "Quellen: Branchenpuls/studiolution (10/2026), Phorest DACH-Studie, Calendall-Studie „Digitalisierung im Friseursalon“ (10/2026, n = 173), Bitkom Research (04/2025, n = 1.004), Treatwell Partner-Konditionen DE (2026)."
+    },
+    "solution": {
+      "eyebrow": "Die Lösung ohne Umwege",
+      "headline": "MySalonify ist die ehrliche Abkürzung zu einer Website, auf die Sie wirklich stolz sind.",
+      "subline": "Wir verkaufen Ihnen keine überladene Software, die Sie nicht brauchen. Im ersten Schritt lösen wir genau das Problem, das sofort Wirkung zeigt: Ihr professioneller Auftritt im Netz – perfekt auf dem Handy und direkt mit Ihrem bestehenden Buchungslink verbunden.",
+      "pillars": [
+        {
+          "title": "Design, das Ihrem Handwerk gerecht wird",
+          "description": "Statt austauschbarer Baukasten-Optik wählen Sie aus 5 speziell für Barbershops, Friseursalons und Beauty-Studios entwickelten Vorlagen – abgestimmt auf Ihr Farben-, Bild- und Leistungsprofil."
+        },
+        {
+          "title": "Für das Handy gebaut – dort, wo Ihre Kunden sind",
+          "description": "Klare Preisliste, schnelle Ladezeit, Öffnungszeiten, Anfahrt mit einem Tipp und ein unübersehbarer Termin-Button. Kein Zoomen, kein Suchen, kein Abspringen."
+        },
+        {
+          "title": "Ihr bestehendes Buchungssystem bleibt einfach drin",
+          "description": "Sie nutzen bereits Treatwell, Planity, Shore, TIMIFY, studiolution oder ein anderes Buchungstool? Wir binden Ihren bestehenden Buchungslink sauber ein – ohne Umstellung im Salonalltag. Eigene Software- oder KI-Module bieten wir bewusst erst später an."
+        },
+        {
+          "title": "In 3 Werktagen als fertige Vorschau auf Ihrem Handy",
+          "description": "Kein wochenlanges Hin-und-Her. Nach einem kurzen 10-Minuten-Fragebogen per WhatsApp und Ihrem Material-Eingang bauen wir Ihre komplette Seite und senden Ihnen nach 3 Werktagen die fertige Vorschau."
+        }
+      ]
+    },
+    "demoShowcase": {
+      "eyebrow": "5 fertige Stilrichtungen – 100 % echt erlebbar",
+      "headline": "Sehen Sie sich zuerst an, wie Ihr Salon online aussehen kann.",
+      "subline": "Keine leeren Versprechen, sondern fünf komplette, klickbare Muster-Websites. Suchen Sie sich die Richtung aus, die am besten zu Ihrem Laden passt – Texte, Farben, Preise, Bilder und Ihr Buchungslink passen wir komplett auf Ihren Salon an.",
+      "disclaimer": "Alle 5 Demos zeigen fiktive Muster-Salons als Design- und Funktionsvorschau. Ihre Website wird vollständig mit Ihren echten Daten, Preisen und Bildern erstellt.",
+      "cardCta": "Live-Demo öffnen",
+      "selectCta": "Diese Vorlage anfragen",
+      "demos": [
+        {
+          "id": "atelier-barbers",
+          "slug": "kronenklinge",
+          "templateBase": "Atelier Barbers",
+          "demoBrandName": "Kronenklinge Barber Atelier",
+          "style": "Dunkel & Gold · Premium-Barbershop",
+          "targetSalon": "Gehobene Barbershops, Herrensalons & Signature-Grooming",
+          "shortDescription": "Kontraststarker, edler Auftritt in Tiefschwarz und warmem Gold. Ideal für Barbershops, die präzise Fades, Nassrasuren und ein hochwertiges Ambiente selbstbewusst präsentieren wollen.",
+          "highlights": ["Edler Dark-Gold-Look", "Übersichtliche Leistungs- & Preisliste", "Starker Termin-Fokus auf Mobilgeräten"]
+        },
+        {
+          "id": "scissor",
+          "slug": "atelier-lichtblick",
+          "templateBase": "Scissor",
+          "demoBrandName": "Atelier Lichtblick Haarkunst",
+          "style": "Hell & Editorial · Damen-/Unisex-Friseur",
+          "targetSalon": "Damen- & Unisex-Salons mit Fokus auf Farbe, Balayage & Styling",
+          "shortDescription": "Luftiges, zeitloses Salon-Design mit viel Raum für Farb-Ergebnisse, Balayage-Pakete und persönliche Beratung. Schafft sofort Vertrauen bei anspruchsvollen Kundinnen und Kunden.",
+          "highlights": ["Helle, ruhige Premium-Optik", "Strukturierte Farb- & Balayage-Preise", "Einladende Team- & Beratungssektion"]
+        },
+        {
+          "id": "strop",
+          "slug": "kiezschnitt",
+          "templateBase": "Strop",
+          "demoBrandName": "Kiezschnitt Barbershop",
+          "style": "Modern & Urban · Kiez-Barbershop",
+          "targetSalon": "Moderne Urban-Barbershops, junge Teams & Street-Style-Cuts",
+          "shortDescription": "Klar, direkt und energiegeladen – ohne Schnörkel. Perfekt für moderne Barbershops mit treuer Stammkundschaft, schnellen Buchungen und starkem Charakter im Stadtteil.",
+          "highlights": ["Klare, urbane Typografie", "Blitzschneller Einstieg zur Buchung", "Perfekt für Handy-Nutzer & Walk-in-Infos"]
+        },
+        {
+          "id": "ace-barbers",
+          "slug": "herrensalon-berliner-klassik",
+          "templateBase": "Ace Barbers",
+          "demoBrandName": "Herrensalon Berliner Klassik",
+          "style": "Klassisch & Handwerklich · Gentlemen's Barbershop",
+          "targetSalon": "Traditionsbewusste Herrenfriseure & klassische Barbiere",
+          "shortDescription": "Warm, seriös und handwerklich verankert. Betont Meisterqualität, heiße Kompressen, klassische Messer-Rasur und persönliche Stammkundenpflege statt kurzlebiger Trends.",
+          "highlights": ["Zeitlose Gentlemen's-Ästhetik", "Klare Betonung von Meisterhandwerk", "Vertrauensbildende Präsentation von Team & Ritualen"]
+        },
+        {
+          "id": "silenus",
+          "slug": "nordkante",
+          "templateBase": "Silenus",
+          "demoBrandName": "Nordkante Grooming & Bartkultur",
+          "style": "Minimalistisch & Skandinavisch · Grooming- & Bart-Salon",
+          "targetSalon": "Moderne Grooming-Studios, Bart-Spezialisten & Concept-Salons",
+          "shortDescription": "Aufgeräumt, modern und ruhig mit starkem Fokus auf Bartpflege, Kopfhaut-Treatments und klare Linien. Wirkt sofort hochwertig, ohne aufdringlich zu sein.",
+          "highlights": ["Minimalistisches Concept-Design", "Klare Paket- & Pflege-Struktur", "Ruhige, hochwertige Markenwirkung"]
+        }
+      ]
+    },
+    "process": {
+      "eyebrow": "So einfach läuft es ab",
+      "headline": "In 3 klaren Schritten zur fertigen Salon-Website – ohne dass Sie am Computer sitzen müssen.",
+      "subline": "Sie schneiden weiter Haare. Wir übernehmen Technik, Aufbau, saubere Texte und die Einbindung Ihres Buchungslinks.",
+      "steps": [
+        {
+          "step": "01",
+          "title": "Vorlage wählen & Paket bestellen",
+          "duration": "Ca. 2 Minuten",
+          "description": "Sie suchen sich eine unserer 5 Demo-Vorlagen aus, entscheiden sich für das Kombi-Paket oder den Einzelkauf und schließen die Bestellung transparent ab."
+        },
+        {
+          "step": "02",
+          "title": "10-Minuten-Fragebogen per WhatsApp",
+          "duration": "Ca. 10 Minuten",
+          "description": "Kein langes Briefing-Gespräch. Sie schicken uns per WhatsApp Ihre Preisliste (gerne einfach als Foto), Öffnungszeiten, Ihren bestehenden Buchungslink und Ihre schönsten Salon-Fotos."
+        },
+        {
+          "step": "03",
+          "title": "Handy-Vorschau in 3 Werktagen → Freigabe → Livegang",
+          "duration": "3 Werktage nach Material-Eingang",
+          "description": "Innerhalb von 3 Werktagen nach komplettem Material-Eingang erhalten Sie Ihre fertige Website als klickbare Handy-Vorschau. Erst wenn Sie zufrieden sind und freigeben, schalten wir Ihre Seite live."
+        }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Pilotangebot für unsere ersten 5 Salons",
+      "headline": "Klare Preise. Keine Überraschungen. Kein Agentur-Aufschlag.",
+      "subline": "Alle Preise verstehen sich netto (zzgl. gesetzlicher MwSt., sofern anfallend). Sie entscheiden selbst: günstiger Start im Kombi-Paket mit Rundum-Pflege oder einmaliger Festpreis komplett ohne Abo.",
+      "pilotBadge": "Pilot-Konditionen für Kunden 1–5",
+      "includedInEveryWebsite": [
+        "Mobil-perfekte Salon-Website auf Basis Ihrer gewählten Demo-Vorlage",
+        "Saubere Einbindung Ihres bestehenden Buchungslinks (Treatwell, Planity, Shore, TIMIFY etc.)",
+        "Vollständige Leistungs- & Preisliste, Team, Öffnungszeiten & Google-Maps-Anfahrt",
+        "Fertige Handy-Vorschau in 3 Werktagen nach Material-Eingang inkl. 1 Korrekturrunde",
+        "Technische Grundoptimierung für lokale Google-Suchen & Vorbereitung für Impressum/Datenschutz"
+      ],
+      "options": [
+        {
+          "id": "kombi-basic",
+          "category": "Kombi-Paket",
+          "name": "Website + Pflege Basic",
+          "badge": "Günstiger Einstieg",
+          "recommended": false,
+          "oneTimePriceEurNet": 399,
+          "oneTimeLabel": "399 € einmalig (netto)",
+          "monthlyPriceEurNet": 29,
+          "monthlyLabel": "+ 29 € / Monat ab Monat 1 (netto)",
+          "promoNote": "Kein Technik-Stress ab dem ersten Tag.",
+          "features": [
+            "Komplette Salon-Website im Kombi-Vorteil (399 € statt 699 €)",
+            "Sicheres Hosting, SSL-Zertifikat & laufende Sicherheits-Updates",
+            "Technischer Betrieb & Überwachung der Erreichbarkeit",
+            "Kleine Text- oder Preisänderungen auf Zuruf per WhatsApp (fair im Rahmen)"
+          ],
+          "cta": "Kombi Basic anfragen"
+        },
+        {
+          "id": "kombi-premium",
+          "category": "Kombi-Paket",
+          "name": "Website + Pflege Premium",
+          "badge": "Beliebteste Wahl",
+          "recommended": true,
+          "oneTimePriceEurNet": 399,
+          "oneTimeLabel": "399 € einmalig (netto)",
+          "monthlyPriceEurNet": 49,
+          "monthlyLabel": "+ 49 € / Monat ab Monat 4 (netto)",
+          "promoNote": "Monate 1–3 gratis bei 12 Monaten Laufzeit (effektiv 3 Monate Pflege geschenkt).",
+          "features": [
+            "Komplette Salon-Website im Kombi-Vorteil (399 € statt 699 €)",
+            "Monate 1–3 komplett gratis (bei 12 Monaten Laufzeit)",
+            "Hosting, SSL, laufende Pflege & regelmäßige Aktualisierungen (Preise, Zeiten, Fotos)",
+            "Priorisierter WhatsApp-Support & lokale Sichtbarkeits-Pflege (Google-Basischeck)"
+          ],
+          "cta": "Kombi Premium anfragen"
+        },
+        {
+          "id": "kombi-vip",
+          "category": "Kombi-Paket",
+          "name": "Website + Business VIP",
+          "badge": "Rundum-Entlastung",
+          "recommended": false,
+          "oneTimePriceEurNet": 399,
+          "oneTimeLabel": "399 € einmalig (netto)",
+          "monthlyPriceEurNet": 149,
+          "monthlyLabel": "+ 149 € / Monat (netto)",
+          "promoNote": "Für stark ausgelastete Salons mit laufenden Aktionen & Wünschen.",
+          "features": [
+            "Komplette Salon-Website im Kombi-Vorteil (399 € statt 699 €)",
+            "Alle Leistungen aus Pflege Premium inklusive",
+            "Bis zu 2 Stunden individuelle Anpassungen pro Monat (z. B. Saison-Aktionen, neue Team-Mitglieder, neue Unterbereiche)",
+            "Direkter VIP-Ansprechpartner mit bevorzugter Umsetzung"
+          ],
+          "cta": "Business VIP anfragen"
+        },
+        {
+          "id": "einzelkauf",
+          "category": "Ohne Abo",
+          "name": "Website einzeln – ohne Abo",
+          "badge": "100 % frei",
+          "recommended": false,
+          "oneTimePriceEurNet": 699,
+          "oneTimeLabel": "699 € einmalig (netto)",
+          "monthlyPriceEurNet": 0,
+          "monthlyLabel": "0 € / Monat · keine Laufzeit",
+          "promoNote": "Einmal zahlen, fertig – keine monatliche Bindung.",
+          "features": [
+            "Komplette, mobil-perfekte Salon-Website auf Basis Ihrer Wunsch-Vorlage",
+            "Integration Ihres bestehenden Buchungslinks & aller Salon-Inhalte",
+            "1 Korrekturrunde vor Livegang inklusive",
+            "Übergabe bzw. Betrieb ohne monatliches Pflege-Abo (spätere Änderungen optional nach Aufwand)"
+          ],
+          "cta": "Einzelpaket anfragen"
+        }
+      ],
+      "footnote": "Hinweis zu den Pilot-Preisen: Alle genannten Beträge sind Nettopreise. Das Pilotangebot gilt für unsere ersten 5 Salon-Kunden und umfasst die fertige Website inkl. Einbindung Ihres bestehenden Buchungslinks. Erweiterte Software- oder KI-Module befinden sich im Aufbau und sind nicht Teil des Pilotpakets."
+    },
+    "trustGuarantee": {
+      "eyebrow": "Unser Versprechen an Sie",
+      "headline": "Keine großen Sprüche. Nur ehrliche Arbeit auf Augenhöhe.",
+      "subline": "Wir wissen, wie viele Salons schon schlechte Erfahrungen mit überteuerten Agenturen oder leeren Marketing-Versprechen gemacht haben. Deshalb arbeiten wir bewusst anders.",
+      "promises": [
+        {
+          "title": "Erst sehen, dann live gehen",
+          "description": "Sie kaufen nicht die Katze im Sack. Nach 3 Werktagen ab Material-Eingang prüfen Sie Ihre fertige Seite direkt auf Ihrem eigenen Smartphone. Erst nach Ihrer Freigabe geht sie online."
+        },
+        {
+          "title": "Keine erfundenen Zahlen, kein Verkaufsdruck",
+          "description": "Wir garantieren Ihnen keine erfundenen Umsatzwunder. Wir garantieren Ihnen eine technisch saubere, schnelle und vertrauenswürdige Salon-Website, die es Kunden leicht macht, bei Ihnen zu buchen."
+        },
+        {
+          "title": "Ihre Kunden gehören Ihnen",
+          "description": "Ihre Website stärkt Ihren eigenen Salon-Namen und leitet direkt zu Ihrem Buchungslink – statt Ihre Gäste auf eine Plattform zu schicken, die direkt darunter Ihre Konkurrenz anzeigt."
+        },
+        {
+          "title": "Direkter Kontakt zu den Gründern",
+          "description": "Kein anonymes Callcenter, kein Ticketsystem. Sie sprechen direkt per WhatsApp oder Telefon mit uns – in normalem Deutsch und auf Augenhöhe."
+        }
+      ]
+    },
+    "faq": {
+      "eyebrow": "Häufige Fragen aus dem Salon-Alltag",
+      "headline": "Klare Antworten – bevor Sie sich entscheiden.",
+      "items": [
+        {
+          "question": "Muss ich mein bestehendes Buchungssystem wechseln?",
+          "answer": "Nein. Wenn Sie bereits Treatwell, Planity, Shore, TIMIFY, studiolution oder ein anderes Online-Buchungssystem nutzen, binden wir Ihren vorhandenen Buchungslink sauber und gut sichtbar ein. Ihr Ablauf im Laden ändert sich kein bisschen – und bei Anbietern wie Treatwell sparen Sie über den eigenen Website-Link in der Regel sogar die Marktplatz-Neukundenprovision."
+        },
+        {
+          "question": "Wie viel Zeit muss ich selbst investieren?",
+          "answer": "Etwa 10 Minuten. Nach Ihrer Bestellung schicken wir Ihnen unseren kurzen WhatsApp-Fragebogen. Sie schicken uns ein Foto Ihrer aktuellen Preisliste, Ihre Öffnungszeiten, Ihren Buchungslink und vorhandene Handyfotos vom Salon. Den Rest erledigen wir."
+        },
+        {
+          "question": "Was ist, wenn ich noch keine professionellen Fotos habe?",
+          "answer": "Kein Problem. Gute, helle Smartphone-Fotos von Ihrem Laden und Ihren Schnitten reichen oft schon aus – wir geben Ihnen im WhatsApp-Fragebogen 3 einfache Tipps dafür. Falls noch Bilder fehlen, ergänzen wir zum Start sauber lizenzierte, realistische Branchenfotos, die wir jederzeit gegen Ihre eigenen austauschen können."
+        },
+        {
+          "question": "Wie lange dauert es wirklich bis zum Livegang?",
+          "answer": "Sobald alle Angaben und Bilder bei uns eingegangen sind, erhalten Sie innerhalb von 3 Werktagen Ihre fertige, klickbare Handy-Vorschau. Nach Ihrer Freigabe und eventuellen kleinen Anpassungen geht die Website kurzfristig auf Ihrer Wunsch-Domain live."
+        },
+        {
+          "question": "Was ist der Unterschied zwischen Kombi-Paket (399 €) und Einzelkauf (699 €)?",
+          "answer": "Beide enthalten exakt dieselbe hochwertige Salon-Website. Beim Kombi-Paket zahlen Sie einmalig 399 € netto und wir kümmern uns im gewählten Pflege-Abo (Basic 29 €/Mon. ab M1, Premium 49 €/Mon. mit Monaten 1–3 gratis bei 12 Mon. Laufzeit, oder Business VIP 149 €/Mon.) dauerhaft um Hosting, Sicherheit und Änderungen. Beim Einzelkauf für 699 € netto gibt es keinerlei monatliches Abo."
+        },
+        {
+          "question": "Brauche ich schon eine eigene Domain – und was ist mit Impressum & Datenschutz?",
+          "answer": "Wenn Sie schon eine Domain (z. B. ihrsalon.de) besitzen, verbinden wir sie problemlos. Falls nicht, helfen wir Ihnen bei der Auswahl und Einrichtung. Für Impressum und Datenschutzerklärung liefern wir saubere Vorlagen und bauen Ihre Pflichtangaben direkt rechtssicher strukturiert ein (ohne eine anwaltliche Einzelberatung zu ersetzen)."
+        }
+      ]
+    },
+    "contact": {
+      "eyebrow": "Starten Sie entspannt",
+      "headline": "Lust auf eine Website, die endlich zu Ihrem Salon passt?",
+      "subline": "Schreiben Sie uns kurz, welche Demo-Vorlage Ihnen gefällt. Wir melden uns persönlich innerhalb eines Werktags – ehrlich, unverbindlich und ohne Verkaufsdruck.",
+      "form": {
+        "fields": {
+          "salonName": { "label": "Name Ihres Salons", "placeholder": "z. B. Barbershop am Markt" },
+          "contactName": { "label": "Ihr Vor- & Nachname", "placeholder": "z. B. Ali Kaya oder Lisa Weber" },
+          "phoneOrWhatsApp": { "label": "Telefon oder WhatsApp", "placeholder": "z. B. 0170 1234567" },
+          "email": { "label": "E-Mail-Adresse", "placeholder": "z. B. info@ihr-salon.de" },
+          "templateChoice": {
+            "label": "Welche Demo-Vorlage gefällt Ihnen am besten?",
+            "options": [
+              "Noch unsicher – bitte kurz beraten",
+              "Demo 1: Kronenklinge (Dark/Gold Premium-Barbershop)",
+              "Demo 2: Atelier Lichtblick (Damen-/Unisex-Friseur & Balayage)",
+              "Demo 3: Kiezschnitt (Moderner Urban-Barbershop)",
+              "Demo 4: Herrensalon Berliner Klassik (Klassischer Gentlemen's Barbershop)",
+              "Demo 5: Nordkante (Moderner Grooming- & Bart-Salon)"
+            ]
+          },
+          "packageChoice": {
+            "label": "Welches Paket passt am ehesten?",
+            "options": [
+              "Kombi-Paket + Pflege Premium (399 € + 49 €/Mon., M1–3 gratis bei 12 Mon.)",
+              "Kombi-Paket + Pflege Basic (399 € + 29 €/Mon. ab M1)",
+              "Kombi-Paket + Business VIP (399 € + 149 €/Mon., max. 2h/Mon.)",
+              "Website einzeln ohne Abo (699 € einmalig)",
+              "Erst einmal unverbindlich sprechen"
+            ]
+          },
+          "bookingLink": { "label": "Ihr aktueller Buchungslink (optional)", "placeholder": "z. B. Treatwell-, Planity-, Shore- oder TIMIFY-Link" },
+          "message": { "label": "Kurze Nachricht (optional)", "placeholder": "Wann erreichen wir Sie am besten? Gibt es einen Wunschtermin?" }
+        },
+        "privacyCheckbox": "Ich bin damit einverstanden, dass MySalonify meine Angaben ausschließlich zur Beantwortung dieser Anfrage verarbeitet. Weitere Informationen stehen in der Datenschutzerklärung.",
+        "submitButton": "Unverbindlich anfragen",
+        "submittingLabel": "Wird gesendet …",
+        "successTitle": "Vielen Dank – Ihre Anfrage ist bei uns eingegangen.",
+        "successMessage": "Wir melden uns persönlich innerhalb eines Werktags per WhatsApp, Telefon oder E-Mail bei Ihnen.",
+        "errorMessage": "Das Senden hat gerade nicht geklappt. Bitte prüfen Sie Ihre Angaben oder schreiben Sie uns direkt per E-Mail."
+      }
+    },
+    "footer": {
+      "tagline": "Mobil-perfekte Websites für Friseursalons, Barbershops & Beauty-Studios – fair, klar und in 3 Werktagen als Vorschau.",
+      "copyright": "© 2026 MySalonify. Alle Rechte vorbehalten.",
+      "legalLinks": [
+        { "label": "Impressum", "href": "/impressum" },
+        { "label": "Datenschutz", "href": "/datenschutz" },
+        { "label": "AGB", "href": "/agb" }
+      ],
+      "note": "Alle gezeigten Demo-Seiten sind fiktive Muster-Salons zur Vorschau von Design und Struktur."
+    },
+    "imageSlots": [
       {
-        "id": "kombi",
-        "name": "Website Salon-Start (Kombi)",
-        "badge": "Empfohlen · Pilot-Preis",
-        "price": "399 €",
-        "priceNote": "einmalig (in Verbindung mit 12-Monats-Pflege-Abo)",
-        "paymentSplit": "Zahlung in 2 fairen Raten: 50 % bei Start, 50 % erst vor Livegang.",
-        "highlighted": true,
-        "features": [
-          "1 Design-Vorlage nach Wahl aus unseren 5 geprüften Salon-Stilen",
-          "Individuelle Anpassung auf Ihren Salon (bis 7 Abschnitte, Deutsch, 1 Standort)",
-          "Einbindung Ihres Buchungslinks (Treatwell, Planity, Shore, TIMIFY, WhatsApp)",
-          "Technische Basis-SEO, mobile Perfektion & lokale DSGVO-Schriften",
-          "1 gebündelte Korrekturrunde + kurzes Übergabe-Erklärvideo",
-          "Erste klickbare Vorschau in 3 Werktagen nach Material-Eingang"
-        ],
-        "ctaLabel": "Kombi-Paket anfragen"
+        "slotId": "main-hero",
+        "section": "Hero",
+        "orientation": "landscape",
+        "query": "modern hair salon interior styling chair warm lighting",
+        "fallbackQuery": "barbershop craftsman cutting hair professional lighting",
+        "altDe": "Moderner Friseursalon mit warmem Licht und gepflegten Bedienplätzen"
       },
       {
-        "id": "einzelkauf",
-        "name": "Website Einzelkauf (Ohne Abo)",
-        "badge": "Volle Unabhängigkeit",
-        "price": "699 €",
-        "priceNote": "einmalig · kein laufendes Abo",
-        "paymentSplit": "Zahlung in 2 Raten: 50 % bei Start, 50 % vor Übergabe/Livegang.",
-        "highlighted": false,
-        "features": [
-          "Identischer kompletter Website-Umfang wie im Kombi-Paket",
-          "Übergabe als fertiges statisches Website-Paket oder einmalige Einrichtung auf Ihrem Hosting",
-          "Keine monatliche Bindung an MySalonify",
-          "Spätere Einzeländerungen flexibel buchbar (39 € je 30-Min.-Slot)",
-          "100 % Domain-Eigentum & kein Vendor-Lock-in"
-        ],
-        "ctaLabel": "Einzelkauf anfragen"
-      }
-    ],
-    "carePlansTitle": "Pflege- & Betreuungs-Abos (zum 399 € Kombi-Preis)",
-    "carePlansSubtitle": "12 Monate Mindestlaufzeit ab Livegang, danach monatlich mit 30 Tagen Frist zum Monatsende kündbar. Nach Vertragsende erhalten Sie auf Wunsch kostenfrei Ihren Website-Export.",
-    "carePlans": [
+        "slotId": "main-pain-phone",
+        "section": "Schmerzpunkte",
+        "orientation": "landscape",
+        "query": "person booking appointment on smartphone evening couch",
+        "fallbackQuery": "woman checking phone salon booking cozy evening",
+        "altDe": "Kundin sucht abends auf dem Smartphone nach einem Friseurtermin"
+      },
       {
-        "id": "basic",
-        "name": "Basic",
-        "price": "29 €",
-        "period": "/ Monat",
-        "promo": "Ab Monat 1",
-        "highlighted": false,
-        "description": "Rundum-sorglos Technikbetrieb für Salons mit seltenen Preisänderungen.",
-        "features": [
-          "Technisches Hosting, SSL-Zertifikat & automatische Backups",
-          "Laufende technische Wartung & Sicherheitsupdates",
-          "Kostenfreie Behebung eigener technischer Fehler (Reaktion: 2 Werktage)",
-          "Inhaltsänderungen bei Bedarf einzeln buchbar (39 € / 30 Min.)"
+        "slotId": "main-pain-craft",
+        "section": "Schmerzpunkte",
+        "orientation": "landscape",
+        "query": "hairdresser cutting hair focused precision scissors",
+        "fallbackQuery": "barber fade haircut focus detail close up",
+        "altDe": "Friseur konzentriert sich voll auf den Haarschnitt am Bedienplatz"
+      },
+      {
+        "slotId": "main-solution-mobile",
+        "section": "Lösung",
+        "orientation": "portrait",
+        "query": "modern barbershop tools scissors comb clean aesthetic",
+        "fallbackQuery": "luxury hair salon mirror minimalist interior",
+        "altDe": "Hochwertige Werkzeuge und klares Ambiente eines modernen Salons"
+      },
+      {
+        "slotId": "main-process",
+        "section": "Ablauf",
+        "orientation": "landscape",
+        "query": "salon owner smiling holding smartphone in hair salon",
+        "fallbackQuery": "hairstylist looking at phone in modern salon",
+        "altDe": "Saloninhaber prüft die fertige Website-Vorschau direkt auf dem Smartphone"
+      },
+      {
+        "slotId": "main-trust",
+        "section": "Vertrauen",
+        "orientation": "landscape",
+        "query": "happy customer hair salon mirror fresh haircut",
+        "fallbackQuery": "barber smiling with satisfied client barbershop",
+        "altDe": "Zufriedener Gast nach einem frischen Haarschnitt im Salon"
+      }
+    ]
+  },
+  "demos": [
+    {
+      "id": "atelier-barbers",
+      "templateBase": "Atelier Barbers",
+      "slug": "kronenklinge",
+      "style": "Dark / Gold Premium-Barbershop",
+      "targetSalon": "Gehobene Barbershops & Signature-Herrensalons",
+      "paletteHint": {
+        "background": "#0E0D0B",
+        "surface": "#181612",
+        "accent": "#C8A45D",
+        "text": "#F5F2EB"
+      },
+      "brand": {
+        "name": "Kronenklinge Barber Atelier",
+        "shortName": "Kronenklinge",
+        "city": "Berlin-Mitte",
+        "tagline": "Präzise Schnitte. Heiße Klinge. Ruhiges Handwerk."
+      },
+      "demoBanner": "Muster-Demo von MySalonify (Vorlage: Dark/Gold Premium-Barbershop) – keine echte Filiale.",
+      "footerDisclaimer": "Muster-Demo von MySalonify – keine echte Filiale",
+      "seo": {
+        "title": "Kronenklinge Barber Atelier Berlin-Mitte | Muster-Demo von MySalonify",
+        "description": "Muster-Website für einen Premium-Barbershop in Berlin-Mitte: Skin Fades, klassische Nassrasur und Bartpflege. Erstellt mit MySalonify."
+      },
+      "hero": {
+        "eyebrow": "Berlin-Mitte · Herrenhandwerk & Rasurkultur",
+        "headline": "Präzision bis in die Kontur. Ruhe mitten in Berlin.",
+        "subline": "Im Kronenklinge Barber Atelier verbinden wir kompromisslos saubere Fades, klassische Messer-Rasur mit heißen Kompressen und persönliche Beratung – ganz ohne Hektik.",
+        "primaryCta": "Termin buchen – Demo",
+        "secondaryCta": "Leistungen & Preise"
+      },
+      "about": {
+        "eyebrow": "Über das Atelier",
+        "headline": "Kein Fließband. Sondern 45 Minuten nur für Ihren Auftritt.",
+        "body": "Wer bei uns Platz nimmt, lässt den Großstadt-Lärm vor der Tür. Wir arbeiten mit ruhiger Hand, scharfen Klingen und ehrlicher Beratung zu Kopfform, Haarstruktur und Bartwuchs. Ob sauberer Skin Fade für den Alltag oder das komplette Ritual mit heißem Handtuch und Pflegeöl: Jeder Handgriff sitzt.",
+        "highlights": [
+          "Feste Termine ohne langes Warten",
+          "Klassische Messer-Rasur & heiße Kompresse",
+          "Ausgewählte Bart- & Kopfhautpflege",
+          "Espresso oder kaltes Wasser zu jedem Termin"
         ]
       },
-      {
-        "id": "premium",
-        "name": "Premium",
-        "price": "49 €",
-        "period": "/ Monat",
-        "promo": "Monate 1–3 kostenfrei im 12-Monats-Abo (Zahlung ab Monat 4)",
-        "highlighted": true,
-        "description": "Unser Standard für aktive Salons, die Preise, Zeiten oder Aktionen laufend aktuell halten.",
-        "features": [
-          "Alle technischen Leistungen aus Basic enthalten",
-          "Monatlicher Funktions- & Basis-SEO-Check",
-          "1 gebündelte kleine Inhaltsänderung pro Monat (bis 15 Min.: Preise, Zeiten, Fotos, Banner)",
-          "Direkter Kontakt per E-Mail oder WhatsApp (Mo–Fr)"
+      "services": [
+        {
+          "category": "Haarschnitt",
+          "name": "Signature Haarschnitt",
+          "description": "Beratung, präziser Scheren- oder Fade-Schnitt, Haarwäsche, Kopfmassage und Styling.",
+          "durationMinutes": 45,
+          "priceEur": 38,
+          "priceDisplay": "38 €"
+        },
+        {
+          "category": "Haarschnitt",
+          "name": "Skin Fade & Konturen",
+          "description": "Übergang auf Null mit Folienrasierer, exakte Konturenführung und Finish.",
+          "durationMinutes": 45,
+          "priceEur": 40,
+          "priceDisplay": "40 €"
+        },
+        {
+          "category": "Haarschnitt",
+          "name": "Maschinenschnitt (eine Länge)",
+          "description": "Sauberer Maschinenschnitt inkl. Nackenkontur mit dem Messer und kurzem Finish.",
+          "durationMinutes": 25,
+          "priceEur": 24,
+          "priceDisplay": "24 €"
+        },
+        {
+          "category": "Bart & Rasur",
+          "name": "Bartpflege & Kontur mit Messer",
+          "description": "Formgebung mit Schere und Maschine, exakte Konturen per Rasiermesser, heißes Handtuch und Bartöl.",
+          "durationMinutes": 30,
+          "priceEur": 24,
+          "priceDisplay": "24 €"
+        },
+        {
+          "category": "Bart & Rasur",
+          "name": "Traditionelle Nassrasur",
+          "description": "Zwei Durchgänge mit dem Rasiermesser, warmem Schaum, ätherischer Kompresse und beruhigendem Balsam.",
+          "durationMinutes": 35,
+          "priceEur": 30,
+          "priceDisplay": "30 €"
+        },
+        {
+          "category": "Pakete",
+          "name": "Kronenklinge Kombi (Haar & Bart)",
+          "description": "Unser beliebtestes Paket: Signature Haarschnitt oder Skin Fade plus komplette Bartpflege mit heißem Handtuch.",
+          "durationMinutes": 75,
+          "priceEur": 56,
+          "priceDisplay": "56 €"
+        },
+        {
+          "category": "Pakete",
+          "name": "Atelier Komplett-Ritual",
+          "description": "Haarschnitt, Bartpflege oder Nassrasur, Gesichtskompresse, Augenbrauen- & Wachs-Finish sowie Pflege-Serum.",
+          "durationMinutes": 90,
+          "priceEur": 72,
+          "priceDisplay": "72 €"
+        }
+      ],
+      "team": {
+        "eyebrow": "Unser Muster-Team",
+        "headline": "Drei Barbiere, ein Anspruch.",
+        "disclaimer": "Hinweis: Musterprofile zur Darstellung Ihrer späteren Team-Sektion.",
+        "members": [
+          {
+            "name": "Tarik Demir",
+            "role": "Inhaber & Master Barber",
+            "experience": "12 Jahre Erfahrung",
+            "specialty": "Skin Fades & klassische Messer-Rasur",
+            "bio": "Liebt millimetergenaue Übergänge und ruhige Gespräche. Achtet darauf, dass jeder Schnitt auch nach drei Wochen noch sauber herauswächst."
+          },
+          {
+            "name": "Lukas Bergmann",
+            "role": "Senior Barber",
+            "experience": "8 Jahre Erfahrung",
+            "specialty": "Scherenschnitte & Business-Looks",
+            "bio": "Spezialisiert auf längeres Deckhaar, natürliche Textur und pflegeleichte Stylings für Büro und Alltag."
+          },
+          {
+            "name": "Samir Haddad",
+            "role": "Bart- & Konturenspezialist",
+            "experience": "7 Jahre Erfahrung",
+            "specialty": "Vollbart-Architektur & Hot-Towel-Rituale",
+            "bio": "Bringt jeden Vollbart in harmonische Form und sorgt mit warmen Kompressen für echte Auszeit am Stuhl."
+          }
         ]
       },
-      {
-        "id": "vip",
-        "name": "Business VIP",
-        "price": "149 €",
-        "period": "/ Monat",
-        "promo": "Phase 2 · Warteliste ab Kunde #6",
-        "highlighted": false,
-        "description": "Für wachsende Studios mit regelmäßigem Bedarf und Zusatzmodulen.",
-        "features": [
-          "Alle Leistungen aus Premium enthalten",
-          "Priorisierter Support (Reaktionszeit 1 Werktag, Mo–Fr)",
-          "Änderungskontingent bis 2 Stunden / Monat",
-          "1 definiertes Zusatzmodul (z. B. Buchungs- oder Social-Media-Integration)"
+      "testimonials": {
+        "eyebrow": "Muster-Kundenstimmen",
+        "headline": "So könnten Ihre Bewertungen wirken.",
+        "disclaimer": "Muster-Stimmen zur Demo-Ansicht – auf Ihrer echten Website binden wir ausschließlich Ihre eigenen, echten Kundenstimmen ein.",
+        "items": [
+          {
+            "author": "Jonas K. (Muster-Stimme)",
+            "service": "Kronenklinge Kombi",
+            "quote": "Endlich ein Barbershop, bei dem man pünktlich drankommt und nicht nach 15 Minuten abgespeist wird. Der Übergang sitzt perfekt und die heiße Kompresse war genial."
+          },
+          {
+            "author": "Mehmet A. (Muster-Stimme)",
+            "service": "Bartpflege & Kontur",
+            "quote": "Sehr ruhige Atmosphäre, super sauberer Laden und absolut präzise Arbeit am Bart. Online in 30 Sekunden gebucht – ich komme definitiv wieder."
+          },
+          {
+            "author": "Daniel S. (Muster-Stimme)",
+            "service": "Signature Haarschnitt",
+            "quote": "Gute Beratung zur Kopfform statt einfach drauflos zu schneiden. Sieht auch nach zwei Wochen noch top aus."
+          }
         ]
-      }
-    ],
-    "transparencyNote": "Nicht enthalten sind externe Drittanbieterkosten (eigene Domain-Gebühren, externe Buchungssoftware wie Treatwell/Planity/Shore, Werbebudget). Keine 24/7-Notdienste, keine unverbindlichen Ranking-Garantien — dafür ehrliche, saubere Technik."
-  },
-  "process": {
-    "eyebrow": "In 3 klaren Schritten online",
-    "title": "So schnell geht Ihr Salon live",
-    "subtitle": "Unser 2-Phasen-Ablauf spart Ihnen Zeit am Stuhl — kein stundenlanges Technik-Gerede.",
-    "steps": [
-      {
-        "number": "01",
-        "title": "Vorlage wählen & Start sichern",
-        "description": "Sie suchen sich eines der 5 Designs aus und wählen Kombi-Paket (399 €) oder Einzelkauf (699 €). Mit der 50-%-Anzahlung reservieren Sie Ihren festen Bau-Slot."
       },
-      {
-        "number": "02",
-        "title": "10-Minuten-Onboarding",
-        "description": "Sie senden uns über unseren kompakten Fragebogen (per WhatsApp oder E-Mail) Ihre Preisliste, Öffnungszeiten, Fotos, Ihr Logo, Ihren Buchungslink und Ihre Impressumsdaten."
+      "hours": [
+        { "day": "Montag", "hours": "Geschlossen" },
+        { "day": "Dienstag", "hours": "10:00 – 20:00 Uhr" },
+        { "day": "Mittwoch", "hours": "10:00 – 20:00 Uhr" },
+        { "day": "Donnerstag", "hours": "10:00 – 20:00 Uhr" },
+        { "day": "Freitag", "hours": "10:00 – 20:00 Uhr" },
+        { "day": "Samstag", "hours": "09:00 – 17:00 Uhr" },
+        { "day": "Sonntag", "hours": "Geschlossen" }
+      ],
+      "location": {
+        "street": "Lindenbogen 14 (Musteradresse)",
+        "postalCode": "10117",
+        "city": "Berlin-Mitte",
+        "transitHint": "3 Gehminuten von U-Bahnhof Stadtmitte (Musterangabe)",
+        "phone": "+49 30 0000 0101 (Demo)",
+        "email": "demo-kronenklinge@mysalonify.de",
+        "instagram": "@kronenklinge.demo"
       },
-      {
-        "number": "03",
-        "title": "Vorschau in 3 Werktagen & Livegang",
-        "description": "Spätestens 3 Werktage nach komplettem Material-Eingang erhalten Sie Ihre klickbare Vorschau. Nach Ihrer gebündelten Korrekturrunde und der zweiten Rate gehen wir auf Ihrer Domain live."
-      }
-    ]
-  },
-  "faq": {
-    "eyebrow": "Häufige Fragen",
-    "title": "Ehrliche Antworten vor dem Start",
-    "items": [
-      {
-        "question": "Bleibt meine Domain wirklich mein Eigentum?",
-        "answer": "Ja, zu 100 %. Ihre Domain läuft auf Ihren Namen bzw. Ihr Unternehmen. Wir unterstützen auf Wunsch bei der technischen DNS-Verknüpfung — aber Sie behalten jederzeit die volle Kontrolle."
+      "bookingCta": {
+        "headline": "Bereit für einen sauberen Schnitt?",
+        "subline": "Wählen Sie Ihren Wunschtermin rund um die Uhr in weniger als einer Minute.",
+        "buttonLabel": "Termin buchen – Demo",
+        "demoNotice": "Dies ist eine MySalonify-Vorschau. Bei Ihrem echten Salon führt dieser Button direkt zu Ihrem bestehenden Buchungslink (z. B. Treatwell, Planity, Shore oder TIMIFY)."
       },
-      {
-        "question": "Kann mein bestehendes Buchungssystem (Treatwell, Planity, Shore, TIMIFY) eingebunden werden?",
-        "answer": "Ja. Wir binden Ihren bestehenden Buchungslink oder Ihr offizielles Buchungs-Widget prominent auf allen Buttons der Website ein. Wenn Sie Termine lieber über WhatsApp oder Telefon annehmen, richten wir genau das sauber ein."
+      "imageSlots": [
+        {
+          "slotId": "d1-hero",
+          "role": "Hero Hintergrund",
+          "orientation": "landscape",
+          "query": "barbershop fade haircut dark moody lighting",
+          "fallbackQuery": "luxury barbershop interior dark leather chair",
+          "altDe": "Barbier arbeitet konzentriert an einem präzisen Fade im dunklen Premium-Barbershop"
+        },
+        {
+          "slotId": "d1-about",
+          "role": "Über uns",
+          "orientation": "portrait",
+          "query": "barber straight razor shave hot towel dark aesthetic",
+          "fallbackQuery": "barbershop tools razor comb dark background",
+          "altDe": "Klassische Rasurvorbereitung mit Rasiermesser und warmem Handtuch"
+        },
+        {
+          "slotId": "d1-gallery-1",
+          "role": "Galerie 1 (Skin Fade)",
+          "orientation": "square",
+          "query": "men skin fade haircut close up barbershop",
+          "fallbackQuery": "sharp men haircut barber styling dark",
+          "altDe": "Präziser Skin Fade mit sauber gearbeiteter Kontur"
+        },
+        {
+          "slotId": "d1-gallery-2",
+          "role": "Galerie 2 (Bartpflege)",
+          "orientation": "square",
+          "query": "barber trimming beard precision scissors moody",
+          "fallbackQuery": "man beard grooming oil barbershop",
+          "altDe": "Präzise Bartpflege und Konturenschnitt mit der Schere"
+        },
+        {
+          "slotId": "d1-gallery-3",
+          "role": "Galerie 3 (Interieur)",
+          "orientation": "landscape",
+          "query": "upscale dark barbershop interior mirror warm gold lights",
+          "fallbackQuery": "vintage luxury barber chairs dark interior",
+          "altDe": "Edles Interieur eines dunklen Barbershops mit warmen Lichtakzenten"
+        },
+        {
+          "slotId": "d1-team-1",
+          "role": "Team 1 (Tarik)",
+          "orientation": "portrait",
+          "query": "male barber portrait dark background apron",
+          "fallbackQuery": "confident barber man holding scissors portrait",
+          "altDe": "Musterporträt Master Barber im Barbershop"
+        },
+        {
+          "slotId": "d1-team-2",
+          "role": "Team 2 (Lukas)",
+          "orientation": "portrait",
+          "query": "young male hairstylist portrait barbershop moody",
+          "fallbackQuery": "barber man smiling studio portrait dark",
+          "altDe": "Musterporträt Senior Barber für Scherenschnitte"
+        },
+        {
+          "slotId": "d1-team-3",
+          "role": "Team 3 (Samir)",
+          "orientation": "portrait",
+          "query": "bearded barber portrait modern barbershop",
+          "fallbackQuery": "barber specialist portrait holding comb",
+          "altDe": "Musterporträt Bart- und Konturenspezialist"
+        }
+      ]
+    },
+    {
+      "id": "scissor",
+      "templateBase": "Scissor",
+      "slug": "atelier-lichtblick",
+      "style": "Hell & Editorial · Damen-/Unisex-Friseur",
+      "targetSalon": "Damen- & Unisex-Friseursalons für Farbe, Balayage & Styling",
+      "paletteHint": {
+        "background": "#FAF8F5",
+        "surface": "#F1ECE4",
+        "accent": "#8C6A4E",
+        "text": "#231F1C"
       },
-      {
-        "question": "Wie funktioniert die 3-Werktage-Vorschau genau?",
-        "answer": "Die 3 Werktage (Mo–Fr) starten, sobald drei Dinge komplett bei uns sind: die 50-%-Anzahlung, Ihre gewählte Design-Vorlage und die ausgefüllten Pflichtangaben aus dem 10-Minuten-Onboarding (Preise, Zeiten, Buchungslink, Fotos, Rechtstext-Angaben)."
+      "brand": {
+        "name": "Atelier Lichtblick Haarkunst",
+        "shortName": "Atelier Lichtblick",
+        "city": "Berlin-Prenzlauer Berg",
+        "tagline": "Natürliche Farbe. Weiche Übergänge. Gesundes Haar."
       },
-      {
-        "question": "Sind Impressum und Datenschutzerklärung rechtssicher?",
-        "answer": "Technisch liefern wir Ihre Website sauber mit lokalen Schriften (kein Google-Fonts-CDN) und ohne unnötige Werbe-Tracker aus. Die konkreten rechtlichen Angaben (Impressum & Datenschutzerklärung für Ihren Salon inkl. Ihres Buchungsanbieters) liefern und prüfen Sie selbst oder mit Ihrem Rechtsbeistand — wir binden sie sauber für Sie ein."
+      "demoBanner": "Muster-Demo von MySalonify (Vorlage: Damen-/Unisex-Friseur & Balayage) – keine echte Filiale.",
+      "footerDisclaimer": "Muster-Demo von MySalonify – keine echte Filiale",
+      "seo": {
+        "title": "Atelier Lichtblick Haarkunst Berlin-Prenzlauer Berg | Muster-Demo von MySalonify",
+        "description": "Muster-Website für einen modernen Damen- und Unisex-Friseur in Berlin-Prenzlauer Berg: Balayage, Glossing, Damen- & Herrenschnitte. Erstellt mit MySalonify."
       },
-      {
-        "question": "Was passiert, wenn ich mein Pflege-Abo irgendwann kündige?",
-        "answer": "Kein Lock-in: Nach Ablauf der 12 Monate Mindestlaufzeit können Sie monatlich mit 30 Tagen Frist kündigen. Auf Wunsch erhalten Sie einmalig kostenfrei den fertigen statischen Export Ihrer Website (HTML/CSS/JS/Bilder) zum Weiterbetrieb auf jedem eigenen Hosting."
-      }
-    ]
-  },
-  "contact": {
-    "eyebrow": "Kostenlose Ersteinschätzung",
-    "title": "Bereit für eine Website, die zu Ihrem Salon passt?",
-    "subtitle": "Schreiben Sie uns kurz Ihren Salonnamen und welches der 5 Designs Ihnen gefällt. Wir melden uns werktags innerhalb von 24 Stunden — ohne Verkaufsdruck.",
-    "directPoints": [
-      "Antwort innerhalb von 1 Werktag (Mo–Fr)",
-      "Wahlweise Rückmeldung per E-Mail oder WhatsApp",
-      "Transparente Konditionen vor jedem Schritt"
-    ]
-  }
+      "hero": {
+        "eyebrow": "Berlin-Prenzlauer Berg · Farbe, Balayage & Schnitt",
+        "headline": "Haare, die sich jeden Morgen leicht anfühlen – nicht nur am Tag im Salon.",
+        "subline": "Im Atelier Lichtblick nehmen wir uns Zeit für ehrliche Farbberatung, sanfte Balayage-Techniken und alltagstaugliche Schnitte, die Ihre natürliche Ausstrahlung unterstreichen.",
+        "primaryCta": "Termin buchen – Demo",
+        "secondaryCta": "Preise & Behandlungen"
+      },
+      "about": {
+        "eyebrow": "Unsere Philosophie",
+        "headline": "Helles Ambiente, ruhige Beratung und gesunde Haarstruktur zuerst.",
+        "body": "Schöne Farbe beginnt bei der Gesundheit Ihrer Haare. Bevor wir mischen oder schneiden, hören wir genau zu: Wie stylen Sie sich morgens wirklich? Wie viel Pflege möchten Sie investieren? Unser Ziel sind weiche Farbverläufe, die monatelang natürlich herauswachsen, und Schnitte, die mühelos fallen.",
+        "highlights": [
+          "Spezialisiert auf natürliche Balayage & Glossing",
+          "Schonende Blondierungen inkl. Struktur-Schutz",
+          "Transparente Preisberatung vor Beginn der Behandlung",
+          "Willkommen für Damen & Herren in entspannter Atmosphäre"
+        ]
+      },
+      "services": [
+        {
+          "category": "Schnitt & Styling",
+          "name": "Damenhaarschnitt komplett",
+          "description": "Typberatung, wohltuende Haarwäsche mit Kopfmassage, individueller Schnitt und Föhnstyling (je nach Haarlänge).",
+          "durationMinutes": 60,
+          "priceEur": 64,
+          "priceDisplay": "ab 64 €"
+        },
+        {
+          "category": "Schnitt & Styling",
+          "name": "Herrenhaarschnitt & Pflege",
+          "description": "Beratung, Waschen, präziser Scheren- oder Maschinenschnitt und Finish.",
+          "durationMinutes": 45,
+          "priceEur": 42,
+          "priceDisplay": "42 €"
+        },
+        {
+          "category": "Schnitt & Styling",
+          "name": "Waschen, Föhnen & Blowout",
+          "description": "Voluminöses Föhnstyling oder sanfte Wellen für besondere Anlässe oder einfach ein gutes Gefühl.",
+          "durationMinutes": 45,
+          "priceEur": 45,
+          "priceDisplay": "ab 45 €"
+        },
+        {
+          "category": "Farbe & Balayage",
+          "name": "Natürliche Balayage (Standard)",
+          "description": "Individuelle Freihand-Technik für weiche Übergänge inkl. Abmattierung (Glossing) und Pflege-Finish.",
+          "durationMinutes": 180,
+          "priceEur": 220,
+          "priceDisplay": "ab 220 €"
+        },
+        {
+          "category": "Farbe & Balayage",
+          "name": "Balayage All-Inclusive Paket",
+          "description": "Freihand-Balayage, Bond-Building-Aufbaupflege, Glossing, individueller Schnitt und Föhnstyling.",
+          "durationMinutes": 225,
+          "priceEur": 295,
+          "priceDisplay": "ab 295 €"
+        },
+        {
+          "category": "Farbe & Balayage",
+          "name": "Ansatzfarbe & Glanz-Finish",
+          "description": "Deckende Ansatzfärbung mit sanfter Pflegewäsche und Föhnen.",
+          "durationMinutes": 90,
+          "priceEur": 72,
+          "priceDisplay": "ab 72 €"
+        },
+        {
+          "category": "Farbe & Balayage",
+          "name": "Glossing & Farbauffrischung",
+          "description": "Verleiht mattem Blond oder Brünett sofort frischen Glanz und neutralisiert unerwünschte Stiche.",
+          "durationMinutes": 45,
+          "priceEur": 49,
+          "priceDisplay": "ab 49 €"
+        },
+        {
+          "category": "Pflege",
+          "name": "Intensives Bond-Building-Treatment",
+          "description": "Tiefenwirksame Aufbaupflege für strapaziertes oder blondiertes Haar (als Zusatz oder einzeln buchbar).",
+          "durationMinutes": 30,
+          "priceEur": 35,
+          "priceDisplay": "35 €"
+        }
+      ],
+      "team": {
+        "eyebrow": "Unser Muster-Team",
+        "headline": "Spezialistinnen für Farbe, Schnitt & ruhige Beratung.",
+        "disclaimer": "Hinweis: Musterprofile zur Darstellung Ihrer späteren Team-Sektion.",
+        "members": [
+          {
+            "name": "Hannah Lindner",
+            "role": "Inhaberin & Friseurmeisterin",
+            "experience": "14 Jahre Erfahrung",
+            "specialty": "Balayage, Blond-Korrekturen & Typberatung",
+            "bio": "Hat ein sicheres Auge für Hautuntertöne und weiche Farbverläufe, die auch Monate später noch harmonisch aussehen."
+          },
+          {
+            "name": "Miriam Scholz",
+            "role": "Master Colorist & Stylistin",
+            "experience": "9 Jahre Erfahrung",
+            "specialty": "Glossing, Face-Framing & Long-Bob-Schnitte",
+            "bio": "Liebt natürliche Bewegung im Haar und nimmt sich besonders viel Zeit für Kundinnen, die sich eine sanfte Veränderung wünschen."
+          },
+          {
+            "name": "Nora Falk",
+            "role": "Top-Stylistin",
+            "experience": "6 Jahre Erfahrung",
+            "specialty": "Lockenschnitte, Blowouts & Herrenschnitte",
+            "bio": "Arbeitet mit der natürlichen Wuchsrichtung statt gegen sie – für Frisuren, die zu Hause ohne Aufwand gelingen."
+          }
+        ]
+      },
+      "testimonials": {
+        "eyebrow": "Muster-Kundenstimmen",
+        "headline": "Was Kundinnen an ruhiger Beratung schätzen.",
+        "disclaimer": "Muster-Stimmen zur Demo-Ansicht – auf Ihrer echten Website stehen ausschließlich Ihre echten Bewertungen.",
+        "items": [
+          {
+            "author": "Clara M. (Muster-Stimme)",
+            "service": "Balayage All-Inclusive",
+            "quote": "Ich hatte vorher Angst vor Gelbstich – Hannah hat mir jeden Schritt erklärt und der Verlauf sieht unfassbar natürlich aus. Mein bester Salonbesuch in Berlin."
+          },
+          {
+            "author": "Sophie R. (Muster-Stimme)",
+            "service": "Damenhaarschnitt komplett",
+            "quote": "Kein Gehetze, klare Preise vorab und mein Schnitt fällt auch nach dem ersten eigenen Waschen noch genau so weich."
+          },
+          {
+            "author": "Katrin W. (Muster-Stimme)",
+            "service": "Glossing & Blowout",
+            "quote": "Die Online-Buchung am Sonntagabend war super unkompliziert und die Atmosphäre im Laden ist einfach zum Durchatmen."
+          }
+        ]
+      },
+      "hours": [
+        { "day": "Montag", "hours": "Geschlossen" },
+        { "day": "Dienstag", "hours": "09:30 – 19:00 Uhr" },
+        { "day": "Mittwoch", "hours": "09:30 – 19:00 Uhr" },
+        { "day": "Donnerstag", "hours": "10:00 – 20:00 Uhr" },
+        { "day": "Freitag", "hours": "09:30 – 19:00 Uhr" },
+        { "day": "Samstag", "hours": "09:00 – 16:00 Uhr" },
+        { "day": "Sonntag", "hours": "Geschlossen" }
+      ],
+      "location": {
+        "street": "Kastanienhof 28 (Musteradresse)",
+        "postalCode": "10435",
+        "city": "Berlin-Prenzlauer Berg",
+        "transitHint": "4 Gehminuten von U-Bahnhof Eberswalder Straße (Musterangabe)",
+        "phone": "+49 30 0000 0202 (Demo)",
+        "email": "demo-lichtblick@mysalonify.de",
+        "instagram": "@atelierlichtblick.demo"
+      },
+      "bookingCta": {
+        "headline": "Zeit für frischen Glanz?",
+        "subline": "Buchen Sie Ihren Schnitt- oder Farbtermin bequem online – jederzeit, auch außerhalb unserer Öffnungszeiten.",
+        "buttonLabel": "Termin buchen – Demo",
+        "demoNotice": "Dies ist eine MySalonify-Vorschau. Bei Ihrem echten Salon führt dieser Button direkt zu Ihrem bestehenden Buchungslink (z. B. Treatwell, Planity, Shore oder TIMIFY)."
+      },
+      "imageSlots": [
+        {
+          "slotId": "d2-hero",
+          "role": "Hero Hintergrund",
+          "orientation": "landscape",
+          "query": "hair salon balayage styling bright natural light",
+          "fallbackQuery": "modern bright minimalist hair salon interior",
+          "altDe": "Heller Friseursalon bei einer sanften Balayage- und Styling-Behandlung"
+        },
+        {
+          "slotId": "d2-about",
+          "role": "Über uns",
+          "orientation": "portrait",
+          "query": "hairstylist consulting female client bright hair salon",
+          "fallbackQuery": "woman healthy shiny blonde hair waves salon",
+          "altDe": "Persönliche Farb- und Typberatung in ruhiger Salon-Atmosphäre"
+        },
+        {
+          "slotId": "d2-gallery-1",
+          "role": "Galerie 1 (Balayage)",
+          "orientation": "portrait",
+          "query": "blonde balayage wavy hair back view salon result",
+          "fallbackQuery": "natural honey balayage hair styling portrait",
+          "altDe": "Weicher Balayage-Farbverlauf mit gesundem Glanz"
+        },
+        {
+          "slotId": "d2-gallery-2",
+          "role": "Galerie 2 (Schnitt & Blowout)",
+          "orientation": "portrait",
+          "query": "hairdresser blow drying woman hair brush bright salon",
+          "fallbackQuery": "fresh bob haircut woman smiling salon",
+          "altDe": "Voluminöses Föhnstyling nach einem präzisen Damenhaarschnitt"
+        },
+        {
+          "slotId": "d2-gallery-3",
+          "role": "Galerie 3 (Salon-Interieur)",
+          "orientation": "landscape",
+          "query": "scandinavian bright hair salon mirrors wooden details",
+          "fallbackQuery": "aesthetic hair salon wash station clean bright",
+          "altDe": "Lichtdurchfluteter Damenfriseur mit warmen Naturtönen"
+        },
+        {
+          "slotId": "d2-team-1",
+          "role": "Team 1 (Hannah)",
+          "orientation": "portrait",
+          "query": "female hair salon owner portrait warm natural light",
+          "fallbackQuery": "confident woman hairstylist smiling salon portrait",
+          "altDe": "Musterporträt Friseurmeisterin und Inhaberin"
+        },
+        {
+          "slotId": "d2-team-2",
+          "role": "Team 2 (Miriam)",
+          "orientation": "portrait",
+          "query": "female hair colorist portrait modern salon",
+          "fallbackQuery": "woman stylist holding hairbrush smiling portrait",
+          "altDe": "Musterporträt Master Colorist"
+        },
+        {
+          "slotId": "d2-team-3",
+          "role": "Team 3 (Nora)",
+          "orientation": "portrait",
+          "query": "young female hairdresser portrait natural light",
+          "fallbackQuery": "creative female hairstylist portrait studio",
+          "altDe": "Musterporträt Top-Stylistin"
+        }
+      ]
+    },
+    {
+      "id": "strop",
+      "templateBase": "Strop",
+      "slug": "kiezschnitt",
+      "style": "Modern & Urban · Kiez-Barbershop",
+      "targetSalon": "Moderne Urban-Barbershops & Street-Style-Cuts",
+      "paletteHint": {
+        "background": "#121316",
+        "surface": "#1D1F24",
+        "accent": "#E05A2B",
+        "text": "#F4F5F7"
+      },
+      "brand": {
+        "name": "Kiezschnitt Barbershop",
+        "shortName": "Kiezschnitt",
+        "city": "Berlin-Kreuzberg",
+        "tagline": "Frischer Fade. Klare Preise. Direkt im Kiez."
+      },
+      "demoBanner": "Muster-Demo von MySalonify (Vorlage: Moderner Urban-Barbershop) – keine echte Filiale.",
+      "footerDisclaimer": "Muster-Demo von MySalonify – keine echte Filiale",
+      "seo": {
+        "title": "Kiezschnitt Barbershop Berlin-Kreuzberg | Muster-Demo von MySalonify",
+        "description": "Muster-Website für einen modernen Urban-Barbershop in Berlin-Kreuzberg: Taper Fade, Crop, Bart-Lineup und schnelle Online-Buchung. Erstellt mit MySalonify."
+      },
+      "hero": {
+        "eyebrow": "Berlin-Kreuzberg · Urban Cuts & Clean Fades",
+        "headline": "Scharfe Übergänge. Faire Kiez-Preise. Kein Schnickschnack.",
+        "subline": "Ob Taper Fade, Textured Crop oder frisches Bart-Lineup vorm Wochenende: Bei Kiezschnitt buchst du in Sekunden online, kommst pünktlich dran und gehst sauber gestylt wieder raus.",
+        "primaryCta": "Termin buchen – Demo",
+        "secondaryCta": "Preisliste ansehen"
+      },
+      "about": {
+        "eyebrow": "Wer wir sind",
+        "headline": "Ehrlicher Barbershop statt steifer Show.",
+        "body": "Wir sind im Kiez zu Hause und kennen unsere Stammgäste beim Namen. Bei uns laufen gute Beats, die Maschinen sind immer auf Punkt kalibriert und wir sagen dir offen, welcher Schnitt zu deinem Haar passt. Keine versteckten Aufschläge an der Kasse – du siehst jeden Preis vorher auf dem Handy.",
+        "highlights": [
+          "Spezialisiert auf Taper Fades, Burst Fades & Crops",
+          "Transparente Festpreise ohne Überraschungen",
+          "Online buchen in 30 Sekunden – auch nachts",
+          "Schüler- & Studenten-Tarif dienstags & mittwochs"
+        ]
+      },
+      "services": [
+        {
+          "category": "Cuts",
+          "name": "Urban Cut & Taper Fade",
+          "description": "Sauberer Mid-, High- oder Low-Taper, Textur im Deckhaar, Nacken-Finish und kurzes Styling.",
+          "durationMinutes": 35,
+          "priceEur": 30,
+          "priceDisplay": "30 €"
+        },
+        {
+          "category": "Cuts",
+          "name": "Skin Fade / Zero Fade",
+          "description": "Messerscharfer Übergang auf Null inkl. Konturen-Lineup und Finish.",
+          "durationMinutes": 40,
+          "priceEur": 34,
+          "priceDisplay": "34 €"
+        },
+        {
+          "category": "Cuts",
+          "name": "Buzz Cut & Lineup",
+          "description": "Einheitlicher Maschinenschnitt mit sauber gezogenen Stirn- und Nackenkonturen.",
+          "durationMinutes": 20,
+          "priceEur": 20,
+          "priceDisplay": "20 €"
+        },
+        {
+          "category": "Cuts",
+          "name": "Schüler- & Studenten-Cut (Di–Mi)",
+          "description": "Voller Haarschnitt inkl. Fade mit gültigem Ausweis dienstags und mittwochs.",
+          "durationMinutes": 35,
+          "priceEur": 25,
+          "priceDisplay": "25 €"
+        },
+        {
+          "category": "Bart",
+          "name": "Bart-Trim & Sharp Lineup",
+          "description": "Bart sauber in Form bringen, Wangen- und Halskontur mit dem Messer ziehen, Pflegeöl.",
+          "durationMinutes": 20,
+          "priceEur": 18,
+          "priceDisplay": "18 €"
+        },
+        {
+          "category": "Kombi",
+          "name": "Kiez-Kombi (Fade + Bart)",
+          "description": "Haarschnitt oder Skin Fade kombiniert mit Bart-Trim, Lineup und warmem Handtuch.",
+          "durationMinutes": 55,
+          "priceEur": 46,
+          "priceDisplay": "46 €"
+        },
+        {
+          "category": "Extras",
+          "name": "Augenbrauen & Wachs-Finish",
+          "description": "Natürliches Formen der Augenbrauen plus Ohren-/Nasen-Wachs sauber erledigt.",
+          "durationMinutes": 15,
+          "priceEur": 12,
+          "priceDisplay": "12 €"
+        }
+      ],
+      "team": {
+        "eyebrow": "Die Crew (Muster)",
+        "headline": "Schnell, präzise, entspannt.",
+        "disclaimer": "Hinweis: Musterprofile zur Darstellung Ihrer späteren Team-Sektion.",
+        "members": [
+          {
+            "name": "Emre Yilmaz",
+            "role": "Gründer & Lead Barber",
+            "experience": "9 Jahre Erfahrung",
+            "specialty": "Zero Fades & scharfe Konturen",
+            "bio": "Bekannt für extrem saubere Übergänge und ehrliche Beratung ohne Verkaufsgerede."
+          },
+          {
+            "name": "Nico Hartmann",
+            "role": "Urban Barber",
+            "experience": "6 Jahre Erfahrung",
+            "specialty": "Textured Crops, Mullets & Locken-Fades",
+            "bio": "Verbindet moderne Street-Styles mit sauberer Scherentechnik für jedes Haartyp."
+          },
+          {
+            "name": "Karim Mansour",
+            "role": "Barber & Bart-Spezialist",
+            "experience": "7 Jahre Erfahrung",
+            "specialty": "Bart-Lineups & Komplett-Kombis",
+            "bio": "Sorgt dafür, dass Haar- und Bart-Übergang wie aus einem Guss wirken."
+          }
+        ]
+      },
+      "testimonials": {
+        "eyebrow": "Muster-Stimmen aus dem Kiez",
+        "headline": "Kurz, ehrlich, auf den Punkt.",
+        "disclaimer": "Muster-Stimmen zur Demo-Ansicht – auf Ihrer echten Website binden wir nur echte Bewertungen ein.",
+        "items": [
+          {
+            "author": "Tim B. (Muster-Stimme)",
+            "service": "Kiez-Kombi",
+            "quote": "Bester Taper in Kreuzberg. Online Termin gewählt, null Wartezeit, super Stimmung im Laden."
+          },
+          {
+            "author": "Ozan T. (Muster-Stimme)",
+            "service": "Skin Fade",
+            "quote": "Konturen rasiermesserscharf und Preis stimmt genau wie auf der Website angegeben."
+          },
+          {
+            "author": "Felix G. (Muster-Stimme)",
+            "service": "Schüler- & Studenten-Cut",
+            "quote": "Endlich kein unangenehmes Telefonieren mehr – einfach abends am Handy gebucht und am nächsten Tag fresh raus."
+          }
+        ]
+      },
+      "hours": [
+        { "day": "Montag", "hours": "11:00 – 20:00 Uhr" },
+        { "day": "Dienstag", "hours": "10:00 – 20:00 Uhr" },
+        { "day": "Mittwoch", "hours": "10:00 – 20:00 Uhr" },
+        { "day": "Donnerstag", "hours": "10:00 – 20:00 Uhr" },
+        { "day": "Freitag", "hours": "10:00 – 21:00 Uhr" },
+        { "day": "Samstag", "hours": "09:30 – 18:00 Uhr" },
+        { "day": "Sonntag", "hours": "Geschlossen" }
+      ],
+      "location": {
+        "street": "Oranienweg 42 (Musteradresse)",
+        "postalCode": "10999",
+        "city": "Berlin-Kreuzberg",
+        "transitHint": "2 Gehminuten von U-Bahnhof Görlitzer Bahnhof (Musterangabe)",
+        "phone": "+49 30 0000 0303 (Demo)",
+        "email": "demo-kiezschnitt@mysalonify.de",
+        "instagram": "@kiezschnitt.demo"
+      },
+      "bookingCta": {
+        "headline": "Hol dir deinen nächsten Slot.",
+        "subline": "Kein Warten auf gut Glück – Termin wählen, bestätigen, fertig.",
+        "buttonLabel": "Termin buchen – Demo",
+        "demoNotice": "Dies ist eine MySalonify-Vorschau. Bei Ihrem echten Salon führt dieser Button direkt zu Ihrem bestehenden Buchungslink (z. B. Treatwell, Planity, Shore oder TIMIFY)."
+      },
+      "imageSlots": [
+        {
+          "slotId": "d3-hero",
+          "role": "Hero Hintergrund",
+          "orientation": "landscape",
+          "query": "urban barbershop haircut clippers fade neon modern",
+          "fallbackQuery": "modern street style barbershop cutting hair",
+          "altDe": "Moderner Urban-Barbershop beim Schneiden eines frischen Taper Fades"
+        },
+        {
+          "slotId": "d3-about",
+          "role": "Über uns",
+          "orientation": "portrait",
+          "query": "barber clippers trim close up urban barbershop",
+          "fallbackQuery": "barbershop crew working modern interior",
+          "altDe": "Detailaufnahme präziser Maschinenarbeit im Kiez-Barbershop"
+        },
+        {
+          "slotId": "d3-gallery-1",
+          "role": "Galerie 1 (Taper Fade)",
+          "orientation": "square",
+          "query": "fresh taper fade haircut young man side profile",
+          "fallbackQuery": "modern men haircut fade clean line",
+          "altDe": "Sauberer Taper Fade im Seitenprofil"
+        },
+        {
+          "slotId": "d3-gallery-2",
+          "role": "Galerie 2 (Bart-Lineup)",
+          "orientation": "square",
+          "query": "barber beard lineup razor sharp contour",
+          "fallbackQuery": "man fresh beard trim barbershop",
+          "altDe": "Exakt gezogene Bartkontur mit dem Rasiermesser"
+        },
+        {
+          "slotId": "d3-gallery-3",
+          "role": "Galerie 3 (Atmosphäre)",
+          "orientation": "landscape",
+          "query": "industrial modern barbershop chairs concrete brick interior",
+          "fallbackQuery": "stylish urban barber studio interior",
+          "altDe": "Urbanes Barbershop-Interieur im modernen Kiez-Stil"
+        },
+        {
+          "slotId": "d3-team-1",
+          "role": "Team 1 (Emre)",
+          "orientation": "portrait",
+          "query": "young urban barber portrait tattoos casual",
+          "fallbackQuery": "modern male barber smiling portrait shop",
+          "altDe": "Musterporträt Gründer und Lead Barber"
+        },
+        {
+          "slotId": "d3-team-2",
+          "role": "Team 2 (Nico)",
+          "orientation": "portrait",
+          "query": "stylish male barber portrait holding clippers",
+          "fallbackQuery": "young hairdresser man modern portrait",
+          "altDe": "Musterporträt Urban Barber"
+        },
+        {
+          "slotId": "d3-team-3",
+          "role": "Team 3 (Karim)",
+          "orientation": "portrait",
+          "query": "barber man portrait modern barbershop background",
+          "fallbackQuery": "male barber smiling crossing arms portrait",
+          "altDe": "Musterporträt Barber und Bart-Spezialist"
+        }
+      ]
+    },
+    {
+      "id": "ace-barbers",
+      "templateBase": "Ace Barbers",
+      "slug": "herrensalon-berliner-klassik",
+      "style": "Klassisch & Handwerklich · Gentlemen's Barbershop",
+      "targetSalon": "Traditionsbewusste Herrenfriseure & klassische Barbiere",
+      "paletteHint": {
+        "background": "#1B1612",
+        "surface": "#261F19",
+        "accent": "#B97D4B",
+        "text": "#F6EFE6"
+      },
+      "brand": {
+        "name": "Herrensalon Berliner Klassik",
+        "shortName": "Berliner Klassik",
+        "city": "Berlin-Charlottenburg",
+        "tagline": "Meisterhandwerk. Klassische Rasur. Zeitloser Stil."
+      },
+      "demoBanner": "Muster-Demo von MySalonify (Vorlage: Klassischer Gentlemen's Barbershop) – keine echte Filiale.",
+      "footerDisclaimer": "Muster-Demo von MySalonify – keine echte Filiale",
+      "seo": {
+        "title": "Herrensalon Berliner Klassik Berlin-Charlottenburg | Muster-Demo von MySalonify",
+        "description": "Muster-Website für einen klassischen Gentlemen's Barbershop in Berlin-Charlottenburg: Meister-Herrenschnitt, klassische Nassrasur und Bartpflege. Erstellt mit MySalonify."
+      },
+      "hero": {
+        "eyebrow": "Berlin-Charlottenburg · Klassische Herrenpflege",
+        "headline": "Gutes Handwerk kommt nie aus der Mode.",
+        "subline": "Im Herrensalon Berliner Klassik pflegen wir die ruhige Tradition echter Barbierkunst: präzise Scherenschnitte, warme Seifen-Rasuren und persönliche Aufmerksamkeit ohne Eile.",
+        "primaryCta": "Termin buchen – Demo",
+        "secondaryCta": "Unsere Leistungen"
+      },
+      "about": {
+        "eyebrow": "Tradition & Haltung",
+        "headline": "Ein Ort für Herren, die Qualität sofort erkennen.",
+        "body": "Zwischen schnelllebigen Trends setzen wir auf das, was bleibt: saubere Scherenarbeit, geschulte Hände und Produkte mit ehrlichen Inhaltsstoffen. Bei uns zählt nicht, wie viele Köpfe in einer Stunde durchlaufen, sondern wie gepflegt Sie sich nach dem Aufstehen fühlen.",
+        "highlights": [
+          "Meistergeführter klassischer Herrenfriseur",
+          "Traditionelle Rasur mit Dachshaarpinsel & Seife",
+          "Ruhige Atmosphäre mit Espresso oder Tee",
+          "Verlässliche Termine – bequem online buchbar"
+        ]
+      },
+      "services": [
+        {
+          "category": "Herrenschnitt",
+          "name": "Klassischer Meister-Haarschnitt",
+          "description": "Ausführliche Beratung, Haarwäsche mit Kopfmassage, klassischer Scheren- oder Seitenscheitel-Schnitt und Föhnstyling.",
+          "durationMinutes": 45,
+          "priceEur": 42,
+          "priceDisplay": "42 €"
+        },
+        {
+          "category": "Herrenschnitt",
+          "name": "Business-Schnitt & Konturenpflege",
+          "description": "Gepflegter Herrenschnitt inkl. Nackenrasur mit dem Messer, Augenbrauen-Trim und Styling.",
+          "durationMinutes": 45,
+          "priceEur": 45,
+          "priceDisplay": "45 €"
+        },
+        {
+          "category": "Herrenschnitt",
+          "name": "Trockenschnitt & Konturen",
+          "description": "Präziser Schnitt ohne Haarwäsche für Stammgäste zwischendurch.",
+          "durationMinutes": 30,
+          "priceEur": 32,
+          "priceDisplay": "32 €"
+        },
+        {
+          "category": "Rasur & Bart",
+          "name": "Klassische Gentlemen's Nassrasur",
+          "description": "Aufgeschlagene Rasierseife, zwei heiße Kompressen, zweifache Messer-Rasur, kalte Kompresse und Aftershave-Balsam.",
+          "durationMinutes": 40,
+          "priceEur": 34,
+          "priceDisplay": "34 €"
+        },
+        {
+          "category": "Rasur & Bart",
+          "name": "Bartpflege nach Maß",
+          "description": "Scherenschnitt für den Bart, saubere Messer-Konturen, heißes Handtuch und pflegendes Bartöl.",
+          "durationMinutes": 30,
+          "priceEur": 26,
+          "priceDisplay": "26 €"
+        },
+        {
+          "category": "Pakete",
+          "name": "Das Charlottenburg-Paket",
+          "description": "Klassischer Meister-Haarschnitt kombiniert mit unserer traditionellen Bartpflege oder Nassrasur.",
+          "durationMinutes": 75,
+          "priceEur": 62,
+          "priceDisplay": "62 €"
+        },
+        {
+          "category": "Pflege",
+          "name": "Grauhaarkaschierung (dezent)",
+          "description": "Natürliche Farbauffrischung ohne harten Ansatz – für einen frischen, unauffälligen Übergang.",
+          "durationMinutes": 30,
+          "priceEur": 29,
+          "priceDisplay": "29 €"
+        }
+      ],
+      "team": {
+        "eyebrow": "Unsere Barbiere (Muster)",
+        "headline": "Erfahrung, Ruhe und geschulte Hand.",
+        "disclaimer": "Hinweis: Musterprofile zur Darstellung Ihrer späteren Team-Sektion.",
+        "members": [
+          {
+            "name": "Stefan Krämer",
+            "role": "Friseurmeister & Inhaber",
+            "experience": "19 Jahre Erfahrung",
+            "specialty": "Klassische Scherenschnitte & Messer-Rasur",
+            "bio": "Steht für solides deutsches Handwerk ohne Effekthascherei – vom klassischen Seitenscheitel bis zum gepflegten Business-Look."
+          },
+          {
+            "name": "Marco Bellini",
+            "role": "Master Barber",
+            "experience": "11 Jahre Erfahrung",
+            "specialty": "Italienische Nassrasur & Vollbartpflege",
+            "bio": "Verbindet klassische südeuropäische Rasurkultur mit feinem Gespür für Proportionen und Hautpflege."
+          },
+          {
+            "name": "Janis Richter",
+            "role": "Herrenfriseur",
+            "experience": "7 Jahre Erfahrung",
+            "specialty": "Moderne Klassiker & gepflegte Übergänge",
+            "bio": "Berät geduldig und sorgt für zeitlose Schnitte, die im Büro genauso überzeugen wie am Wochenende."
+          }
+        ]
+      },
+      "testimonials": {
+        "eyebrow": "Muster-Kundenstimmen",
+        "headline": "Vertrauen wächst durch Verlässlichkeit.",
+        "disclaimer": "Muster-Stimmen zur Demo-Ansicht – auf Ihrer echten Website zeigen wir ausschließlich Ihre echten Bewertungen.",
+        "items": [
+          {
+            "author": "Dr. Martin H. (Muster-Stimme)",
+            "service": "Das Charlottenburg-Paket",
+            "quote": "Endlich wieder ein klassischer Herrenfriseur, der sein Handwerk mit Schere und Messer beherrscht. Ruhig, pünktlich und jeden Euro wert."
+          },
+          {
+            "author": "Andreas L. (Muster-Stimme)",
+            "service": "Klassische Gentlemen's Nassrasur",
+            "quote": "Die heiße Kompresse und der warme Schaum sind pure Entspannung nach einer langen Arbeitswoche. Sehr angenehmes Team."
+          },
+          {
+            "author": "Thomas K. (Muster-Stimme)",
+            "service": "Business-Schnitt",
+            "quote": "Unkompliziert abends online gebucht, morgens ohne Wartezeit auf dem Stuhl – so wünsche ich mir das."
+          }
+        ]
+      },
+      "hours": [
+        { "day": "Montag", "hours": "Geschlossen" },
+        { "day": "Dienstag", "hours": "09:00 – 19:00 Uhr" },
+        { "day": "Mittwoch", "hours": "09:00 – 19:00 Uhr" },
+        { "day": "Donnerstag", "hours": "09:00 – 20:00 Uhr" },
+        { "day": "Freitag", "hours": "09:00 – 19:00 Uhr" },
+        { "day": "Samstag", "hours": "09:00 – 15:00 Uhr" },
+        { "day": "Sonntag", "hours": "Geschlossen" }
+      ],
+      "location": {
+        "street": "Savignyweg 9 (Musteradresse)",
+        "postalCode": "10623",
+        "city": "Berlin-Charlottenburg",
+        "transitHint": "3 Gehminuten von S-Bahnhof Savignyplatz (Musterangabe)",
+        "phone": "+49 30 0000 0404 (Demo)",
+        "email": "demo-klassik@mysalonify.de",
+        "instagram": "@berlinerklassik.demo"
+      },
+      "bookingCta": {
+        "headline": "Reservieren Sie Ihren Platz.",
+        "subline": "Wählen Sie Ihren bevorzugten Barbier und Wunschtermin direkt online.",
+        "buttonLabel": "Termin buchen – Demo",
+        "demoNotice": "Dies ist eine MySalonify-Vorschau. Bei Ihrem echten Salon führt dieser Button direkt zu Ihrem bestehenden Buchungslink (z. B. Treatwell, Planity, Shore oder TIMIFY)."
+      },
+      "imageSlots": [
+        {
+          "slotId": "d4-hero",
+          "role": "Hero Hintergrund",
+          "orientation": "landscape",
+          "query": "classic vintage barbershop interior wood leather warm light",
+          "fallbackQuery": "traditional barber cutting gentleman hair scissors",
+          "altDe": "Klassischer Gentlemen's Barbershop mit Holz, Leder und warmem Licht"
+        },
+        {
+          "slotId": "d4-about",
+          "role": "Über uns",
+          "orientation": "portrait",
+          "query": "traditional shaving brush foam straight razor barbershop",
+          "fallbackQuery": "gentleman hot towel shave barbershop close up",
+          "altDe": "Traditionelles Rasierwerkzeug mit Pinsel, Seife und Messer"
+        },
+        {
+          "slotId": "d4-gallery-1",
+          "role": "Galerie 1 (Scherenschnitt)",
+          "orientation": "square",
+          "query": "barber scissor haircut gentleman classic side part",
+          "fallbackQuery": "classic men haircut comb scissors close up",
+          "altDe": "Präziser klassischer Herrenhaarschnitt mit Schere und Kamm"
+        },
+        {
+          "slotId": "d4-gallery-2",
+          "role": "Galerie 2 (Nassrasur)",
+          "orientation": "square",
+          "query": "classic wet shave barber foam towel gentleman",
+          "fallbackQuery": "barber applying warm towel man face",
+          "altDe": "Klassische Nassrasur mit heißer Kompresse"
+        },
+        {
+          "slotId": "d4-gallery-3",
+          "role": "Galerie 3 (Details)",
+          "orientation": "landscape",
+          "query": "vintage barber chairs mirror warm wood gentleman salon",
+          "fallbackQuery": "classic barbershop leather chair aesthetic",
+          "altDe": "Gepflegte Ledersessel und klassische Spiegel im Herrensalon"
+        },
+        {
+          "slotId": "d4-team-1",
+          "role": "Team 1 (Stefan)",
+          "orientation": "portrait",
+          "query": "mature master barber portrait classic barbershop apron",
+          "fallbackQuery": "experienced male hairdresser portrait warm light",
+          "altDe": "Musterporträt Friseurmeister und Inhaber"
+        },
+        {
+          "slotId": "d4-team-2",
+          "role": "Team 2 (Marco)",
+          "orientation": "portrait",
+          "query": "classic italian barber portrait well groomed",
+          "fallbackQuery": "male barber portrait vintage shop",
+          "altDe": "Musterporträt Master Barber für Nassrasur"
+        },
+        {
+          "slotId": "d4-team-3",
+          "role": "Team 3 (Janis)",
+          "orientation": "portrait",
+          "query": "gentleman barber portrait shirt classic salon",
+          "fallbackQuery": "male hairstylist portrait holding scissors warm",
+          "altDe": "Musterporträt Herrenfriseur"
+        }
+      ]
+    },
+    {
+      "id": "silenus",
+      "templateBase": "Silenus",
+      "slug": "nordkante",
+      "style": "Minimalistisch & Skandinavisch · Grooming- & Bart-Salon",
+      "targetSalon": "Moderne Grooming-Studios, Bart-Spezialisten & Concept-Salons",
+      "paletteHint": {
+        "background": "#F4F3EF",
+        "surface": "#E6E4DD",
+        "accent": "#2E4036",
+        "text": "#1C1E1C"
+      },
+      "brand": {
+        "name": "Nordkante Grooming & Bartkultur",
+        "shortName": "Nordkante",
+        "city": "Berlin-Friedrichshain",
+        "tagline": "Klare Linie. Natürliche Pflege. Entspanntes Grooming."
+      },
+      "demoBanner": "Muster-Demo von MySalonify (Vorlage: Moderner Grooming- & Bart-Salon) – keine echte Filiale.",
+      "footerDisclaimer": "Muster-Demo von MySalonify – keine echte Filiale",
+      "seo": {
+        "title": "Nordkante Grooming & Bartkultur Berlin-Friedrichshain | Muster-Demo von MySalonify",
+        "description": "Muster-Website für ein minimalistisches Grooming- und Bart-Studio in Berlin-Friedrichshain: Bart-Design, Kopfhaut-Treatment und moderne Herrenschnitte. Erstellt mit MySalonify."
+      },
+      "hero": {
+        "eyebrow": "Berlin-Friedrichshain · Modernes Grooming & Bartpflege",
+        "headline": "Weniger Lärm. Mehr Pflege für Haar, Bart und Haut.",
+        "subline": "Nordkante verbindet präzise Herrenhaarschnitte mit durchdachter Bart- und Kopfhautpflege. Ruhiges Design, pflanzliche Pflegeprodukte und entspannte Termine – buchbar mit zwei Klicks.",
+        "primaryCta": "Termin buchen – Demo",
+        "secondaryCta": "Behandlungen entdecken"
+      },
+      "about": {
+        "eyebrow": "Unser Konzept",
+        "headline": "Grooming, das sich wie eine echte Pause anfühlt.",
+        "body": "Zwischen lauten Barbershops und sterilen Kosmetikstudios fehlte uns ein ruhiger Ort für moderne Herrenpflege. Bei Nordkante arbeiten wir mit klaren Schnitten, hautfreundlichen Naturölen und entspannenden Dampf-Treatments – schnörkellos, ehrlich und ohne Zeitdruck.",
+        "highlights": [
+          "Spezialisiert auf Vollbart-Formung & Kopfhautpflege",
+          "Pflanzliche Öle & milde Pflege ohne künstliche Duftbomben",
+          "Aufgeräumtes, ruhiges Concept-Studio",
+          "Direkte Online-Terminbuchung rund um die Uhr"
+        ]
+      },
+      "services": [
+        {
+          "category": "Bartkultur",
+          "name": "Nordkante Bart-Architektur",
+          "description": "Typgerechte Formung mit Schere & Trimmer, saubere Konturen, Dampf-Kompresse und kaltgepresstes Bartöl.",
+          "durationMinutes": 35,
+          "priceEur": 28,
+          "priceDisplay": "28 €"
+        },
+        {
+          "category": "Bartkultur",
+          "name": "Bart-Spa & Dampf-Treatment",
+          "description": "Tiefenreinigung für Bart und darunterliegende Haut, warmes Dampf-Handtuch, Peeling, Pflegebalsam und Konturen-Finish.",
+          "durationMinutes": 40,
+          "priceEur": 36,
+          "priceDisplay": "36 €"
+        },
+        {
+          "category": "Haarschnitt",
+          "name": "Präzisions-Haarschnitt",
+          "description": "Beratung, kopfhautberuhigende Wäsche, moderner Scheren- oder Übergangsschnitt und mattes Natur-Styling.",
+          "durationMinutes": 45,
+          "priceEur": 40,
+          "priceDisplay": "40 €"
+        },
+        {
+          "category": "Haarschnitt",
+          "name": "Langhaar-Schnitt Herren",
+          "description": "Stufung und Formgebung für schulterlanges oder gelocktes Herrenhaar inkl. Pflegewäsche.",
+          "durationMinutes": 60,
+          "priceEur": 54,
+          "priceDisplay": "54 €"
+        },
+        {
+          "category": "Kombi",
+          "name": "Nordkante Signature (Haar & Bart)",
+          "description": "Präzisions-Haarschnitt plus komplette Bart-Architektur mit Dampf-Kompresse und Pflege-Finish.",
+          "durationMinutes": 75,
+          "priceEur": 62,
+          "priceDisplay": "62 €"
+        },
+        {
+          "category": "Kopfhaut & Haut",
+          "name": "Kopfhaut-Detox & Massage",
+          "description": "Mildes Kopfhaut-Peeling, aktivierendes Tonikum und 15 Minuten entspannende Druckpunkt-Massage.",
+          "durationMinutes": 30,
+          "priceEur": 32,
+          "priceDisplay": "32 €"
+        },
+        {
+          "category": "Kopfhaut & Haut",
+          "name": "Express-Gesichtspflege Herren",
+          "description": "Sanfte Reinigung, warme Kompresse, beruhigende Maske und feuchtigkeitsspendende Tagespflege.",
+          "durationMinutes": 35,
+          "priceEur": 38,
+          "priceDisplay": "38 €"
+        }
+      ],
+      "team": {
+        "eyebrow": "Unser Muster-Team",
+        "headline": "Ruhige Profis für Schnitt, Bart & Haut.",
+        "disclaimer": "Hinweis: Musterprofile zur Darstellung Ihrer späteren Team-Sektion.",
+        "members": [
+          {
+            "name": "Malte Lindholm",
+            "role": "Gründer & Grooming-Spezialist",
+            "experience": "10 Jahre Erfahrung",
+            "specialty": "Bart-Architektur & minimalistische Schnitte",
+            "bio": "Achtet auf saubere Linien, gesunde Haut unter dem Bart und eine entspannte Studio-Atmosphäre."
+          },
+          {
+            "name": "Bastian Köhler",
+            "role": "Senior Stylist",
+            "experience": "8 Jahre Erfahrung",
+            "specialty": "Herren-Langhaar & natürliche Texturen",
+            "bio": "Schneidet so, dass das Haar auch ohne halbe Dose Wachs natürlich gut liegt."
+          },
+          {
+            "name": "Klara Novak",
+            "role": "Bart- & Kopfhaut-Therapeutin",
+            "experience": "6 Jahre Erfahrung",
+            "specialty": "Kopfhaut-Detox & Herren-Gesichtspflege",
+            "bio": "Hilft besonders bei trockener Haut unter dem Bart und empfindlicher Kopfhaut mit milden Ritualen."
+          }
+        ]
+      },
+      "testimonials": {
+        "eyebrow": "Muster-Kundenstimmen",
+        "headline": "Entspannte Atmosphäre, sichtbares Ergebnis.",
+        "disclaimer": "Muster-Stimmen zur Demo-Ansicht – auf Ihrer echten Website zeigen wir ausschließlich echte Bewertungen Ihrer Kundschaft.",
+        "items": [
+          {
+            "author": "Lukas V. (Muster-Stimme)",
+            "service": "Nordkante Signature",
+            "quote": "Endlich ein Salon ohne Hektik und laute Musik. Der Bart wurde perfekt geformt und die Haut spannt danach überhaupt nicht."
+          },
+          {
+            "author": "Moritz P. (Muster-Stimme)",
+            "service": "Langhaar-Schnitt Herren",
+            "quote": "Viele Barbershops können nur kurz – Bastian hat meine längeren Haare genau so geschnitten, wie ich es mir vorgestellt habe."
+          },
+          {
+            "author": "Philipp D. (Muster-Stimme)",
+            "service": "Bart-Spa & Dampf-Treatment",
+            "quote": "Tolle Produkte, angenehmer Duft statt Chemie-Keule und super einfache Buchung übers Handy."
+          }
+        ]
+      },
+      "hours": [
+        { "day": "Montag", "hours": "Geschlossen" },
+        { "day": "Dienstag", "hours": "10:00 – 19:30 Uhr" },
+        { "day": "Mittwoch", "hours": "10:00 – 19:30 Uhr" },
+        { "day": "Donnerstag", "hours": "10:00 – 20:30 Uhr" },
+        { "day": "Freitag", "hours": "10:00 – 19:30 Uhr" },
+        { "day": "Samstag", "hours": "10:00 – 16:00 Uhr" },
+        { "day": "Sonntag", "hours": "Geschlossen" }
+      ],
+      "location": {
+        "street": "Boxhagener Bogen 19 (Musteradresse)",
+        "postalCode": "10245",
+        "city": "Berlin-Friedrichshain",
+        "transitHint": "4 Gehminuten von S/U-Bahnhof Frankfurter Allee (Musterangabe)",
+        "phone": "+49 30 0000 0505 (Demo)",
+        "email": "demo-nordkante@mysalonify.de",
+        "instagram": "@nordkante.demo"
+      },
+      "bookingCta": {
+        "headline": "Gönnen Sie sich 45 Minuten Ruhe.",
+        "subline": "Finden Sie Ihren passenden Termin direkt online – klar, schnell und verbindlich.",
+        "buttonLabel": "Termin buchen – Demo",
+        "demoNotice": "Dies ist eine MySalonify-Vorschau. Bei Ihrem echten Salon führt dieser Button direkt zu Ihrem bestehenden Buchungslink (z. B. Treatwell, Planity, Shore oder TIMIFY)."
+      },
+      "imageSlots": [
+        {
+          "slotId": "d5-hero",
+          "role": "Hero Hintergrund",
+          "orientation": "landscape",
+          "query": "minimalist scandinavian grooming salon interior natural light",
+          "fallbackQuery": "modern clean barber studio green plants wood",
+          "altDe": "Minimalistischer Grooming- und Bart-Salon mit ruhigen Naturtönen"
+        },
+        {
+          "slotId": "d5-about",
+          "role": "Über uns",
+          "orientation": "portrait",
+          "query": "men beard oil grooming bottle minimalist wood stone",
+          "fallbackQuery": "barber applying beard oil natural care",
+          "altDe": "Pflanzliche Bartpflege-Produkte in ruhigem, minimalistischem Ambiente"
+        },
+        {
+          "slotId": "d5-gallery-1",
+          "role": "Galerie 1 (Bart-Architektur)",
+          "orientation": "square",
+          "query": "well groomed beard man minimalist portrait natural light",
+          "fallbackQuery": "barber shaping full beard scissors clean studio",
+          "altDe": "Natürlich geformter Vollbart mit sauberer Kontur"
+        },
+        {
+          "slotId": "d5-gallery-2",
+          "role": "Galerie 2 (Kopfhaut & Dampf)",
+          "orientation": "square",
+          "query": "man relaxing facial steam towel spa grooming",
+          "fallbackQuery": "scalp massage hair wash men salon relaxing",
+          "altDe": "Entspannendes Dampf- und Kopfhaut-Treatment für Herren"
+        },
+        {
+          "slotId": "d5-gallery-3",
+          "role": "Galerie 3 (Studio-Detail)",
+          "orientation": "landscape",
+          "query": "minimalist salon mirror ceramic sink neutral aesthetic",
+          "fallbackQuery": "scandinavian hair studio interior clean lines",
+          "altDe": "Aufgeräumtes Studio-Design mit klaren Linien und warmen Materialien"
+        },
+        {
+          "slotId": "d5-team-1",
+          "role": "Team 1 (Malte)",
+          "orientation": "portrait",
+          "query": "scandinavian male barber portrait minimalist bright",
+          "fallbackQuery": "bearded stylist man neutral background portrait",
+          "altDe": "Musterporträt Gründer und Grooming-Spezialist"
+        },
+        {
+          "slotId": "d5-team-2",
+          "role": "Team 2 (Bastian)",
+          "orientation": "portrait",
+          "query": "male hairstylist portrait minimalist modern salon",
+          "fallbackQuery": "young barber man clean shirt natural light portrait",
+          "altDe": "Musterporträt Senior Stylist"
+        },
+        {
+          "slotId": "d5-team-3",
+          "role": "Team 3 (Klara)",
+          "orientation": "portrait",
+          "query": "female esthetician skincare specialist portrait bright minimal",
+          "fallbackQuery": "smiling female salon therapist neutral portrait",
+          "altDe": "Musterporträt Bart- und Kopfhaut-Therapeutin"
+        }
+      ]
+    }
+  ]
 }

@@ -2,23 +2,25 @@ import Link from "next/link";
 import { ArrowLeft, Sparkles } from "lucide-react";
 
 const ALL_DEMOS = [
-  { slug: "atelier-barbers", label: "Atelier Barbers", href: "/demos/atelier-barbers" },
-  { slug: "scissor", label: "Scissor", href: "/demos/scissor" },
-  { slug: "strop", label: "Strop", href: "/demos/strop" },
-  { slug: "ace-barbers", label: "Ace Barbers", href: "/demos/ace-barbers" },
-  { slug: "silenus", label: "Silenus", href: "/demos/silenus" },
+  { slug: "atelier-barbers", label: "Kronenklinge", href: "/demos/atelier-barbers" },
+  { slug: "scissor", label: "Atelier Lichtblick", href: "/demos/scissor" },
+  { slug: "strop", label: "Kiezschnitt", href: "/demos/strop" },
+  { slug: "ace-barbers", label: "Berliner Klassik", href: "/demos/ace-barbers" },
+  { slug: "silenus", label: "Nordkante", href: "/demos/silenus" },
 ];
 
 interface DemoTopBarProps {
   currentSlug: string;
   templateName: string;
   sampleBrand: string;
+  demoBanner?: string;
 }
 
 export function DemoTopBar({
   currentSlug,
   templateName,
   sampleBrand,
+  demoBanner,
 }: DemoTopBarProps) {
   return (
     <div className="sticky top-0 z-50 border-b border-white/10 bg-zinc-950/95 text-zinc-100 backdrop-blur-md">
@@ -31,18 +33,16 @@ export function DemoTopBar({
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Zurück zu MySalonify</span>
           </Link>
-          <span className="hidden items-center gap-1.5 text-zinc-400 md:inline-flex">
+          <span className="hidden items-center gap-1.5 text-zinc-400 xl:inline-flex">
             <Sparkles className="h-3.5 w-3.5 text-amber-400" />
             <span>
-              Muster-Demo: <strong className="text-zinc-100">{templateName}</strong> ({sampleBrand})
+              {demoBanner ||
+                `Muster-Demo (${templateName}) · ${sampleBrand} — keine echte Filiale`}
             </span>
           </span>
         </div>
 
-        <nav
-          aria-label="Demo wechseln"
-          className="hidden items-center gap-1 lg:flex"
-        >
+        <nav aria-label="Demo wechseln" className="hidden items-center gap-1 lg:flex">
           {ALL_DEMOS.map((demo) => {
             const active = demo.slug === currentSlug;
             return (
@@ -62,7 +62,7 @@ export function DemoTopBar({
         </nav>
 
         <Link
-          href={`/?vorlage=${encodeURIComponent(templateName)}#kontakt`}
+          href={`/?vorlage=${encodeURIComponent(sampleBrand)}#kontakt`}
           className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 font-semibold text-zinc-950 transition hover:bg-amber-300"
         >
           Design anfragen

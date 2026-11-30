@@ -3,16 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, Scissors, X } from "lucide-react";
-
-const NAV_ITEMS = [
-  { href: "/#demos", label: "5 Live-Demos" },
-  { href: "/#preise", label: "Preise" },
-  { href: "/#ablauf", label: "Ablauf" },
-  { href: "/#faq", label: "FAQ" },
-];
+import { mainSiteCopy } from "@/data/content";
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { nav } = mainSiteCopy;
 
   return (
     <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-[#FAF8F5]/90 backdrop-blur-md">
@@ -22,7 +17,8 @@ export function SiteHeader() {
             <Scissors className="h-5 w-5" />
           </span>
           <span className="text-lg font-bold tracking-tight text-stone-950">
-            MySalonify<span className="text-amber-700">.de</span>
+            {nav.brandName}
+            <span className="text-amber-700">.de</span>
           </span>
         </Link>
 
@@ -30,10 +26,10 @@ export function SiteHeader() {
           aria-label="Hauptnavigation"
           className="hidden items-center gap-7 text-sm font-medium text-stone-700 md:flex"
         >
-          {NAV_ITEMS.map((item) => (
+          {nav.links.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
+              href={item.href.startsWith("#") ? `/${item.href}` : item.href}
               className="transition hover:text-stone-950"
             >
               {item.label}
@@ -46,13 +42,13 @@ export function SiteHeader() {
             href="/#demos"
             className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 transition hover:border-stone-900"
           >
-            Demos ansehen
+            {nav.primaryCta}
           </Link>
           <Link
             href="/#kontakt"
             className="rounded-full bg-stone-950 px-5 py-2 text-sm font-semibold text-white transition hover:bg-stone-800"
           >
-            Jetzt anfragen
+            {nav.secondaryCta}
           </Link>
         </div>
 
@@ -70,10 +66,10 @@ export function SiteHeader() {
       {mobileOpen && (
         <div className="border-t border-stone-200 bg-white px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-2 text-sm font-medium text-stone-800">
-            {NAV_ITEMS.map((item) => (
+            {nav.links.map((item) => (
               <Link
                 key={item.href}
-                href={item.href}
+                href={item.href.startsWith("#") ? `/${item.href}` : item.href}
                 onClick={() => setMobileOpen(false)}
                 className="rounded-xl px-3 py-2.5 transition hover:bg-stone-100"
               >
@@ -85,7 +81,7 @@ export function SiteHeader() {
               onClick={() => setMobileOpen(false)}
               className="mt-2 rounded-full bg-stone-950 px-4 py-3 text-center font-semibold text-white"
             >
-              Unverbindlich anfragen
+              {nav.secondaryCta}
             </Link>
           </nav>
         </div>

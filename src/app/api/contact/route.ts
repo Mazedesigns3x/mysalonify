@@ -55,29 +55,24 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, mode: "accepted" });
   }
 
-  const name = cleanText(body.name, 120);
+  const name = cleanText(body.contactName ?? body.name, 120);
   const salonName = cleanText(body.salonName, 140);
   const email = cleanText(body.email, 160);
-  const phone = cleanText(body.phone, 60);
-  const template = cleanText(body.template, 80);
-  const plan = cleanText(body.plan, 80);
+  const phone = cleanText(body.phoneOrWhatsApp ?? body.phone, 60);
+  const template = cleanText(body.templateChoice ?? body.template, 120);
+  const plan = cleanText(body.packageChoice ?? body.plan, 120);
+  const bookingLink = cleanText(body.bookingLink, 300);
   const message = cleanText(body.message, 3000);
 
   if (name.length < 2) {
     return NextResponse.json(
-      { error: "Bitte gib deinen Namen an (mind. 2 Zeichen)." },
+      { error: "Bitte gib deinen Vor- und Nachnamen an (mind. 2 Zeichen)." },
       { status: 400 }
     );
   }
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json(
       { error: "Bitte gib eine gültige E-Mail-Adresse an." },
-      { status: 400 }
-    );
-  }
-  if (message.length < 5) {
-    return NextResponse.json(
-      { error: "Bitte schreibe uns kurz, worum es geht (mind. 5 Zeichen)." },
       { status: 400 }
     );
   }
@@ -98,7 +93,7 @@ export async function POST(request: Request) {
       ok: true,
       mode: "preview",
       message:
-        "Vorschau-Modus aktiv: Deine Anfrage wurde erfolgreich validiert. Sobald RESEND_API_KEY im neuen Vercel-Projekt gesetzt ist, wird jede Anfrage live per E-Mail zugestellt.",
+        "Vorschau-Modus aktiv: Ihre Anfrage wurde erfolgreich geprüft. Sobald RESEND_API_KEY im neuen Vercel-Projekt gesetzt ist, wird jede Anfrage live per E-Mail zugestellt.",
     });
   }
 
@@ -121,11 +116,12 @@ export async function POST(request: Request) {
           `Salon: ${salonName || "–"}`,
           `E-Mail: ${email}`,
           `Telefon / WhatsApp: ${phone || "–"}`,
-          `Gewünschte Vorlage: ${template || "Noch offen / Beratung"}`,
+          `Gewünschte Demo-Vorlage: ${template || "Noch offen"}`,
           `Paket-Interesse: ${plan || "Noch offen"}`,
+          `Bestehender Buchungslink: ${bookingLink || "–"}`,
           "",
           "Nachricht:",
-          message,
+          message || "(keine zusätzliche Nachricht)",
         ].join("\n"),
       }),
     });
@@ -144,7 +140,7 @@ export async function POST(request: Request) {
       ok: true,
       mode: "live",
       message:
-        "Vielen Dank! Deine Anfrage ist eingegangen — wir melden uns werktags innerhalb von 24 Stunden.",
+        "Vielen Dank – Ihre Anfrage ist bei uns eingegangen. Wir melden uns persönlich innerhalb eines Werktags.",
     });
   } catch {
     return NextResponse.json(

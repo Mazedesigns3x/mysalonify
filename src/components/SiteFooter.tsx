@@ -1,15 +1,10 @@
 import Link from "next/link";
 import { Scissors } from "lucide-react";
-
-const DEMO_LINKS = [
-  { href: "/demos/atelier-barbers", label: "Atelier Barbers (Dark & Gold)" },
-  { href: "/demos/scissor", label: "Scissor (Friseur & Balayage)" },
-  { href: "/demos/strop", label: "Strop (Dark Editorial)" },
-  { href: "/demos/ace-barbers", label: "Ace Barbers (Classic Leather)" },
-  { href: "/demos/silenus", label: "Silenus (Warm Grooming)" },
-];
+import { allDemos, mainSiteCopy } from "@/data/content";
 
 export function SiteFooter() {
+  const { footer } = mainSiteCopy;
+
   return (
     <footer className="border-t border-stone-200 bg-stone-950 text-stone-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -24,13 +19,9 @@ export function SiteFooter() {
               </span>
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-stone-400">
-              Moderne, blitzschnelle Websites speziell für Friseursalons,
-              Barbershops und Beautystudios — 100 % eigener Code, lokale
-              Schriften, kein Vendor-Lock-in.
+              {footer.tagline}
             </p>
-            <p className="mt-3 text-xs text-stone-500">
-              B2B-Angebot ausschließlich für gewerbliche Kunden (§ 14 BGB).
-            </p>
+            <p className="mt-3 text-xs text-stone-500">{footer.note}</p>
           </div>
 
           <div>
@@ -38,13 +29,14 @@ export function SiteFooter() {
               Alle 5 Live-Demos
             </h3>
             <ul className="mt-4 space-y-2 text-sm">
-              {DEMO_LINKS.map((item) => (
-                <li key={item.href}>
+              {allDemos.map((demo) => (
+                <li key={demo.id}>
                   <Link
-                    href={item.href}
+                    href={`/demos/${demo.id}`}
                     className="text-stone-300 transition hover:text-amber-300"
                   >
-                    {item.label}
+                    {demo.brand.shortName}{" "}
+                    <span className="text-xs text-stone-500">({demo.templateBase})</span>
                   </Link>
                 </li>
               ))}
@@ -53,12 +45,12 @@ export function SiteFooter() {
 
           <div>
             <h3 className="text-xs font-bold tracking-[0.18em] text-stone-400 uppercase">
-              Rechtliches & Navigation
+              Rechtliches &amp; Navigation
             </h3>
             <ul className="mt-4 space-y-2 text-sm">
               <li>
                 <Link href="/#preise" className="text-stone-300 transition hover:text-white">
-                  Preise & Pflege-Abos
+                  Preise &amp; Pflege-Abos
                 </Link>
               </li>
               <li>
@@ -71,28 +63,23 @@ export function SiteFooter() {
                   Anfragen
                 </Link>
               </li>
-              <li className="pt-2">
-                <Link href="/impressum" className="text-stone-300 transition hover:text-amber-300">
-                  Impressum
-                </Link>
-              </li>
-              <li>
-                <Link href="/datenschutz" className="text-stone-300 transition hover:text-amber-300">
-                  Datenschutzerklärung
-                </Link>
-              </li>
-              <li>
-                <Link href="/agb" className="text-stone-300 transition hover:text-amber-300">
-                  B2B-AGB
-                </Link>
-              </li>
+              {footer.legalLinks.map((link, idx) => (
+                <li key={link.href} className={idx === 0 ? "pt-2" : ""}>
+                  <Link
+                    href={link.href}
+                    className="text-stone-300 transition hover:text-amber-300"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-stone-800 pt-6 text-xs text-stone-500 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} MySalonify.de · Alle Rechte vorbehalten.</p>
-          <p>Lokale Webfonts · Keine Werbe-Tracker · Fairer Export ohne Lock-in</p>
+          <p>{footer.copyright}</p>
+          <p>Lokale Webfonts · Keine Werbe-Tracker · B2B-Angebot (§ 14 BGB)</p>
         </div>
       </div>
     </footer>

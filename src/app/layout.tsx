@@ -5,6 +5,7 @@ import {
   Playfair_Display,
   Plus_Jakarta_Sans,
 } from "next/font/google";
+import { mainSiteCopy } from "@/data/content";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -41,11 +42,10 @@ const allowIndexing = process.env.ENABLE_INDEXING === "true";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "MySalonify — Moderne Websites für Friseursalons & Barbershops",
+    default: mainSiteCopy.seo.title,
     template: "%s | MySalonify.de",
   },
-  description:
-    "Mobil-perfekte Websites speziell für Friseursalons, Barbershops & Beautystudios. 5 geprüfte Live-Demos, 3-Werktage-Vorschau, faire B2B-Preise ohne Lock-in.",
+  description: mainSiteCopy.seo.description,
   alternates: {
     canonical: "/",
   },
@@ -57,9 +57,8 @@ export const metadata: Metadata = {
     locale: "de_DE",
     url: siteUrl,
     siteName: "MySalonify.de",
-    title: "MySalonify — Moderne Websites für Friseursalons & Barbershops",
-    description:
-      "5 geprüfte Salon-Vorlagen, transparente B2B-Pakete (399 € / 699 €), erste Vorschau in 3 Werktagen.",
+    title: mainSiteCopy.seo.title,
+    description: mainSiteCopy.seo.description,
   },
 };
 
