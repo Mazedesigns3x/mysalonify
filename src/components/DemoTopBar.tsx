@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 const ALL_DEMOS = [
   { slug: "atelier-barbers", label: "Kronenklinge", href: "/demos/atelier-barbers" },
-  { slug: "scissor", label: "Atelier Lichtblick", href: "/demos/scissor" },
+  { slug: "scissor", label: "Lichtblick", href: "/demos/scissor" },
   { slug: "strop", label: "Kiezschnitt", href: "/demos/strop" },
   { slug: "ace-barbers", label: "Berliner Klassik", href: "/demos/ace-barbers" },
   { slug: "silenus", label: "Nordkante", href: "/demos/silenus" },
@@ -13,46 +13,43 @@ interface DemoTopBarProps {
   currentSlug: string;
   templateName: string;
   sampleBrand: string;
-  demoBanner?: string;
 }
 
 export function DemoTopBar({
   currentSlug,
   templateName,
   sampleBrand,
-  demoBanner,
 }: DemoTopBarProps) {
   return (
-    <div className="sticky top-0 z-50 border-b border-white/10 bg-zinc-950/95 text-zinc-100 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs sm:px-6">
-        <div className="flex items-center gap-3">
+    <div
+      data-preview-bar="mysalonify"
+      className="sticky top-0 z-50 border-b border-white/10 bg-[#0A0A0A]/92 text-white backdrop-blur-md"
+    >
+      <div className="mx-auto flex h-11 max-w-[1440px] items-center justify-between gap-2 px-3 text-xs sm:px-6">
+        <div className="flex min-w-0 items-center gap-2.5">
           <Link
             href="/#demos"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-medium text-white transition hover:bg-white/15"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white/90 transition hover:border-[#ADFFFF]/60 hover:text-[#ADFFFF]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Zurück zu MySalonify</span>
+            <span>Zurück zur Übersicht</span>
           </Link>
-          <span className="hidden items-center gap-1.5 text-zinc-400 xl:inline-flex">
-            <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-            <span>
-              {demoBanner ||
-                `Muster-Demo (${templateName}) · ${sampleBrand} — keine echte Filiale`}
-            </span>
+          <span className="hidden truncate text-[11px] text-white/50 xl:inline">
+            MySalonify Designvorschau · {templateName}
           </span>
         </div>
 
-        <nav aria-label="Demo wechseln" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Salon-Design wechseln" className="hidden items-center gap-1 lg:flex">
           {ALL_DEMOS.map((demo) => {
             const active = demo.slug === currentSlug;
             return (
               <Link
                 key={demo.slug}
                 href={demo.href}
-                className={`rounded-full px-2.5 py-1 transition ${
+                className={`rounded-full px-2.5 py-1 text-[11px] transition ${
                   active
-                    ? "bg-amber-400 font-semibold text-zinc-950"
-                    : "text-zinc-300 hover:bg-white/10 hover:text-white"
+                    ? "bg-[#ADFFFF] font-semibold text-[#0A0A0A]"
+                    : "text-white/65 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {demo.label}
@@ -62,10 +59,11 @@ export function DemoTopBar({
         </nav>
 
         <Link
-          href={`/?vorlage=${encodeURIComponent(sampleBrand)}#kontakt`}
-          className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 font-semibold text-zinc-950 transition hover:bg-amber-300"
+          href={`/?design=${encodeURIComponent(currentSlug)}&vorlage=${encodeURIComponent(sampleBrand)}#kontakt`}
+          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#ADFFFF] px-3 py-1 text-[11px] font-semibold text-[#0A0A0A] transition hover:bg-[#c9ffff]"
         >
-          Design anfragen
+          <span>Dieses Design wählen</span>
+          <ArrowUpRight className="h-3.5 w-3.5" />
         </Link>
       </div>
     </div>

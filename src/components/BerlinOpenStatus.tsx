@@ -1,45 +1,67 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+interface OpenStatus {
+  open: boolean;
+  label: string;
+}
+
+const SERVER_SNAPSHOT: OpenStatus = {
+  open: true,
+  label: "MO–SA · 10:00–21:00 UHR",
+};
+
+let cachedSnapshot: OpenStatus | null = null;
+let cachedMinute = -1;
+
+function getBerlinStatus(): OpenStatus {
+  const now = new Date();
+  const minuteKey = Math.floor(now.getTime() / 60000);
+  if (cachedSnapshot && cachedMinute === minuteKey) {
+    return cachedSnapshot;
+  }
+  const formatter = new Intl.DateTimeFormat("de-DE", {
+    timeZone: "Europe/Berlin",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+  const parts = formatter.formatToParts(now);
+  const weekday = parts.find((p) => p.type === "weekday")?.value || "";
+  const hour = Number(parts.find((p) => p.type === "hour")?.value || "12");
+  const isClosedDay = weekday.startsWith("So");
+  const isOpen = !isClosedDay && hour >= 10 && hour < 21;
+
+  cachedMinute = minuteKey;
+  if (isOpen) {
+    cachedSnapshot = { open: true, label: "JETZT GEÖFFNET · BIS 21:00 UHR" };
+  } else if (isClosedDay) {
+    cachedSnapshot = { open: false, label: "SONNTAG RUHETAG · MO AB 11:00 UHR" };
+  } else {
+    cachedSnapshot = { open: false, label: "AKTUELL GESCHLOSSEN · AB 10:00 UHR" };
+  }
+  return cachedSnapshot;
+}
+
+function subscribe(callback: () => void) {
+  const id = setInterval(callback, 60000);
+  return () => clearInterval(id);
+}
 
 export function BerlinOpenStatus() {
-  const [status, setStatus] = useState<{ open: boolean; label: string }>({
-    open: true,
-    label: "Di–Sa · 10:00–21:00 Uhr",
-  });
-
-  useEffect(() => {
-    function compute() {
-      const now = new Date();
-      const formatter = new Intl.DateTimeFormat("de-DE", {
-        timeZone: "Europe/Berlin",
-        weekday: "short",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      });
-      const parts = formatter.formatToParts(now);
-      const weekday = parts.find((p) => p.type === "weekday")?.value || "";
-      const hour = Number(parts.find((p) => p.type === "hour")?.value || "12");
-      const isClosedDay = weekday.startsWith("So") || weekday.startsWith("Mo");
-      const isOpen = !isClosedDay && hour >= 10 && hour < 21;
-
-      if (isOpen) {
-        setStatus({ open: true, label: "Jetzt geöffnet · heute bis 21:00 Uhr" });
-      } else if (isClosedDay) {
-        setStatus({ open: false, label: "Aktuell geschlossen · Di ab 10:00 Uhr" });
-      } else {
-        setStatus({ open: false, label: "Aktuell geschlossen · öffnet um 10:00 Uhr" });
-      }
-    }
-    compute();
-  }, []);
+  const status = useSyncExternalStore(
+    subscribe,
+    getBerlinStatus,
+    () => SERVER_SNAPSHOT
+  );
 
   return (
-    <span className="inline-flex items-center gap-2 border border-white/20 bg-zinc-900 px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-zinc-200">
+    <span className="inline-flex items-center gap-2 border border-[#F1EBE3]/20 bg-[#14100D]/80 px-3 py-1.5 font-[family-name:var(--font-fragment-mono)] text-[11px] uppercase tracking-[0.08em] text-[#F1EBE3]">
       <span
         className={`h-2 w-2 rounded-full ${
-          status.open ? "bg-emerald-400" : "bg-[#D95D39]"
+          status.open ? "bg-emerald-400" : "bg-[#FF5A1F]"
         }`}
       />
       <span>{status.label}</span>

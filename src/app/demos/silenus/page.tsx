@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Check, Clock, Feather, AtSign, MapPin, Phone, Quote } from "lucide-react";
+import { Check, Clock, AtSign, MapPin, Phone, Quote } from "lucide-react";
 import { getDemoById } from "@/data/content";
+import { getCleanDemoData } from "@/lib/demo-copy";
 import { DemoTopBar } from "@/components/DemoTopBar";
 import { SalonImage } from "@/components/SalonImage";
 import { BookingDemoModal } from "@/components/BookingDemoModal";
+import {
+  SilenusFaqAccordion,
+  SilenusServicesShowcase,
+} from "@/components/demos/SilenusInteractive";
 
-const demo = getDemoById("silenus");
+const demo = getCleanDemoData(getDemoById("silenus"));
 
 export const metadata: Metadata = {
   title: demo.seo.title,
@@ -22,33 +26,39 @@ export default function SilenusDemoPage() {
   }));
 
   return (
-    <div className="min-h-screen bg-[#F5F0EB] text-[#1E1916]">
+    <div className="min-h-screen bg-[#141414] text-[#DEDEDE] font-[family-name:var(--font-inter)]">
       <DemoTopBar
         currentSlug={demo.id}
         templateName={demo.templateBase}
         sampleBrand={demo.brand.shortName}
-        demoBanner={demo.demoBanner}
       />
 
-      {/* Minimalist Warm-Brown Header */}
-      <header className="border-b border-[#D8C8B8] bg-[#F5F0EB]/95">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <Feather className="h-5 w-5 text-[#7A5B3E]" />
-            <div>
-              <p className="font-editorial text-2xl font-semibold tracking-wide text-[#1E1916]">
-                {demo.brand.name}
-              </p>
-              <p className="text-[10px] tracking-[0.22em] uppercase text-[#7A5B3E]">
-                {demo.brand.city} · {demo.brand.tagline}
-              </p>
-            </div>
-          </div>
+      {/* SILENUS TOP NAV — #0D0D0D + #BB9D81 Bronze + Bayon */}
+      <header className="border-b border-[#3B3B3B]/60 bg-[#0D0D0D]/95">
+        <div className="mx-auto flex h-[84px] max-w-[1320px] items-center justify-between px-5 sm:px-8">
+          <a
+            href="#top"
+            className="font-[family-name:var(--font-bayon)] text-3xl tracking-[0.08em] uppercase text-[#BB9D81]"
+          >
+            NORDKANTE
+          </a>
 
-          <nav className="hidden items-center gap-8 text-xs font-medium tracking-[0.18em] uppercase text-[#6B5A4C] md:flex">
-            <a href="#rituale" className="hover:text-[#1E1916]">Rituale</a>
-            <a href="#raum" className="hover:text-[#1E1916]">Studio &amp; Team</a>
-            <a href="#kontakt-silenus" className="hover:text-[#1E1916]">Kontakt</a>
+          <nav className="hidden items-center gap-8 text-xs font-medium tracking-[0.14em] uppercase text-[#B0AEAE] md:flex">
+            <a href="#ueber" className="transition hover:text-[#BB9D81]">
+              Über uns
+            </a>
+            <a href="#leistungen" className="transition hover:text-[#BB9D81]">
+              Leistungen
+            </a>
+            <a href="#team" className="transition hover:text-[#BB9D81]">
+              Team
+            </a>
+            <a href="#stimmen" className="transition hover:text-[#BB9D81]">
+              Stimmen
+            </a>
+            <a href="#faq" className="transition hover:text-[#BB9D81]">
+              FAQ
+            </a>
           </nav>
 
           <BookingDemoModal
@@ -56,243 +66,325 @@ export default function SilenusDemoPage() {
             templateName={demo.templateBase}
             services={modalServices}
             demoNotice={demo.bookingCta.demoNotice}
-            buttonLabel={demo.hero.primaryCta}
-            buttonClassName="rounded-full bg-[#1E1916] px-5 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase text-[#F5F0EB] transition hover:bg-[#4A3A2E]"
+            buttonLabel="Termin wählen"
+            buttonClassName="bg-[#BB9D81] px-6 py-2.5 font-[family-name:var(--font-bayon)] text-base tracking-[0.06em] uppercase text-[#141414] transition hover:bg-[#cbb197]"
           />
         </div>
       </header>
 
-      <main>
-        {/* MINIMALIST LUXURY HERO */}
-        <section className="py-16 sm:py-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="grid items-center gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-6">
-                <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#8A6A4B]">
+      <main id="top">
+        {/* DRAMATIC FULL-BLEED HERO — Bottom-Anchored Bayon Bronze Headline (1:1 Silenus) */}
+        <section className="relative flex min-h-[780px] flex-col justify-end overflow-hidden bg-[#0D0D0D] lg:min-h-[840px]">
+          <div className="absolute inset-0">
+            <SalonImage
+              slotId="d5-hero"
+              aspectClass="h-full w-full"
+              className="h-full w-full"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0D0D0D]/35 via-[#0D0D0D]/25 to-[#141414]" />
+          </div>
+
+          <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 pb-12 sm:px-8 sm:pb-16">
+            <div className="grid items-end gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-8">
+                <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#DEDEDE]/80">
                   {demo.hero.eyebrow}
                 </p>
-                <h1 className="mt-5 font-editorial text-5xl leading-[1.06] font-medium text-[#1E1916] sm:text-6xl">
-                  {demo.hero.headline}
+                <h1 className="mt-3 font-[family-name:var(--font-bayon)] text-6xl leading-[0.94] uppercase text-[#BB9D81] sm:text-7xl lg:text-[88px]">
+                  Saubere Schnitte. Zeitloser Stil.
                 </h1>
-                <p className="mt-6 max-w-lg text-sm leading-relaxed text-[#5D4E42] sm:text-base">
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#DEDEDE]/85">
                   {demo.hero.subline}
                 </p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <BookingDemoModal
-                    salonName={demo.brand.name}
-                    templateName={demo.templateBase}
-                    services={modalServices}
-                    demoNotice={demo.bookingCta.demoNotice}
-                    buttonLabel={demo.hero.primaryCta}
-                    buttonClassName="rounded-full bg-[#6B533E] px-7 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase text-white transition hover:bg-[#4A3A2E]"
-                  />
-                  <a
-                    href="#rituale"
-                    className="rounded-full border border-[#B9A48F] px-6 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#1E1916] transition hover:border-[#1E1916]"
-                  >
-                    {demo.hero.secondaryCta}
-                  </a>
-                </div>
               </div>
 
-              <div className="lg:col-span-6">
-                <div className="rounded-[2rem] border border-[#D8C8B8] bg-[#EAE0D5] p-3">
-                  <SalonImage slotId="d5-hero" aspectClass="aspect-[4/3]" className="rounded-[1.5rem]" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* WARM DARK CONTRAST RITUAL BAND + PREISE */}
-        <section id="rituale" className="scroll-mt-24 bg-[#1E1916] py-20 text-[#F5F0EB]">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="grid gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <p className="text-xs font-semibold tracking-[0.24em] uppercase text-[#C4A581]">
-                  {demo.about.eyebrow}
-                </p>
-                <h2 className="mt-3 font-editorial text-4xl font-medium">
-                  {demo.about.headline}
-                </h2>
-                <p className="mt-4 text-sm leading-relaxed text-[#C7B9AC]">
-                  {demo.about.body}
-                </p>
-                <ul className="mt-5 space-y-2 text-xs text-[#DFD2C5]">
-                  {demo.about.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C4A581]" />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6">
-                  <SalonImage
-                    slotId="d5-about"
-                    aspectClass="aspect-[4/5]"
-                    className="rounded-2xl border border-white/10"
-                  />
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
-                {demo.services.map((r) => (
-                  <div
-                    key={r.name}
-                    className="flex flex-col justify-between rounded-2xl border border-[#4A3A2E] bg-[#28211C] p-6"
-                  >
-                    <div>
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-[11px] tracking-widest uppercase text-[#C4A581]">
-                          {r.category} · {r.durationMinutes} Min.
-                        </span>
-                        <span className="font-editorial text-2xl font-semibold text-white">
-                          {r.priceDisplay}
-                        </span>
-                      </div>
-                      <h3 className="mt-3 text-lg font-semibold text-white">{r.name}</h3>
-                      <p className="mt-2 text-xs leading-relaxed text-[#C7B9AC]">
-                        {r.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* GALERIE & SPEZIALISTEN (d5-gallery-1..3 + d5-team-1..3) */}
-        <section id="raum" className="scroll-mt-24 py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="grid gap-5 sm:grid-cols-3">
-              <SalonImage slotId="d5-gallery-1" aspectClass="aspect-square" className="rounded-3xl border border-[#D8C8B8]" />
-              <SalonImage slotId="d5-gallery-2" aspectClass="aspect-square" className="rounded-3xl border border-[#D8C8B8]" />
-              <SalonImage slotId="d5-gallery-3" aspectClass="aspect-square" className="rounded-3xl border border-[#D8C8B8]" />
-            </div>
-
-            <div className="mt-16 text-center">
-              <p className="text-xs font-semibold tracking-[0.24em] uppercase text-[#8A6A4B]">
-                {demo.team.eyebrow}
-              </p>
-              <h2 className="mt-2 font-editorial text-4xl font-medium text-[#1E1916]">
-                {demo.team.headline}
-              </h2>
-              <p className="mt-1.5 text-xs text-[#7A6859]">{demo.team.disclaimer}</p>
-            </div>
-
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {demo.team.members.map((s, idx) => (
-                <div
-                  key={s.name}
-                  className="overflow-hidden rounded-3xl border border-[#D8C8B8] bg-white"
-                >
-                  <SalonImage slotId={`d5-team-${idx + 1}`} aspectClass="aspect-[4/5]" />
-                  <div className="p-6">
-                    <p className="text-xs font-semibold tracking-wider uppercase text-[#8A6A4B]">
-                      {s.role} · {s.experience}
+              <div className="flex flex-col gap-5 lg:col-span-4 lg:items-end">
+                <div className="flex gap-8 border-t border-[#BB9D81]/35 pt-4 lg:justify-end">
+                  <div>
+                    <p className="text-[11px] tracking-[0.18em] uppercase text-[#B0AEAE]">
+                      Seit
                     </p>
-                    <h3 className="mt-1 font-editorial text-2xl font-semibold">{s.name}</h3>
-                    <p className="mt-1 text-xs font-medium text-[#5D4E42]">{s.specialty}</p>
-                    <p className="mt-2 text-xs leading-relaxed text-[#6B5A4C]">{s.bio}</p>
+                    <p className="font-[family-name:var(--font-bayon)] text-2xl text-[#BB9D81]">
+                      2020
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] tracking-[0.18em] uppercase text-[#B0AEAE]">
+                      Standort
+                    </p>
+                    <p className="font-[family-name:var(--font-bayon)] text-2xl text-[#BB9D81]">
+                      Friedrichshain
+                    </p>
                   </div>
                 </div>
+
+                <BookingDemoModal
+                  salonName={demo.brand.name}
+                  templateName={demo.templateBase}
+                  services={modalServices}
+                  demoNotice={demo.bookingCta.demoNotice}
+                  buttonLabel={demo.hero.primaryCta}
+                  buttonClassName="w-full bg-[#BB9D81] px-8 py-3.5 font-[family-name:var(--font-bayon)] text-lg tracking-[0.06em] uppercase text-[#141414] transition hover:bg-[#cbb197] sm:w-auto"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ABOUT US — Big Dramatic Portrait + Concept */}
+        <section id="ueber" className="scroll-mt-16 bg-[#141414] py-20 lg:py-28">
+          <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <div className="overflow-hidden border border-[#3B3B3B]">
+                <SalonImage slotId="d5-about" aspectClass="aspect-[4/5]" />
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#94785F]">
+                {demo.about.eyebrow}
+              </p>
+              <h2 className="mt-3 font-[family-name:var(--font-bayon)] text-4xl leading-[1.02] uppercase text-[#BB9D81] sm:text-6xl">
+                {demo.about.headline}
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-[#B0AEAE]">
+                {demo.about.body}
+              </p>
+
+              <ul className="mt-8 space-y-3">
+                {demo.about.highlights.map((h) => (
+                  <li
+                    key={h}
+                    className="flex items-start gap-3 border-b border-[#3B3B3B]/60 pb-3 text-sm text-[#DEDEDE]"
+                  >
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#BB9D81]" />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* SERVICES — Interactive Silenus Expandable Showcase */}
+        <section
+          id="leistungen"
+          className="scroll-mt-16 border-y border-[#3B3B3B]/60 bg-[#0D0D0D] py-20 lg:py-28"
+        >
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+            <div className="mb-12 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+              <div>
+                <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#94785F]">
+                  Behandlungen &amp; Preise
+                </p>
+                <h2 className="mt-2 font-[family-name:var(--font-bayon)] text-5xl leading-none uppercase text-[#BB9D81] sm:text-[64px]">
+                  Schnitt, Bart &amp; Pflege
+                </h2>
+              </div>
+              <p className="max-w-md text-sm leading-relaxed text-[#B0AEAE]">
+                Von der präzisen Bart-Architektur bis zum Kopfhaut-Detox: Wählen
+                Sie die Behandlung, die zu Ihnen passt.
+              </p>
+            </div>
+
+            <SilenusServicesShowcase services={demo.services} />
+          </div>
+        </section>
+
+        {/* CREW — Bold Portrait Cards with Bayon Bronze Names */}
+        <section id="team" className="scroll-mt-16 bg-[#141414] py-20 lg:py-28">
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+            <div className="mb-12 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+              <div>
+                <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#94785F]">
+                  {demo.team.eyebrow}
+                </p>
+                <h2 className="mt-2 font-[family-name:var(--font-bayon)] text-5xl leading-none uppercase text-[#BB9D81] sm:text-[64px]">
+                  Unser Team
+                </h2>
+              </div>
+              <p className="max-w-md text-sm text-[#B0AEAE]">
+                Erfahrene Stylisten und Grooming-Spezialisten mit Blick für
+                natürliche Proportionen und gesunde Haut.
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {demo.team.members.map((member, idx) => (
+                <article
+                  key={member.name}
+                  className="overflow-hidden border border-[#3B3B3B] bg-[#0D0D0D]"
+                >
+                  <SalonImage
+                    slotId={`d5-team-${idx + 1}`}
+                    aspectClass="aspect-[4/5]"
+                  />
+                  <div className="p-6">
+                    <h3 className="font-[family-name:var(--font-bayon)] text-3xl uppercase text-[#BB9D81]">
+                      {member.name}
+                    </h3>
+                    <p className="text-xs font-medium uppercase tracking-wider text-[#94785F]">
+                      {member.role} · {member.experience}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-[#B0AEAE]">
+                      {member.bio}
+                    </p>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* MUSTER-STIMMEN & ÖFFNUNGSZEITEN */}
+        {/* TESTIMONIALS */}
         <section
-          id="kontakt-silenus"
-          className="scroll-mt-24 border-t border-[#D8C8B8] bg-[#EAE0D5]/60 py-16"
+          id="stimmen"
+          className="scroll-mt-16 border-y border-[#3B3B3B]/60 bg-[#0D0D0D] py-20 lg:py-28"
         >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="mb-12">
-              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#8A6A4B]">
-                {demo.testimonials.eyebrow}
-              </p>
-              <h2 className="mt-2 font-editorial text-3xl font-medium text-[#1E1916]">
-                {demo.testimonials.headline}
-              </h2>
-              <p className="mt-1 text-xs text-[#6B5A4C]">{demo.testimonials.disclaimer}</p>
-              <div className="mt-6 grid gap-5 md:grid-cols-3">
-                {demo.testimonials.items.map((t) => (
-                  <div
-                    key={t.author}
-                    className="rounded-3xl border border-[#D8C8B8] bg-white p-6"
-                  >
-                    <Quote className="h-4 w-4 text-[#8A6A4B]" />
-                    <p className="mt-2.5 text-xs leading-relaxed text-[#4A3A2E]">„{t.quote}“</p>
-                    <p className="mt-4 text-[11px] font-semibold text-[#8A6A4B]">
-                      {t.author} · {t.service}
-                    </p>
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+            <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#94785F]">
+              Rückmeldungen
+            </p>
+            <h2 className="mt-2 font-[family-name:var(--font-bayon)] text-5xl leading-none uppercase text-[#BB9D81] sm:text-[64px]">
+              Kundenstimmen
+            </h2>
+
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
+              {demo.testimonials.items.map((item) => (
+                <figure
+                  key={item.author}
+                  className="flex flex-col justify-between border border-[#3B3B3B] bg-[#141414] p-7"
+                >
+                  <div>
+                    <Quote className="h-7 w-7 text-[#BB9D81]/60" />
+                    <blockquote className="mt-4 text-sm leading-relaxed text-[#DEDEDE]">
+                      &ldquo;{item.quote}&rdquo;
+                    </blockquote>
                   </div>
-                ))}
+                  <figcaption className="mt-6 border-t border-[#3B3B3B] pt-4">
+                    <p className="font-[family-name:var(--font-bayon)] text-xl uppercase text-[#BB9D81]">
+                      {item.author}
+                    </p>
+                    <p className="text-xs text-[#B0AEAE]">{item.service}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ ACCORDION — Iconic Silenus Section */}
+        <section id="faq" className="scroll-mt-16 bg-[#141414] py-20 lg:py-28">
+          <div className="mx-auto grid max-w-[1320px] gap-12 px-5 sm:px-8 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#94785F]">
+                Fragen &amp; Antworten
+              </p>
+              <h2 className="mt-2 font-[family-name:var(--font-bayon)] text-5xl leading-none uppercase text-[#BB9D81] sm:text-[64px]">
+                Häufige Fragen
+              </h2>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#B0AEAE]">
+                Alles Wichtige zu Buchung, Pflegeprodukten, Bart-Spa und
+                Terminverschiebungen auf einen Blick.
+              </p>
+              <div className="mt-7">
+                <a
+                  href="#kontakt"
+                  className="inline-flex border border-[#BB9D81] px-6 py-3 font-[family-name:var(--font-bayon)] text-base tracking-[0.06em] uppercase text-[#BB9D81] transition hover:bg-[#BB9D81] hover:text-[#141414]"
+                >
+                  Zum Kontaktbereich
+                </a>
               </div>
             </div>
 
-            <div className="grid gap-8 md:grid-cols-2">
-              <div className="rounded-3xl border border-[#D8C8B8] bg-white p-7">
-                <h2 className="flex items-center gap-2 font-editorial text-2xl font-semibold">
-                  <Clock className="h-5 w-5 text-[#8A6A4B]" /> Öffnungszeiten
-                </h2>
-                <dl className="mt-4 space-y-2 text-sm text-[#4A3A2E]">
-                  {demo.hours.map((h) => (
-                    <div
-                      key={h.day}
-                      className="flex justify-between border-b border-[#EFE6DC] pb-2 last:border-0"
-                    >
-                      <dt>{h.day}</dt>
-                      <dd className="font-semibold">{h.hours}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
+            <div className="lg:col-span-7">
+              <SilenusFaqAccordion />
+            </div>
+          </div>
+        </section>
 
-              <div className="flex flex-col justify-between rounded-3xl border border-[#D8C8B8] bg-white p-7">
-                <div>
-                  <h2 className="flex items-center gap-2 font-editorial text-2xl font-semibold">
-                    <MapPin className="h-5 w-5 text-[#8A6A4B]" /> Studio-Standort
-                  </h2>
-                  <p className="mt-3 text-sm text-[#5D4E42]">
-                    {demo.brand.name}
-                    <br />
-                    {demo.location.street} · {demo.location.postalCode} {demo.location.city}
-                  </p>
-                  <p className="mt-1.5 text-xs text-[#7A6859]">{demo.location.transitHint}</p>
-                  <p className="mt-3 flex items-center gap-2 text-xs text-[#5D4E42]">
-                    <Phone className="h-3.5 w-3.5 text-[#8A6A4B]" /> {demo.location.phone}
-                  </p>
-                  <p className="mt-1 flex items-center gap-2 text-xs text-[#7A6859]">
-                    <AtSign className="h-3.5 w-3.5 text-[#8A6A4B]" /> {demo.location.instagram}
-                  </p>
-                </div>
-                <div className="mt-6">
+        {/* CONTACT & FOOTER */}
+        <footer
+          id="kontakt"
+          className="scroll-mt-16 border-t border-[#3B3B3B]/60 bg-[#0D0D0D] py-20"
+        >
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+            <div className="grid gap-12 border-b border-[#3B3B3B] pb-14 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#94785F]">
+                  {demo.brand.city}
+                </p>
+                <h2 className="mt-2 font-[family-name:var(--font-bayon)] text-5xl leading-none uppercase text-[#BB9D81] sm:text-[64px]">
+                  {demo.bookingCta.headline}
+                </h2>
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-[#B0AEAE]">
+                  {demo.bookingCta.subline}
+                </p>
+                <div className="mt-7">
                   <BookingDemoModal
                     salonName={demo.brand.name}
                     templateName={demo.templateBase}
                     services={modalServices}
                     demoNotice={demo.bookingCta.demoNotice}
                     buttonLabel={demo.bookingCta.buttonLabel}
-                    buttonClassName="w-full rounded-full bg-[#1E1916] py-3.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#F5F0EB] transition hover:bg-[#4A3A2E]"
+                    buttonClassName="bg-[#BB9D81] px-8 py-4 font-[family-name:var(--font-bayon)] text-lg tracking-[0.06em] uppercase text-[#141414] transition hover:bg-[#cbb197]"
                   />
                 </div>
               </div>
+
+              <div className="grid gap-8 sm:grid-cols-2 lg:col-span-6">
+                <div className="space-y-3 text-sm text-[#DEDEDE]">
+                  <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#94785F]">
+                    Studio &amp; Kontakt
+                  </p>
+                  <p className="flex items-start gap-2.5">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#BB9D81]" />
+                    <span>
+                      {demo.location.street}
+                      <br />
+                      {demo.location.postalCode} {demo.location.city}
+                      <span className="mt-1 block text-xs text-[#B0AEAE]">
+                        {demo.location.transitHint}
+                      </span>
+                    </span>
+                  </p>
+                  <p className="flex items-center gap-2.5">
+                    <Phone className="h-4 w-4 shrink-0 text-[#BB9D81]" />
+                    <span>{demo.location.phone}</span>
+                  </p>
+                  <p className="flex items-center gap-2.5">
+                    <AtSign className="h-4 w-4 shrink-0 text-[#BB9D81]" />
+                    <span>{demo.location.instagram}</span>
+                  </p>
+                </div>
+
+                <div>
+                  <p className="flex items-center gap-2 text-xs font-medium tracking-[0.18em] uppercase text-[#94785F]">
+                    <Clock className="h-3.5 w-3.5 text-[#BB9D81]" /> Öffnungszeiten
+                  </p>
+                  <dl className="mt-3 space-y-1.5 text-xs text-[#B0AEAE]">
+                    {demo.hours.map((h) => (
+                      <div key={h.day} className="flex justify-between gap-2">
+                        <dt>{h.day}</dt>
+                        <dd className="text-[#DEDEDE]">{h.hours}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-col justify-between gap-3 text-xs text-[#B0AEAE] sm:flex-row sm:items-center">
+              <p className="font-[family-name:var(--font-bayon)] text-lg tracking-wider uppercase text-[#BB9D81]">
+                {demo.brand.name}
+              </p>
+              <p>
+                Designvorschau von MySalonify · Texte, Preise &amp; Bilder werden individuell auf Ihren Salon angepasst.
+              </p>
             </div>
           </div>
-        </section>
+        </footer>
       </main>
-
-      <footer className="border-t border-[#D8C8B8] bg-[#1E1916] py-8 text-center text-xs text-[#C7B9AC]">
-        <p className="font-semibold text-white">{demo.footerDisclaimer}</p>
-        <p className="mt-1">
-          {demo.demoBanner}{" "}
-          <Link href="/#demos" className="text-[#C4A581] underline">
-            Zurück zu allen 5 Demos
-          </Link>
-        </p>
-      </footer>
     </div>
   );
 }

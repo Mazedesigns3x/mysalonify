@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
-import {
-  DEMO_HERO_SLOT_BY_ID,
-  DemoShowcaseCard,
-  mainSiteCopy,
-} from "@/data/content";
-import { getMediaSlot } from "@/lib/media";
+import { DemoShowcaseCard, mainSiteCopy } from "@/data/content";
 import { Reveal } from "./Reveal";
 import { AccentPillButton, SectionHeading } from "./UiPrimitives";
+
+const PREVIEW_SCREENSHOT_BY_ID: Record<DemoShowcaseCard["id"], string> = {
+  "atelier-barbers": "/images/preview-atelier-barbers.jpg",
+  scissor: "/images/preview-scissor.jpg",
+  strop: "/images/preview-strop.jpg",
+  "ace-barbers": "/images/preview-ace-barbers.jpg",
+  silenus: "/images/preview-silenus.jpg",
+};
 
 function DemoProjectCard({
   demo,
@@ -16,33 +19,33 @@ function DemoProjectCard({
   demo: DemoShowcaseCard;
   index: number;
 }) {
-  const slot = getMediaSlot(DEMO_HERO_SLOT_BY_ID[demo.id]);
+  const previewSrc = PREVIEW_SCREENSHOT_BY_ID[demo.id];
   const num = String(index + 1).padStart(2, "0");
 
   return (
     <Reveal delayMs={index * 70}>
       <article className="group flex flex-col gap-[10px]">
-        {/* Large Rounded Website Preview Container */}
+        {/* Real 16:10 Website Hero Screenshot Preview */}
         <Link
           href={`/demos/${demo.id}`}
-          className="relative block aspect-[16/10] w-full overflow-hidden rounded-[26px] bg-[#141414] sm:aspect-[16/12] lg:rounded-[30px]"
+          className="relative block aspect-[16/10] w-full overflow-hidden rounded-[26px] border border-white/10 bg-[#141414] lg:rounded-[30px]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={slot.src || `/images/d${index + 1}-hero.jpg`}
-            alt={slot.alt}
+            src={previewSrc}
+            alt={`Website-Vorschau ${demo.demoBrandName} (${demo.templateBase})`}
             loading="lazy"
-            className="h-full w-full object-cover grayscale-[0.45] brightness-95 transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0 group-hover:brightness-100"
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/70 via-transparent to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0A0A0A]/80 via-[#0A0A0A]/25 to-transparent"
           />
-          <div className="absolute top-5 left-5 flex items-center gap-2">
-            <span className="rounded-[39px] bg-[#0A0A0A]/80 px-3 py-1 text-[11px] font-bold tracking-[0.06em] text-[#ADFFFF] uppercase backdrop-blur-md">
+          <div className="absolute top-4 left-4 flex items-center gap-2">
+            <span className="rounded-[39px] border border-white/10 bg-[#0A0A0A]/85 px-3 py-1 text-[11px] font-bold tracking-[0.06em] text-[#ADFFFF] uppercase backdrop-blur-md">
               Design {num}
             </span>
-            <span className="rounded-[39px] bg-white/15 px-3 py-1 text-[11px] font-bold tracking-[0.04em] text-white uppercase backdrop-blur-md">
+            <span className="rounded-[39px] border border-white/10 bg-[#0A0A0A]/70 px-3 py-1 text-[11px] font-bold tracking-[0.04em] text-white uppercase backdrop-blur-md">
               {demo.templateBase}
             </span>
           </div>
@@ -51,7 +54,7 @@ function DemoProjectCard({
           </div>
         </Link>
 
-        {/* Glass Content Box — kompakt: Überschrift, Ideal für, Highlights */}
+        {/* Glass Content Box */}
         <div className="flex flex-col justify-between gap-5 rounded-[30px] border border-white/[0.06] bg-white/5 p-5 transition-colors duration-300 group-hover:border-[#ADFFFF]/30 sm:p-6">
           <div className="flex flex-col gap-2">
             <span className="w-fit rounded-[39px] bg-white/10 px-3 py-[3px] text-[11px] leading-[22px] font-bold tracking-[0.04em] text-[#ADFFFF] uppercase">
@@ -100,7 +103,7 @@ function DemoProjectCard({
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <Link
-              href={`/?vorlage=${encodeURIComponent(demo.demoBrandName)}#kontakt`}
+              href={`/?design=${encodeURIComponent(demo.id)}&vorlage=${encodeURIComponent(demo.demoBrandName)}#kontakt`}
               prefetch={false}
               className="inline-flex h-[42px] items-center rounded-[30px] border border-white/15 bg-white/5 px-5 font-[family-name:var(--font-unbounded)] text-[11px] font-normal tracking-[-0.1px] text-white uppercase transition hover:border-[#ADFFFF]/60 hover:text-[#ADFFFF]"
             >

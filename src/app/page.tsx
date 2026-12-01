@@ -11,12 +11,23 @@ import { ProcessCardsSection } from "@/components/main/ProcessCardsSection";
 import { DarkFaqSection } from "@/components/main/DarkFaqSection";
 import { FooterContactSection } from "@/components/main/FooterContactSection";
 
+const DESIGN_SLUG_TO_TEMPLATE: Record<string, string> = {
+  "atelier-barbers": "Kronenklinge",
+  scissor: "Atelier Lichtblick",
+  strop: "Kiezschnitt",
+  "ace-barbers": "Berliner Klassik",
+  silenus: "Nordkante",
+};
+
 interface HomePageProps {
-  searchParams: Promise<{ vorlage?: string; paket?: string }>;
+  searchParams: Promise<{ vorlage?: string; design?: string; paket?: string }>;
 }
 
 export default async function HomePage({ searchParams }: HomePageProps) {
   const params = await searchParams;
+  const resolvedTemplate =
+    params.vorlage ||
+    (params.design ? DESIGN_SLUG_TO_TEMPLATE[params.design] : undefined);
 
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-white">
@@ -34,7 +45,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         <DarkFaqSection />
       </main>
       <FooterContactSection
-        defaultTemplate={params.vorlage}
+        defaultTemplate={resolvedTemplate}
         defaultPackage={params.paket}
       />
     </div>

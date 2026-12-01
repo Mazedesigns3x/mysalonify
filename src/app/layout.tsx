@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import {
+  Bayon,
+  Bebas_Neue,
   Cormorant_Garamond,
+  Fragment_Mono,
   Inter,
+  Inter_Tight,
   Oswald,
   Playfair_Display,
   Plus_Jakarta_Sans,
@@ -22,6 +26,13 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
@@ -50,6 +61,27 @@ const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-cormorant",
+  display: "swap",
+});
+
+const bebasNeue = Bebas_Neue({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-bebas",
+  display: "swap",
+});
+
+const fragmentMono = Fragment_Mono({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-fragment-mono",
+  display: "swap",
+});
+
+const bayon = Bayon({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-bayon",
   display: "swap",
 });
 
@@ -93,7 +125,7 @@ export default function RootLayout({
   return (
     <html
       lang="de"
-      className={`${unbounded.variable} ${inter.variable} ${plusJakartaSans.variable} ${playfairDisplay.variable} ${oswald.variable} ${cormorantGaramond.variable}`}
+      className={`${unbounded.variable} ${inter.variable} ${interTight.variable} ${plusJakartaSans.variable} ${playfairDisplay.variable} ${oswald.variable} ${cormorantGaramond.variable} ${bebasNeue.variable} ${fragmentMono.variable} ${bayon.variable}`}
     >
       <body className="min-h-screen bg-[#0A0A0A] text-white antialiased selection:bg-[#ADFFFF] selection:text-[#0A0A0A]">
         {children}

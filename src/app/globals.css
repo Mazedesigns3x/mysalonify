@@ -3,10 +3,14 @@
 @theme inline {
   --font-unbounded: var(--font-unbounded), system-ui, sans-serif;
   --font-inter: var(--font-inter), system-ui, sans-serif;
+  --font-inter-tight: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
   --font-sans: var(--font-jakarta), var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-playfair), Georgia, serif;
   --font-display: var(--font-oswald), Impact, sans-serif;
   --font-editorial: var(--font-cormorant), Georgia, serif;
+  --font-bebas: var(--font-bebas), Impact, sans-serif;
+  --font-mono-alt: var(--font-fragment-mono), ui-monospace, monospace;
+  --font-bayon: var(--font-bayon), Impact, sans-serif;
 }
 
 :root {
