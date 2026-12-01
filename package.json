@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run typecheck && npm run build",
     "fetch-media": "node scripts/fetch-media.mjs",
-    "import-copy": "node scripts/import-copy.mjs"
+    "import-copy": "node scripts/import-copy.mjs",
+    "swap-images": "node scripts/swap-ai-images.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

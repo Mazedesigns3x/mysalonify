@@ -1,0 +1,6 @@
+/* Add later brand-specific adjustments here without editing the template styles. */
+
+#template-overlay, #__framer-badge-container, #__framer-badge,
+.framer-19jawgn-container, a[data-framer-name="Remix"],
+[data-framer-name^="Buy Template"] { display: none !important; }
+/* badge handled by #mysalonify-demo-bar */

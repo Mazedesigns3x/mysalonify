@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  outputFileTracingIncludes: {
+    "/": ["./content/framer/home.html"],
+    "/demos/[slug]": ["./content/framer/demos/*.html"],
+  },
   async redirects() {
     return [
       { source: "/demos/kronenklinge", destination: "/demos/atelier-barbers", permanent: false },

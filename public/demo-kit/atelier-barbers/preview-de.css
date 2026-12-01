@@ -1,0 +1,2 @@
+[data-framer-name^="Buy Template"], [data-framer-name="Template Actions"], #template-overlay, #__framer-badge-container, #__framer-badge { display: none !important; }
+/* badge handled by #mysalonify-demo-bar */

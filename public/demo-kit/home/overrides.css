@@ -1,0 +1,104 @@
+/* MySalonify Homepage Overrides ? behaelt alle Original-Framer-Animationen & Layout bei */
+[data-framer-name="Section - Hero"] [data-framer-name="Image and Video Overlay"] { cursor: default; }
+[data-framer-name="Section - Hero"] [data-framer-name="Button and Review Numbers"] > [data-framer-name="Stat"] { display: none !important; }
+
+@media (max-width: 374px) {
+  [data-framer-name="Section - Hero"] .framer-99gncu-container {
+    max-width: calc(100vw - 32px);
+  }
+  [data-framer-name="Section - Hero"] .framer-99gncu-container [data-framer-name="Text Wrapper"] .framer-text {
+    --framer-text-transform: none;
+    --framer-letter-spacing: 0em;
+    white-space: normal;
+  }
+  [data-framer-name="Section - Hero"] .framer-99gncu-container [data-framer-name="Text Wrapper"] {
+    min-width: 0;
+    padding-inline: 10px;
+  }
+}
+
+/* MySalonify Markenfarbe */
+:root { --mysalonify-accent: #ADFFFF; --mysalonify-ink: #0a0a0a; }
+body { --token-4fdd7769-e1d0-45b2-8e3d-fe484baba321: var(--mysalonify-accent) !important; }
+
+/* Framer-Badges & Template-Promos komplett ausblenden */
+#__framer-badge-container,
+#__framer-badge,
+[data-framer-name^="(Delete Me)"],
+[name^="(Delete Me)"],
+[data-framer-name="Bottom Bar"] > div:has(a[href^="https://framer.link/"]),
+div[class$="-container"]:has(> a[href^="https://framer.link/"]),
+a[href^="https://framer.link/"],
+a[href="https://www.framer.com"] {
+  display: none !important;
+}
+
+/* Englische Dummy-Sektionen sauber ausblenden (UWG-sauber & spart 22 Bilder) */
+[data-framer-name="Section - Brands"],
+[data-framer-name="Section - Testimonial"],
+[data-framer-name="Section - Blogs"] {
+  display: none !important;
+}
+
+/* Unbenutzte Dummy-Nav-Links (Reviews, Blog, Template) ausblenden */
+nav a[href="/review"],
+nav a[href="/articles"],
+nav a[href="/case-studies"],
+footer a[href="/review"],
+footer a[href="/articles"],
+footer a[href="/case-studies"],
+[data-ms-hide="true"] {
+  display: none !important;
+}
+
+/* MySalonify Wordmark im Logo-Slot */
+a[data-framer-name="Logo"] > [data-framer-background-image-wrapper] { opacity: 0; }
+a[data-framer-name="Logo"]::after {
+  content: "MySalonify";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  color: var(--mysalonify-accent);
+  font: 750 clamp(16px, 2.1vw, 21px)/1 Inter, system-ui, sans-serif;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+[data-framer-name="Bottom Bar"]::before {
+  content: "? 2026 MySalonify ? DACH";
+  color: var(--mysalonify-accent);
+  font: 500 14px/1.4 Inter, system-ui, sans-serif;
+}
+
+/* Dunkle Schrift auf hellem #ADFFFF-Akzent */
+[data-highlight="true"] [data-framer-name="Text Wrapper"] .framer-text,
+[data-highlight="true"] [data-framer-name="Icon Wrapper"] {
+  --framer-text-color: var(--mysalonify-ink) !important;
+  color: var(--mysalonify-ink);
+}
+
+/* Saubere Zusatz-Leiste im Footer fuer Rechtliches */
+#ms-legal-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 24px;
+  padding: 18px 20px 28px;
+  background: #0a0a0a;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+#ms-legal-strip a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+#ms-legal-strip a:hover {
+  color: #adffff;
+}
