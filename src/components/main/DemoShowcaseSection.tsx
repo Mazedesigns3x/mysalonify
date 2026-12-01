@@ -103,8 +103,8 @@ function DemoProjectCard({
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <Link
-              href={`/?design=${encodeURIComponent(demo.id)}&vorlage=${encodeURIComponent(demo.demoBrandName)}#kontakt`}
-              prefetch={false}
+              href={`/start?design=${encodeURIComponent(demo.id)}`}
+              data-testid={`home-choose-${demo.id}`}
               className="inline-flex h-[42px] items-center rounded-[30px] border border-white/15 bg-white/5 px-5 font-[family-name:var(--font-unbounded)] text-[11px] font-normal tracking-[-0.1px] text-white uppercase transition hover:border-[#ADFFFF]/60 hover:text-[#ADFFFF]"
             >
               Dieses Design wählen
@@ -163,16 +163,16 @@ export function DemoShowcaseSection() {
                     Individuell für Ihren Salon
                   </span>
                   <h3 className="font-[family-name:var(--font-unbounded)] text-[22px] leading-[28px] font-normal tracking-[-0.5px] text-white">
-                    Noch unsicher, welcher Stil passt?
+                    Direkt loslegen — in 3 einfachen Schritten.
                   </h3>
                   <p className="text-[15px] leading-[23px] text-white/75">
-                    Wir empfehlen Ihnen in 2 Minuten das passende Design für Ihren Laden.
+                    Design auswählen, Paket festlegen, kurzen Fragebogen ausfüllen — fertig.
                   </p>
                 </div>
                 <div>
                   <AccentPillButton
-                    href="#kontakt"
-                    label="Kurze Stil-Empfehlung"
+                    href="/start"
+                    label="Jetzt Design wählen"
                     size="sm"
                   />
                 </div>
@@ -181,7 +181,7 @@ export function DemoShowcaseSection() {
           </div>
         </div>
 
-        <AccentPillButton href="#kontakt" label="Wunsch-Design unverbindlich anfragen" />
+        <AccentPillButton href="/start" label="Jetzt Design wählen & starten" />
       </div>
     </section>
   );

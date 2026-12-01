@@ -70,8 +70,15 @@ export function MainNavbar({ activeHref = "/#start" }: { activeHref?: string }) 
           })}
         </div>
 
-        {/* Right spacer on desktop so pill bar stays dead center */}
-        <div className="hidden lg:block" aria-hidden="true" />
+        {/* Right Primary CTA on Desktop */}
+        <div className="hidden justify-self-end lg:flex">
+          <Link
+            href="/start"
+            className="inline-flex h-[42px] items-center justify-center rounded-[30px] bg-[#ADFFFF] px-5 font-[family-name:var(--font-unbounded)] text-[11px] font-normal tracking-[-0.1px] text-[#0A0A0A] uppercase transition hover:bg-[#c9ffff]"
+          >
+            Jetzt starten
+          </Link>
+        </div>
 
         {/* Mobile Menu Trigger */}
         <button
@@ -103,11 +110,11 @@ export function MainNavbar({ activeHref = "/#start" }: { activeHref?: string }) 
               </Link>
             ))}
             <Link
-              href="/#demos"
+              href="/start"
               onClick={() => setMobileOpen(false)}
               className="mt-3 flex h-[46px] items-center justify-center rounded-[30px] bg-[#ADFFFF] font-[family-name:var(--font-unbounded)] text-[12px] font-normal text-[#0A0A0A] uppercase"
             >
-              Designs ansehen
+              Jetzt starten
             </Link>
           </div>
         </div>

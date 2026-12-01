@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, MessageSquare } from "lucide-react";
 import { allDemos, mainSiteCopy } from "@/data/content";
 import { ContactForm } from "@/components/ContactForm";
+import { AccentPillButton } from "./UiPrimitives";
 
 export function FooterContactSection({
   defaultTemplate,
@@ -32,8 +33,15 @@ export function FooterContactSection({
               {contact.headline}
             </p>
             <p className="mt-3 max-w-[500px] text-[16px] leading-[24px] text-white/65">
-              Schreiben Sie uns kurz, welches Design Ihnen gefällt – wir melden uns persönlich innerhalb eines Werktags.
+              Direkt Design &amp; Paket wählen oder uns kurz eine Frage schreiben — wir melden uns persönlich innerhalb eines Werktags.
             </p>
+            <div className="mt-6">
+              <AccentPillButton
+                href="/start"
+                label="Direkt Design wählen & starten"
+                size="sm"
+              />
+            </div>
           </div>
 
           <div className="rounded-[30px] border border-white/[0.06] bg-white/5 p-6 sm:p-[36px_30px]">
@@ -101,6 +109,11 @@ export function FooterContactSection({
                 Menü
               </p>
               <ul className="space-y-2.5 text-[15px] text-white/80">
+                <li>
+                  <Link href="/start" className="font-medium text-[#ADFFFF] transition hover:underline">
+                    Jetzt starten
+                  </Link>
+                </li>
                 <li>
                   <Link href="/#start" className="transition hover:text-[#ADFFFF]">
                     Start

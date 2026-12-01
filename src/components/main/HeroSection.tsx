@@ -24,7 +24,7 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center gap-[24px] px-5 lg:gap-[30px] lg:px-10">
         <div className="flex w-full flex-col items-center gap-[14px] text-center">
-          {/* Eyebrow Row without DACH-Raum */}
+          {/* Eyebrow Row */}
           <p className="flex flex-wrap items-center justify-center gap-2 text-[11px] leading-[22px] font-bold tracking-[0.04em] text-white uppercase">
             <mark className="rounded-[5px] bg-[#ADFFFF] px-[7px] py-[2px] text-[11px] leading-[18px] font-bold text-[#0A0A0A]">
               MYSALONIFY
@@ -66,19 +66,19 @@ export function HeroSection() {
 
           {/* Short, punchy subheadline */}
           <p className="mt-1 max-w-[600px] text-[15px] leading-[23px] font-normal tracking-[-0.2px] text-white/80 lg:text-[17px] lg:leading-[26px] lg:tracking-[-0.3px]">
-            Ihre mobil-perfekte Salon-Website mit eigenem Buchungslink – ohne Technik-Stress und in 3 Werktagen als fertige Vorschau.
+            Ihre mobil-perfekte Salon-Website mit eigenem Buchungslink — ohne Technik-Stress und in 3 Werktagen als fertige Vorschau.
           </p>
         </div>
 
         {/* CTA Row */}
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-          <AccentPillButton href="#demos" label="Designs ansehen" />
+          <AccentPillButton href="/start" label="Jetzt starten" />
           <Link
-            href="#kontakt"
+            href="#demos"
             prefetch={false}
             className="inline-flex h-[50px] items-center justify-center rounded-[30px] border border-white/15 bg-[#0A0A0A]/75 px-7 font-[family-name:var(--font-unbounded)] text-[11px] leading-[24px] font-normal tracking-[-0.1px] text-white uppercase backdrop-blur-md transition hover:border-[#ADFFFF]/60 hover:text-[#ADFFFF] sm:text-[12px]"
           >
-            {hero.secondaryCta}
+            5 Designs ansehen
           </Link>
         </div>
       </div>

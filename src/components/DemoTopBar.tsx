@@ -18,7 +18,6 @@ interface DemoTopBarProps {
 export function DemoTopBar({
   currentSlug,
   templateName,
-  sampleBrand,
 }: DemoTopBarProps) {
   return (
     <div
@@ -59,7 +58,8 @@ export function DemoTopBar({
         </nav>
 
         <Link
-          href={`/?design=${encodeURIComponent(currentSlug)}&vorlage=${encodeURIComponent(sampleBrand)}#kontakt`}
+          href={`/start?design=${encodeURIComponent(currentSlug)}`}
+          data-testid="demo-choose-design-cta"
           className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#ADFFFF] px-3 py-1 text-[11px] font-semibold text-[#0A0A0A] transition hover:bg-[#c9ffff]"
         >
           <span>Dieses Design wählen</span>

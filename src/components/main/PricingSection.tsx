@@ -60,7 +60,7 @@ function PricingCard({ option }: { option: PricingOption }) {
       </div>
 
       <AccentPillButton
-        href={`/?paket=${encodeURIComponent(option.name)}#kontakt`}
+        href={`/start?paket=${encodeURIComponent(option.id)}`}
         label={option.cta}
         size="sm"
         fullWidth
