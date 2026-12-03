@@ -57,7 +57,7 @@ const salonDesigns = [
     tag: 'Dunkel & Gold · Barbershop',
     desc: 'Edler, dunkler Look mit goldenen Akzenten — ideal für Barbershops und Herrenfriseure mit klarem Handwerks-Fokus.',
     img: '/images/preview-atelier-barbers.jpg',
-    demoHref: '/eigenbau/demos/atelier-barbers',
+    demoHref: '/demos/atelier-barbers',
   },
   {
     slug: 'scissor',
@@ -65,7 +65,7 @@ const salonDesigns = [
     tag: 'Hell & Editorial · Friseursalon',
     desc: 'Warme, helle Studio-Ästhetik mit viel Ruhe — perfekt für moderne Friseursalons, Farbe & Balayage.',
     img: '/images/preview-scissor.jpg',
-    demoHref: '/eigenbau/demos/scissor',
+    demoHref: '/demos/scissor',
   },
   {
     slug: 'strop',
@@ -73,7 +73,7 @@ const salonDesigns = [
     tag: 'Kontrast & Signal-Orange · Urban',
     desc: 'Markanter Großstadt-Style mit klarem Team-Board und schnellen Termin-Buttons direkt oben.',
     img: '/images/preview-strop.jpg',
-    demoHref: '/eigenbau/demos/strop',
+    demoHref: '/demos/strop',
   },
   {
     slug: 'ace-barbers',
@@ -81,7 +81,7 @@ const salonDesigns = [
     tag: 'Minimalistisch & Klar · Klassik',
     desc: 'Aufgeräumt, modern und schnörkellos — Preise, Team und Buchung auf einen Blick am Handy.',
     img: '/images/preview-ace-barbers.jpg',
-    demoHref: '/eigenbau/demos/ace-barbers',
+    demoHref: '/demos/ace-barbers',
   },
   {
     slug: 'silenus',
@@ -89,7 +89,7 @@ const salonDesigns = [
     tag: 'Anthrazit & Bronze · Premium',
     desc: 'Große Bilder, ruhige Typografie und starke Wirkung — ideal für Salons mit eigenem Marken-Anspruch.',
     img: '/images/preview-silenus.jpg',
-    demoHref: '/eigenbau/demos/silenus',
+    demoHref: '/demos/silenus',
   },
 ] as const;
 
