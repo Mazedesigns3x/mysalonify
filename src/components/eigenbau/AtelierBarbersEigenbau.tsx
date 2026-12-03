@@ -36,7 +36,7 @@ const SERVICES = [
     title: "Haarschnitte",
     description:
       "Vom klassischen Schnitt bis zum modernen Look – passend zu deinem Stil.",
-    image: "/images/d1-gallery-1.jpg",
+    image: "/mirror/framerusercontent.com/images/N2WiUItXHzq3pVso0NMy3nJfbw.jpg?width=1200&height=1800",
     alt: "Klassischer Haarschnitt im Atelier Barbers",
   },
   {
@@ -44,7 +44,7 @@ const SERVICES = [
     title: "Fades",
     description:
       "Ob Skin, Mid oder High Fade: Entscheidend ist ein sauberer Übergang.",
-    image: "/images/d1-gallery-2.jpg",
+    image: "/mirror/framerusercontent.com/images/53DYlAWwI4qvVMYnEY4Fezm8GE.jpg?width=1200&height=1800",
     alt: "Präziser Fade und Taper",
   },
   {
@@ -52,7 +52,7 @@ const SERVICES = [
     title: "Bartpflege",
     description:
       "Bart in Form bringen und Wangen- und Halslinie sauber konturieren.",
-    image: "/images/d1-team-2.jpg",
+    image: "/mirror/framerusercontent.com/images/L7O72RaIUlKcUL0Ee0w8GWHWTdw.jpg?width=1200&height=1798",
     alt: "Bart trimmen und konturieren",
   },
   {
@@ -60,7 +60,7 @@ const SERVICES = [
     title: "Styling",
     description:
       "Wachs, Clay oder Pomade: Dazu gibt’s Tipps fürs Styling zu Hause.",
-    image: "/images/d1-team-3.jpg",
+    image: "/mirror/framerusercontent.com/images/KKaVDUSPNEebhUYqUAQHmKgYM.jpg?width=1200&height=1800",
     alt: "Haare stylen und in Form bringen",
   },
 ];
@@ -259,7 +259,7 @@ export function AtelierBarbersEigenbau() {
           {/* Full-Bleed Background Barber Image (100% own clean image) */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/d1-hero.jpg"
+            src="/mirror/framerusercontent.com/images/odHeYERnwVXDnc8B02KIbADP4.jpg?width=2400&height=1594"
             alt="Barbier bei einem präzisen Haarschnitt"
             className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35"
           />
@@ -356,7 +356,7 @@ export function AtelierBarbersEigenbau() {
               <div className="relative z-10 h-[400px] w-full max-w-[350px] overflow-hidden rounded-[3px] border border-white/10 bg-[#141414] shadow-[0_24px_60px_rgba(0,0,0,0.65)] lg:h-[460px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/d1-about.jpg"
+                  src="/mirror/framerusercontent.com/images/1b4YIzAnOouRo2k0mAp3rCFB5Q.jpg?width=2240&height=3360"
                   alt="Innenansicht eines Barbershops"
                   className="h-full w-full object-cover"
                 />
@@ -512,7 +512,7 @@ export function AtelierBarbersEigenbau() {
               <div className="relative h-[400px] w-full overflow-hidden rounded-[3px] border border-white/[0.08] bg-[#141414] lg:h-[480px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/d1-team-1.jpg"
+                  src="/mirror/framerusercontent.com/images/8kU6qS7pkNXrrBcNtOdv1qorU.jpg?width=4798&height=3199"
                   alt="Einblick in den Barbershop"
                   className="h-full w-full object-cover"
                 />
@@ -657,7 +657,7 @@ export function AtelierBarbersEigenbau() {
               <div className="relative h-[380px] w-full overflow-hidden rounded-[3px] border border-white/10 bg-[#141414] lg:h-[470px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/d1-gallery-3.jpg"
+                  src="/mirror/framerusercontent.com/images/PaN26fmUFDFXpMRknfRImO1iv0.jpg?width=6187&height=8249"
                   alt="Kartenansicht eines Beispielstandorts"
                   className="h-full w-full object-cover opacity-45 grayscale contrast-125"
                 />
@@ -797,7 +797,7 @@ export function AtelierBarbersEigenbau() {
       <EigenbauDemoBar
         slug="atelier-barbers"
         designName="Atelier Barbers"
-        statusLabel="1:1 poliert"
+        statusLabel="1:1 Eigenbau"
       />
     </div>
   );
