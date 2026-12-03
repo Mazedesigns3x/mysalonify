@@ -58,6 +58,10 @@ const salonDesigns = [
     desc: 'Edler, dunkler Look mit goldenen Akzenten — ideal für Barbershops und Herrenfriseure mit klarem Handwerks-Fokus.',
     img: '/images/preview-atelier-barbers.jpg',
     demoHref: '/demos/atelier-barbers',
+    previewUrl: 'atelier-barbers.de',
+    accentDot: '#d4af37',
+    mobileService: 'Skin Fade + Bartpflege',
+    mobileSlot: 'Heute 14:30 Uhr frei',
   },
   {
     slug: 'scissor',
@@ -66,6 +70,10 @@ const salonDesigns = [
     desc: 'Warme, helle Studio-Ästhetik mit viel Ruhe — perfekt für moderne Friseursalons, Farbe & Balayage.',
     img: '/images/preview-scissor.jpg',
     demoHref: '/demos/scissor',
+    previewUrl: 'scissor-studio.de',
+    accentDot: '#e6c7a8',
+    mobileService: 'Balayage & Schnitt',
+    mobileSlot: 'Morgen 10:15 Uhr frei',
   },
   {
     slug: 'strop',
@@ -74,6 +82,10 @@ const salonDesigns = [
     desc: 'Markanter Großstadt-Style mit klarem Team-Board und schnellen Termin-Buttons direkt oben.',
     img: '/images/preview-strop.jpg',
     demoHref: '/demos/strop',
+    previewUrl: 'strop-barber.de',
+    accentDot: '#ff6b35',
+    mobileService: 'Classic Cut & Styling',
+    mobileSlot: 'Heute 16:00 Uhr frei',
   },
   {
     slug: 'ace-barbers',
@@ -82,6 +94,10 @@ const salonDesigns = [
     desc: 'Aufgeräumt, modern und schnörkellos — Preise, Team und Buchung auf einen Blick am Handy.',
     img: '/images/preview-ace-barbers.jpg',
     demoHref: '/demos/ace-barbers',
+    previewUrl: 'ace-barbers.de',
+    accentDot: '#6fa7ff',
+    mobileService: 'Haarschnitt & Finish',
+    mobileSlot: 'Heute 15:15 Uhr frei',
   },
   {
     slug: 'silenus',
@@ -90,6 +106,31 @@ const salonDesigns = [
     desc: 'Große Bilder, ruhige Typografie und starke Wirkung — ideal für Salons mit eigenem Marken-Anspruch.',
     img: '/images/preview-silenus.jpg',
     demoHref: '/demos/silenus',
+    previewUrl: 'silenus-salon.de',
+    accentDot: '#c99363',
+    mobileService: 'Premium Cut & Pflege',
+    mobileSlot: 'Heute 17:00 Uhr frei',
+  },
+] as const;
+
+const heroMoments = [
+  {
+    badge: 'Neuer Termin',
+    title: 'Skin Fade + Bart',
+    meta: 'Heute 14:30 Uhr · direkt über deine Website',
+    tone: 'booking',
+  },
+  {
+    badge: 'Immer buchbar',
+    title: 'Buchungslink 24/7 aktiv',
+    meta: '0 % Provision · dein bestehendes System',
+    tone: 'active',
+  },
+  {
+    badge: 'Schnellstart',
+    title: 'In 3 Werktagen online',
+    meta: 'Mit deinen Fotos, Preisen & Öffnungszeiten',
+    tone: 'fast',
   },
 ] as const;
 
@@ -219,13 +260,6 @@ const einzelPlans = [
     ],
   },
 ] as const;
-
-const buildSteps = [
-  'salon.design_waehlen',
-  'inhalte.texte_und_preise',
-  'buchung.link_verbinden',
-  'qa.smartphone_check',
-];
 
 const modules = [
   'Online-Buchungslink aktiv',
@@ -363,7 +397,9 @@ function Beam({ closing = false, tick = 0 }: { closing?: boolean; tick?: number 
 export default function NeuHomeClient() {
   const [menu, setMenu] = useState(false);
   const [theme, setTheme] = useState(0); // Default #367bff (existing Axon blue)
-  const [run, setRun] = useState(0);
+  const [heroIdx, setHeroIdx] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+  const [momentIdx, setMomentIdx] = useState(0);
   const [sample, setSample] = useState(0);
   const [typed, setTyped] = useState(0);
   const [designIdx, setDesignIdx] = useState(0);
@@ -397,10 +433,20 @@ export default function NeuHomeClient() {
   }, []);
 
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = setInterval(() => setRun((v) => (v + 1) % 7), 1750);
+    if (heroPaused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setInterval(() => {
+      setHeroIdx((v) => (v + 1) % salonDesigns.length);
+    }, 4500);
     return () => clearInterval(id);
-  }, []);
+  }, [heroPaused]);
+
+  useEffect(() => {
+    if (heroPaused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setInterval(() => {
+      setMomentIdx((v) => (v + 1) % heroMoments.length);
+    }, 3000);
+    return () => clearInterval(id);
+  }, [heroPaused]);
 
   useEffect(() => {
     const sentence = workflows[sample][0];
@@ -414,6 +460,7 @@ export default function NeuHomeClient() {
     setSample(i);
   };
 
+  const activeHeroDesign = salonDesigns[heroIdx];
   const activeDesign = salonDesigns[designIdx];
   const plans = einzelkauf ? einzelPlans : kombiPlans;
 
@@ -454,7 +501,7 @@ export default function NeuHomeClient() {
 
       <main>
         <section className="hero" aria-labelledby="hero-title">
-          <Beam tick={run} />
+          <Beam tick={heroIdx} />
           <div className="hero-copy reveal">
             <a className="badge" href="#designs">
               <b>Neu</b> 5 fertige Salon-Designs · In 3 Werktagen online <span>›</span>
@@ -468,99 +515,136 @@ export default function NeuHomeClient() {
               Buchungslink verbunden und ohne Technik-Stress.
             </p>
             <div className="actions">
-              <Link className="btn light" href="/start">
-                Jetzt Design wählen
-              </Link>
-              <a className="btn ghost" href="#designs">
-                5 Designs ansehen
+              <a className="btn light" href="#designs">
+                5 Designs live ansehen
               </a>
+              <Link className="btn ghost" href="/start">
+                Unverbindlich starten
+              </Link>
             </div>
           </div>
 
-          <div className="demo" ref={dashboard}>
-            <aside className="rail">
-              <span className="workspace-name">
-                <i aria-hidden="true">✦</i>MySalonify
-              </span>
-              {['Übersicht', 'Einrichtung', 'Designs', 'Buchungslink', 'Handy-Check'].map((x, i) => (
-                <div className={i === 1 ? 'active' : ''} key={x}>
-                  <span>{['▤', '▷', '◈', '⌘', '◉'][i]}</span>
-                  {x}
-                  {i === 2 && <b className="run-count">5</b>}
-                </div>
-              ))}
-              <small>VORLAGEN</small>
-              {salonDesigns.slice(0, 3).map((d, i) => (
-                <button
-                  type="button"
-                  key={d.slug}
-                  onClick={() => setDesignIdx(i)}
-                  className={designIdx === i ? 'active' : ''}
-                >
-                  <span style={{ color: ['#5290ff', '#af8aff', '#79d9a1'][i] }}>●</span>
-                  {d.name}
-                </button>
-              ))}
-            </aside>
-
-            <div className="demo-main">
-              <div className="demo-top">
-                <span>
-                  Projekt / <strong>{activeDesign.name} · Salon-Start</strong>
-                </span>
-                <i>{['Startbereit', 'Design gewählt', 'Texte & Preise', 'Buchungslink', 'Handy-Check', 'Freigabe', 'Live online'][run]}</i>
-                <b>MS</b>
+          <div
+            className="demo hero-showcase"
+            ref={dashboard}
+            onMouseEnter={() => setHeroPaused(true)}
+            onMouseLeave={() => setHeroPaused(false)}
+            onFocusCapture={() => setHeroPaused(true)}
+            onBlurCapture={() => setHeroPaused(false)}
+          >
+            <div className="showcase-bar">
+              <div className="showcase-dots" aria-hidden="true">
+                <span />
+                <span />
+                <span />
               </div>
-              <div className="run">
-                <div className="prompt">
-                  › {run ? `Neue Website im Stil „${activeDesign.name}“ inklusive Buchungslink einrichten.` : 'Warte auf Salon-Fragebogen…'}
-                </div>
-                {run > 0 &&
-                  buildSteps.slice(0, run).map((x, i) => (
-                    <div className="step" key={x}>
-                      <span>{run > i + 1 ? '✓' : '○'}</span>
-                      <code>{x}</code>
-                      <small>{run > i + 1 ? 'Fertig' : 'Läuft'}</small>
-                    </div>
-                  ))}
-                {run > 3 && (
-                  <div className="prompt">
-                    {run === 6 ? '✓ Freigegeben · Website ist live und buchbar' : 'Vorschau-Link bereit · Kurzer Handy-Check durch dich'}
-                  </div>
-                )}
+              <div className="showcase-url">
+                <i className="live-dot" aria-hidden="true" />
+                <span>{activeHeroDesign.previewUrl}</span>
+                <small>Salon-Vorschau</small>
               </div>
+              <Link className="showcase-live-btn" href={activeHeroDesign.demoHref}>
+                Live ansehen <span aria-hidden="true">↗</span>
+              </Link>
             </div>
 
-            <aside className="details">
-              <small>PROJEKT-DETAILS</small>
-              {[
-                ['Design', activeDesign.name],
-                ['Lieferzeit', '3 Werktage'],
-                ['Freigabe', 'Vor Livegang'],
-                ['Buchung', 'Dein Link aktiv'],
-              ].map(([a, b]) => (
-                <div key={a}>
-                  <span>{a}</span>
-                  <b>{b}</b>
+            <div className="showcase-body">
+              <div className="showcase-stage">
+                <div className="showcase-screens">
+                  {salonDesigns.map((d, i) => (
+                    <div
+                      key={d.slug}
+                      className={`showcase-slide ${heroIdx === i ? 'is-active' : ''}`}
+                      aria-hidden={heroIdx !== i}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={d.img} alt={`Salon-Vorschau ${d.name}`} />
+                    </div>
+                  ))}
+                  <div className="showcase-scrim" aria-hidden="true" />
                 </div>
-              ))}
-              <small>START-PAKET</small>
-              <div>
-                <span>Kombi-Start</span>
-                <b>399 € einmalig</b>
+
+                <div className="showcase-caption" key={activeHeroDesign.slug}>
+                  <span className="caption-tag">{activeHeroDesign.tag}</span>
+                  <strong>{activeHeroDesign.name}</strong>
+                  <p>{activeHeroDesign.desc}</p>
+                </div>
+
+                <div className="phone-preview" aria-label={`Handy-Vorschau für ${activeHeroDesign.name}`}>
+                  <div className="phone-notch" aria-hidden="true" />
+                  <div className="phone-screen">
+                    <div className="phone-media">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={activeHeroDesign.img} alt="" aria-hidden="true" />
+                      <span className="phone-open">
+                        <i aria-hidden="true" /> Geöffnet
+                      </span>
+                    </div>
+                    <div className="phone-info">
+                      <b>{activeHeroDesign.name}</b>
+                      <span>{activeHeroDesign.mobileService}</span>
+                      <small>{activeHeroDesign.mobileSlot}</small>
+                      <Link className="phone-cta" href={activeHeroDesign.demoHref}>
+                        Termin buchen
+                      </Link>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <small>QUALITÄTS-CHECK</small>
-              {[
-                ['Mobil optimiert', 'An'],
-                ['SSL & Datenschutz', 'An'],
-                ['50/50 fair zahlen', 'Aktiv'],
-              ].map(([a, b]) => (
-                <div key={a}>
-                  <span>{a}</span>
-                  <b>{b}</b>
+
+              <aside className="showcase-feed" aria-label="Echte Salon-Momente">
+                <div className="feed-head">
+                  <span>
+                    <i className="live-dot" aria-hidden="true" />
+                    So wirkt dein Salon live
+                  </span>
+                  <small>24/7 bereit</small>
                 </div>
+
+                <div className="moment-list">
+                  {heroMoments.map((m, i) => (
+                    <div
+                      key={m.title}
+                      className={`moment-card ${momentIdx === i ? 'is-featured' : ''}`}
+                    >
+                      <div className="moment-top">
+                        <span className={`moment-pill tone-${m.tone}`}>{m.badge}</span>
+                        <small>{i === 0 ? 'Gerade eben' : i === 1 ? 'Aktiv' : 'Garantiert'}</small>
+                      </div>
+                      <b>{m.title}</b>
+                      <span>{m.meta}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="feed-footer">
+                  <div>
+                    <span>Aktuelles Design</span>
+                    <b>{activeHeroDesign.name}</b>
+                  </div>
+                  <Link className="feed-demo-link" href={activeHeroDesign.demoHref}>
+                    Demo öffnen ↗
+                  </Link>
+                </div>
+              </aside>
+            </div>
+
+            <div className="showcase-tabs" role="tablist" aria-label="5 Salon-Designs auswählen">
+              {salonDesigns.map((d, i) => (
+                <button
+                  key={d.slug}
+                  type="button"
+                  role="tab"
+                  aria-selected={heroIdx === i}
+                  className={`showcase-tab ${heroIdx === i ? 'is-active' : ''}`}
+                  onClick={() => setHeroIdx(i)}
+                >
+                  <span className="tab-dot" style={{ background: d.accentDot }} aria-hidden="true" />
+                  <span className="tab-label">{d.name}</span>
+                  {heroIdx === i && !heroPaused && <span className="tab-progress" aria-hidden="true" />}
+                </button>
               ))}
-            </aside>
+            </div>
           </div>
 
           <a className="run-link" href="#workflow">
