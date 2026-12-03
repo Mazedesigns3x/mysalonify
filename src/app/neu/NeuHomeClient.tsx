@@ -394,11 +394,66 @@ function Beam({ closing = false, tick = 0 }: { closing?: boolean; tick?: number 
   );
 }
 
+const DEMO_CYCLE_MS = 16000;
+const IFRAME_DESKTOP_WIDTH = 1280;
+
+const cursorKeyframes = [
+  { at: 0, x: 58, y: 54, pulse: false, label: '' },
+  { at: 1400, x: 34, y: 64, pulse: true, label: 'Termin buchen' },
+  { at: 2600, x: 52, y: 42, pulse: false, label: '' },
+  { at: 6300, x: 44, y: 48, pulse: true, label: 'Leistungen ansehen' },
+  { at: 8400, x: 64, y: 52, pulse: false, label: '' },
+  { at: 12100, x: 50, y: 60, pulse: true, label: 'Preise & Team' },
+  { at: 14800, x: 58, y: 46, pulse: false, label: '' },
+] as const;
+
+function easeInOutCubic(t: number) {
+  return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+}
+
+function getScrollRatioForTime(ms: number): number {
+  if (ms <= 2000) return 0;
+  if (ms <= 6000) return 0.34 * easeInOutCubic((ms - 2000) / 4000);
+  if (ms <= 7600) return 0.34;
+  if (ms <= 11800) return 0.34 + 0.38 * easeInOutCubic((ms - 7600) / 4200);
+  if (ms <= 13400) return 0.72;
+  if (ms <= 15200) return 0.72 + 0.16 * easeInOutCubic((ms - 13400) / 1800);
+  return 0.88;
+}
+
+function getCursorPose(ms: number) {
+  let prev: (typeof cursorKeyframes)[number] = cursorKeyframes[0];
+  let next: (typeof cursorKeyframes)[number] = cursorKeyframes[cursorKeyframes.length - 1];
+  for (let i = 0; i < cursorKeyframes.length - 1; i++) {
+    if (ms >= cursorKeyframes[i].at && ms <= cursorKeyframes[i + 1].at) {
+      prev = cursorKeyframes[i];
+      next = cursorKeyframes[i + 1];
+      break;
+    }
+  }
+  const span = Math.max(1, next.at - prev.at);
+  const t = Math.min(1, Math.max(0, (ms - prev.at) / span));
+  const eased = easeInOutCubic(t);
+  const pulsing =
+    (prev.pulse && ms - prev.at < 680) ||
+    (next.pulse && Math.abs(next.at - ms) < 220);
+  const label = prev.pulse && ms - prev.at < 1500 ? prev.label : '';
+  return {
+    x: prev.x + (next.x - prev.x) * eased,
+    y: prev.y + (next.y - prev.y) * eased,
+    pulsing,
+    label,
+  };
+}
+
 export default function NeuHomeClient() {
   const [menu, setMenu] = useState(false);
   const [theme, setTheme] = useState(0); // Default #367bff (existing Axon blue)
   const [heroIdx, setHeroIdx] = useState(0);
   const [heroPaused, setHeroPaused] = useState(false);
+  const [iframeLoadedIdx, setIframeLoadedIdx] = useState<number | null>(null);
+  const [stageSize, setStageSize] = useState({ width: 760, height: 480 });
+  const [cursorPose, setCursorPose] = useState({ x: 58, y: 54, pulsing: false, label: '' });
   const [momentIdx, setMomentIdx] = useState(0);
   const [sample, setSample] = useState(0);
   const [typed, setTyped] = useState(0);
@@ -407,6 +462,13 @@ export default function NeuHomeClient() {
   const [question, setQuestion] = useState<number | null>(0);
   const [activeMods, setActiveMods] = useState([true, true, true, true]);
   const dashboard = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const heroPausedRef = useRef(false);
+
+  useEffect(() => {
+    heroPausedRef.current = heroPaused;
+  }, [heroPaused]);
 
   useEffect(() => {
     const node = dashboard.current;
@@ -433,12 +495,70 @@ export default function NeuHomeClient() {
   }, []);
 
   useEffect(() => {
-    if (heroPaused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = setInterval(() => {
-      setHeroIdx((v) => (v + 1) % salonDesigns.length);
-    }, 4500);
-    return () => clearInterval(id);
-  }, [heroPaused]);
+    const el = stageRef.current;
+    if (!el) return;
+    const update = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setStageSize({ width: rect.width, height: rect.height });
+      }
+    };
+    update();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', update);
+      return () => window.removeEventListener('resize', update);
+    }
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const iframeLoaded = iframeLoadedIdx === heroIdx;
+
+  useEffect(() => {
+    if (!iframeLoaded || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let rafId = 0;
+    let lastTs = 0;
+    let elapsed = 0;
+    let lastCursorUpdate = 0;
+
+    const step = (ts: number) => {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(80, ts - lastTs);
+      lastTs = ts;
+
+      if (!heroPausedRef.current) {
+        elapsed += dt;
+        const win = iframeRef.current?.contentWindow;
+        const doc = iframeRef.current?.contentDocument;
+        if (win && doc) {
+          const maxScroll = Math.max(
+            0,
+            (doc.documentElement?.scrollHeight || doc.body?.scrollHeight || 0) - win.innerHeight
+          );
+          if (maxScroll > 40) {
+            const targetY = Math.round(maxScroll * getScrollRatioForTime(elapsed));
+            win.scrollTo({ top: targetY, left: 0, behavior: 'auto' });
+          }
+        }
+
+        if (ts - lastCursorUpdate > 32) {
+          lastCursorUpdate = ts;
+          setCursorPose(getCursorPose(elapsed));
+        }
+
+        if (elapsed >= DEMO_CYCLE_MS) {
+          setHeroIdx((v) => (v + 1) % salonDesigns.length);
+          return;
+        }
+      }
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [iframeLoaded, heroIdx]);
 
   useEffect(() => {
     if (heroPaused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -447,6 +567,38 @@ export default function NeuHomeClient() {
     }, 3000);
     return () => clearInterval(id);
   }, [heroPaused]);
+
+  const handleIframeLoad = () => {
+    try {
+      const iframe = iframeRef.current;
+      const doc = iframe?.contentDocument;
+      if (doc && !doc.querySelector('style[data-hero-preview="true"]')) {
+        const style = doc.createElement('style');
+        style.setAttribute('data-hero-preview', 'true');
+        style.textContent = `
+          [data-eigenbau-bar="true"] { display: none !important; }
+          html, body { scrollbar-width: none !important; scroll-behavior: auto !important; }
+          html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; }
+        `;
+        doc.head?.appendChild(style);
+      }
+      iframe?.contentWindow?.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    } catch {
+      // Fallback if document access is unavailable
+    }
+    setIframeLoadedIdx(heroIdx);
+  };
+
+  const selectHeroDesign = (idx: number) => {
+    if (idx === heroIdx) {
+      iframeRef.current?.contentWindow?.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      return;
+    }
+    setHeroIdx(idx);
+  };
+
+  const iframeScale = Math.max(0.24, stageSize.width / IFRAME_DESKTOP_WIDTH);
+  const iframeInternalHeight = Math.max(680, Math.ceil(stageSize.height / iframeScale));
 
   useEffect(() => {
     const sentence = workflows[sample][0];
@@ -549,47 +701,48 @@ export default function NeuHomeClient() {
             </div>
 
             <div className="showcase-body">
-              <div className="showcase-stage">
-                <div className="showcase-screens">
-                  {salonDesigns.map((d, i) => (
-                    <div
-                      key={d.slug}
-                      className={`showcase-slide ${heroIdx === i ? 'is-active' : ''}`}
-                      aria-hidden={heroIdx !== i}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={d.img} alt={`Salon-Vorschau ${d.name}`} />
-                    </div>
-                  ))}
-                  <div className="showcase-scrim" aria-hidden="true" />
+              <div className="showcase-stage" ref={stageRef}>
+                <div className={`showcase-iframe-wrap ${iframeLoaded ? 'is-ready' : ''}`}>
+                  <iframe
+                    key={activeHeroDesign.slug}
+                    ref={iframeRef}
+                    src={activeHeroDesign.demoHref}
+                    title={`Live-Vorschau ${activeHeroDesign.name}`}
+                    className="showcase-iframe"
+                    onLoad={handleIframeLoad}
+                    style={{
+                      width: `${IFRAME_DESKTOP_WIDTH}px`,
+                      height: `${iframeInternalHeight}px`,
+                      transform: `scale(${iframeScale})`,
+                    }}
+                  />
                 </div>
 
-                <div className="showcase-caption" key={activeHeroDesign.slug}>
-                  <span className="caption-tag">{activeHeroDesign.tag}</span>
-                  <strong>{activeHeroDesign.name}</strong>
-                  <p>{activeHeroDesign.desc}</p>
-                </div>
-
-                <div className="phone-preview" aria-label={`Handy-Vorschau für ${activeHeroDesign.name}`}>
-                  <div className="phone-notch" aria-hidden="true" />
-                  <div className="phone-screen">
-                    <div className="phone-media">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={activeHeroDesign.img} alt="" aria-hidden="true" />
-                      <span className="phone-open">
-                        <i aria-hidden="true" /> Geöffnet
-                      </span>
-                    </div>
-                    <div className="phone-info">
-                      <b>{activeHeroDesign.name}</b>
-                      <span>{activeHeroDesign.mobileService}</span>
-                      <small>{activeHeroDesign.mobileSlot}</small>
-                      <Link className="phone-cta" href={activeHeroDesign.demoHref}>
-                        Termin buchen
-                      </Link>
-                    </div>
+                {!iframeLoaded && (
+                  <div className="showcase-loader" aria-hidden="true">
+                    <span>Live-Website „{activeHeroDesign.name}“ wird geladen…</span>
                   </div>
-                </div>
+                )}
+
+                {iframeLoaded && !heroPaused && (
+                  <div
+                    className={`demo-cursor ${cursorPose.pulsing ? 'is-clicking' : ''}`}
+                    style={{ left: `${cursorPose.x}%`, top: `${cursorPose.y}%` }}
+                    aria-hidden="true"
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M5 3L19 12.2L12.1 13.7L9.3 20.3L5 3Z"
+                        fill="#ffffff"
+                        stroke="#090d16"
+                        strokeWidth="1.8"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span className="demo-cursor-ring" />
+                    {cursorPose.label && <span className="demo-cursor-tip">{cursorPose.label}</span>}
+                  </div>
+                )}
               </div>
 
               <aside className="showcase-feed" aria-label="Echte Salon-Momente">
@@ -637,11 +790,13 @@ export default function NeuHomeClient() {
                   role="tab"
                   aria-selected={heroIdx === i}
                   className={`showcase-tab ${heroIdx === i ? 'is-active' : ''}`}
-                  onClick={() => setHeroIdx(i)}
+                  onClick={() => selectHeroDesign(i)}
                 >
                   <span className="tab-dot" style={{ background: d.accentDot }} aria-hidden="true" />
                   <span className="tab-label">{d.name}</span>
-                  {heroIdx === i && !heroPaused && <span className="tab-progress" aria-hidden="true" />}
+                  {heroIdx === i && iframeLoaded && !heroPaused && (
+                    <span className="tab-progress" key={`${d.slug}-progress`} aria-hidden="true" />
+                  )}
                 </button>
               ))}
             </div>

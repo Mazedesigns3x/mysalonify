@@ -301,178 +301,84 @@
 
 .ms-neu .showcase-body {
   display: grid;
-  grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
-  min-height: 454px;
+  grid-template-columns: minmax(0, 2fr) minmax(276px, 1fr);
+  min-height: 492px;
 }
 .ms-neu .showcase-stage {
   position: relative;
-  min-height: 454px;
+  min-height: 492px;
   background: #07090d;
   overflow: hidden;
 }
-.ms-neu .showcase-screens {
-  position: absolute;
-  inset: 0;
-}
-.ms-neu .showcase-slide {
+.ms-neu .showcase-iframe-wrap {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transform: scale(1.03);
-  transition: opacity 0.72s cubic-bezier(0.22, 0.8, 0.25, 1), transform 5.2s ease-out;
-  pointer-events: none;
+  transition: opacity 0.45s ease;
 }
-.ms-neu .showcase-slide.is-active {
+.ms-neu .showcase-iframe-wrap.is-ready {
   opacity: 1;
-  transform: scale(1);
 }
-.ms-neu .showcase-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+.ms-neu .showcase-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
   display: block;
+  transform-origin: top left;
+  background: #07090d;
 }
-.ms-neu .showcase-scrim {
+.ms-neu .showcase-loader {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(6, 8, 12, 0.12) 0%, rgba(6, 8, 12, 0.18) 46%, rgba(6, 8, 12, 0.88) 100%);
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 40%, #11192a, #07090d 72%);
+  color: #93a0b8;
+  font-size: 13px;
   pointer-events: none;
 }
 
-.ms-neu .showcase-caption {
+/* Subtle Live Demo Cursor & Click Pulse */
+.ms-neu .demo-cursor {
   position: absolute;
-  left: 20px;
-  bottom: 20px;
-  right: 214px;
-  z-index: 2;
-  padding: 14px 16px;
-  border-radius: 13px;
-  background: rgba(9, 12, 18, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(12px);
-  animation: ms-neu-caption-in 0.45s cubic-bezier(0.22, 0.8, 0.25, 1) both;
+  z-index: 4;
+  pointer-events: none;
+  transform: translate(-3px, -3px);
+  transition: left 0.08s linear, top 0.08s linear;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
 }
-.ms-neu .caption-tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: color-mix(in srgb, var(--accent), white 34%);
-  margin-bottom: 4px;
-}
-.ms-neu .showcase-caption strong {
-  display: block;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  color: #f7f9fc;
-}
-.ms-neu .showcase-caption p {
-  font-size: 13px;
-  line-height: 1.45;
-  color: #b7c0d2;
-  margin-top: 4px;
-}
-
-/* Floating Animated Phone Preview */
-.ms-neu .phone-preview {
+.ms-neu .demo-cursor-ring {
   position: absolute;
-  right: 18px;
-  bottom: 18px;
-  z-index: 3;
-  width: 176px;
-  padding: 7px;
-  border-radius: 26px;
-  background: linear-gradient(160deg, #1b2232, #0b0e16);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65), 0 0 24px color-mix(in srgb, var(--accent), transparent 76%);
-  animation: ms-neu-phone-float 5.5s ease-in-out infinite;
-}
-.ms-neu .phone-notch {
-  width: 46px;
-  height: 5px;
-  border-radius: 99px;
-  background: #2b3346;
-  margin: 1px auto 6px;
-}
-.ms-neu .phone-screen {
-  border-radius: 20px;
-  overflow: hidden;
-  background: #0f131d;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-.ms-neu .phone-media {
-  position: relative;
-  height: 98px;
-  overflow: hidden;
-}
-.ms-neu .phone-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.ms-neu .phone-open {
-  position: absolute;
-  top: 7px;
-  left: 7px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 2px 7px;
-  border-radius: 99px;
-  background: rgba(7, 10, 16, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 9px;
-  font-weight: 600;
-  color: #e4f7eb;
-}
-.ms-neu .phone-open i {
-  width: 5px;
-  height: 5px;
+  left: 1px;
+  top: 1px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: #4ade80;
+  border: 2px solid color-mix(in srgb, var(--accent), white 25%);
+  background: color-mix(in srgb, var(--accent), transparent 76%);
+  transform: translate(-50%, -50%) scale(0.35);
+  opacity: 0;
+  transition: transform 0.35s ease-out, opacity 0.35s ease-out;
 }
-.ms-neu .phone-info {
-  padding: 10px 10px 11px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.ms-neu .demo-cursor.is-clicking .demo-cursor-ring {
+  transform: translate(-50%, -50%) scale(1.35);
+  opacity: 1;
 }
-.ms-neu .phone-info b {
-  font-size: 12px;
-  color: #f4f7fc;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.ms-neu .phone-info span {
-  font-size: 10px;
-  color: #aeb8cc;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.ms-neu .phone-info small {
-  font-size: 10px;
-  color: #86efac;
-  margin-top: 2px;
-}
-.ms-neu .phone-cta {
-  margin-top: 8px;
-  display: block;
-  text-align: center;
-  padding: 6px 8px;
-  border-radius: 8px;
+.ms-neu .demo-cursor-tip {
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: rgba(9, 13, 22, 0.88);
+  border: 1px solid color-mix(in srgb, var(--accent), transparent 40%);
+  color: #e9f1ff;
   font-size: 11px;
-  font-weight: 600;
-  background: color-mix(in srgb, var(--accent), white 10%);
-  color: #050607;
-  transition: background-color 0.15s ease;
-}
-.ms-neu .phone-cta:hover {
-  background: color-mix(in srgb, var(--accent), white 24%);
+  font-weight: 550;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  animation: ms-neu-tip-in 0.25s ease-out both;
 }
 
 /* Right Salon Live Moments Feed */
@@ -654,7 +560,7 @@
   height: 2px;
   background: var(--accent);
   transform-origin: left center;
-  animation: ms-neu-tab-progress 4.5s linear forwards;
+  animation: ms-neu-tab-progress 16s linear forwards;
 }
 
 .ms-neu .run-link { display: inline-block; font-size: 13px; color: #b8c2d5; margin-top: 8px; }
@@ -1016,8 +922,7 @@
 @keyframes ms-neu-marquee { to { transform: translateX(-50%); } }
 @keyframes ms-neu-price-change { from { transform: translateY(4px); opacity: 0.25; } to { transform: none; opacity: 1; } }
 @keyframes ms-neu-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.88); } }
-@keyframes ms-neu-phone-float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
-@keyframes ms-neu-caption-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes ms-neu-tip-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes ms-neu-moment-in { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
 @keyframes ms-neu-tab-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
@@ -1082,34 +987,9 @@
   .ms-neu .showcase-url { padding: 4px 10px; font-size: 11px; }
   .ms-neu .showcase-live-btn { padding: 5px 10px; font-size: 11px; }
   .ms-neu .showcase-stage {
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
+    min-height: 270px;
+    height: 270px;
   }
-  .ms-neu .showcase-screens {
-    position: relative;
-    height: 220px;
-    width: 100%;
-    flex-shrink: 0;
-  }
-  .ms-neu .showcase-caption {
-    position: static;
-    margin: 12px 12px 0;
-    padding: 12px 13px;
-    background: #101522;
-  }
-  .ms-neu .showcase-caption strong { font-size: 17px; }
-  .ms-neu .showcase-caption p { font-size: 12px; }
-  .ms-neu .phone-preview {
-    position: static;
-    width: auto;
-    margin: 10px 12px 12px;
-    border-radius: 14px;
-    animation: none;
-  }
-  .ms-neu .phone-notch { display: none; }
-  .ms-neu .phone-screen { display: grid; grid-template-columns: 96px 1fr; align-items: stretch; border-radius: 10px; }
-  .ms-neu .phone-media { height: auto; min-height: 96px; }
   .ms-neu .features { grid-template-columns: 1fr; }
   .ms-neu .flow-nodes, .ms-neu .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ms-neu .flow-prompt { flex-wrap: wrap; font-size: 11px; }
@@ -1132,4 +1012,5 @@
     transform: none;
     animation: none;
   }
+  .ms-neu .demo-cursor { display: none !important; }
 }
