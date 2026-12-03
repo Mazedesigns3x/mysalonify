@@ -138,21 +138,21 @@
   border: 1px solid #ffffff1a;
   font-size: 13px;
   line-height: 19.5px;
-  padding: 5px 12px 5px 6px;
+  padding: 6px 14px 6px 12px;
   border-radius: 99px;
   margin-bottom: 22px;
   max-width: 100%;
   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 .ms-neu .badge:hover { background: #ffffff10; border-color: #ffffff30; color: #e8eaed; }
-.ms-neu .badge b {
-  color: #a7c8ff;
-  background: #183663;
-  padding: 3px 8px;
-  border-radius: 99px;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+.ms-neu .badge .badge-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.75);
+  flex-shrink: 0;
 }
 .ms-neu .hero-copy p, .ms-neu .contact-card p {
   max-width: 600px;
@@ -160,9 +160,10 @@
   font-size: 18px;
   line-height: 1.625;
 }
-.ms-neu .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.ms-neu .hero .actions .btn { min-height: 49px; min-width: 196px; padding-inline: 22px; }
-.ms-neu .hero .actions .light { min-height: 49px; border-width: 0; }
+.ms-neu .actions { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.ms-neu .hero .actions .btn { min-height: 50px; min-width: 176px; padding-inline: 22px; }
+.ms-neu .hero .actions .hero-secondary { border-radius: 9999px; }
+.ms-neu .hero .actions .light { min-height: 50px; border-width: 0; }
 
 .ms-neu .beam {
   position: absolute;

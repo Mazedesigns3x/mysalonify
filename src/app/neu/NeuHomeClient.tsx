@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { ShinyButton } from '@/components/ui/shiny-button';
 import BeamCanvas from './beam-canvas';
 import './neu.css';
 
@@ -484,7 +485,8 @@ export default function NeuHomeClient() {
           <Beam tick={heroIdx} />
           <div className="hero-copy reveal">
             <a className="badge" href="#designs">
-              <b>Neu</b> 5 fertige Salon-Designs · In 3 Werktagen online <span>›</span>
+              <i className="badge-dot" aria-hidden="true" />
+              Für Friseursalons &amp; Barbershops · In 3 Werktagen live <span>›</span>
             </a>
             <h1 id="hero-title">
               Deine neue Salon-Website,
@@ -495,12 +497,10 @@ export default function NeuHomeClient() {
               Buchungslink verbunden und ohne Technik-Stress.
             </p>
             <div className="actions">
-              <a className="btn light" href="#designs">
-                5 Designs live ansehen
+              <ShinyButton href="/start">Jetzt mehr Termine sichern</ShinyButton>
+              <a className="btn ghost hero-secondary" href="#pricing">
+                Preise ansehen
               </a>
-              <Link className="btn ghost" href="/start">
-                Unverbindlich starten
-              </Link>
             </div>
           </div>
 
