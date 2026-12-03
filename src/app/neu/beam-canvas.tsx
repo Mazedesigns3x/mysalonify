@@ -100,27 +100,41 @@ export default function BeamCanvas({ closing, tick }: { closing: boolean; tick: 
     let raf = 0;
     let aim = 0;
     let position = 0;
-    let showing = false;
+    let inView = false;
+    let running = false;
     let start = performance.now();
+    let cachedW = 1;
+    let cachedH = 1;
+    let cachedRgb: [number, number, number] = [0x36 / 255, 0x7b / 255, 0xff / 255];
 
-    const paint = (now: number) => {
-      if (!showing) return;
-      if (gl.isContextLost()) {
-        canvas.dataset.active = 'fallback';
-        return;
-      }
-      const w = Math.max(1, Math.round(canvas.clientWidth * 0.6));
-      const h = Math.max(1, Math.round(canvas.clientHeight * 0.6));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-      }
+    const readTint = () => {
       const color = getComputedStyle(canvas).getPropertyValue('--accent').trim();
       const rgb = /^#[0-9a-f]{6}$/i.test(color) ? parseInt(color.slice(1), 16) : 0x367bff;
+      cachedRgb = [(rgb >> 16) / 255, ((rgb >> 8) & 255) / 255, (rgb & 255) / 255];
+    };
+
+    const updateSize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      const scale = dpr * 0.55;
+      cachedW = Math.max(1, Math.round(canvas.clientWidth * scale));
+      cachedH = Math.max(1, Math.round(canvas.clientHeight * scale));
+      if (canvas.width !== cachedW || canvas.height !== cachedH) {
+        canvas.width = cachedW;
+        canvas.height = cachedH;
+      }
+    };
+
+    const paint = (now: number) => {
+      if (!running) return;
+      if (gl.isContextLost()) {
+        canvas.dataset.active = 'fallback';
+        running = false;
+        return;
+      }
       position += (aim - position) * 0.1;
-      gl.viewport(0, 0, w, h);
-      gl.uniform2f(size, w, h);
-      gl.uniform3f(tint, (rgb >> 16) / 255, ((rgb >> 8) & 255) / 255, (rgb & 255) / 255);
+      gl.viewport(0, 0, cachedW, cachedH);
+      gl.uniform2f(size, cachedW, cachedH);
+      gl.uniform3f(tint, cachedRgb[0], cachedRgb[1], cachedRgb[2]);
       gl.uniform1f(age, (now - start) / 1000);
       gl.uniform1f(pointer, position);
       gl.uniform1f(pulse, Math.exp(-Math.max(0, now - flash.current) / 520));
@@ -129,20 +143,50 @@ export default function BeamCanvas({ closing, tick }: { closing: boolean; tick: 
       raf = requestAnimationFrame(paint);
     };
 
-    const visibility = () => {
-      const bounds = host.getBoundingClientRect();
-      const visible = bounds.bottom > 0 && bounds.top < window.innerHeight;
-      if (visible && !showing) {
-        showing = true;
+    const syncLoop = () => {
+      const shouldRun = inView && !document.hidden;
+      if (shouldRun && !running) {
+        running = true;
+        readTint();
+        updateSize();
         start = performance.now();
-        paint(start + 40);
-      } else if (!visible && showing) {
-        showing = false;
+        canvas.dataset.paused = 'false';
+        raf = requestAnimationFrame(paint);
+      } else if (!shouldRun && running) {
+        running = false;
+        canvas.dataset.paused = 'true';
         cancelAnimationFrame(raf);
       }
     };
 
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        syncLoop();
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(host);
+
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            if (inView) updateSize();
+          })
+        : null;
+    ro?.observe(canvas);
+
+    const themeRoot = canvas.closest('.ms-neu');
+    const mo =
+      themeRoot && typeof MutationObserver !== 'undefined'
+        ? new MutationObserver(() => readTint())
+        : null;
+    if (themeRoot && mo) {
+      mo.observe(themeRoot, { attributes: true, attributeFilter: ['style'] });
+    }
+
     const move = (e: PointerEvent) => {
+      if (!running) return;
       const r = host.getBoundingClientRect();
       aim = (e.clientX - r.left) / r.width - 0.5;
     };
@@ -150,16 +194,19 @@ export default function BeamCanvas({ closing, tick }: { closing: boolean; tick: 
       aim = 0;
     };
 
-    visibility();
-    window.addEventListener('scroll', visibility, { passive: true });
-    window.addEventListener('resize', visibility);
-    host.addEventListener('pointermove', move);
+    readTint();
+    updateSize();
+    document.addEventListener('visibilitychange', syncLoop);
+    host.addEventListener('pointermove', move, { passive: true });
     host.addEventListener('pointerleave', leave);
 
     return () => {
-      window.removeEventListener('scroll', visibility);
-      window.removeEventListener('resize', visibility);
+      running = false;
       cancelAnimationFrame(raf);
+      io.disconnect();
+      ro?.disconnect();
+      mo?.disconnect();
+      document.removeEventListener('visibilitychange', syncLoop);
       host.removeEventListener('pointermove', move);
       host.removeEventListener('pointerleave', leave);
       gl.deleteBuffer(buffer);

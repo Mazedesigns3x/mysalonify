@@ -29,7 +29,7 @@ const highlights = [
 const workflows = [
   [
     'Ich will eine moderne Barbershop-Website mit direktem Buchungslink — fertig in 3 Werktagen.',
-    'Atelier Barbers gewählt',
+    'Edel-Barber gewählt',
     '10-Min.-Fragebogen',
     'Aufbau & Handy-Check',
     'Online & buchbar 24/7',
@@ -53,84 +53,48 @@ const workflows = [
 const salonDesigns = [
   {
     slug: 'atelier-barbers',
-    name: 'Atelier Barbers',
-    tag: 'Dunkel & Gold · Barbershop',
+    name: 'Edel-Barber',
+    tag: 'Dunkel & Gold · Premium-Barbershop',
     desc: 'Edler, dunkler Look mit goldenen Akzenten — ideal für Barbershops und Herrenfriseure mit klarem Handwerks-Fokus.',
     img: '/images/preview-atelier-barbers.jpg',
     demoHref: '/demos/atelier-barbers',
-    previewUrl: 'atelier-barbers.de',
     accentDot: '#d4af37',
-    mobileService: 'Skin Fade + Bartpflege',
-    mobileSlot: 'Heute 14:30 Uhr frei',
   },
   {
     slug: 'scissor',
-    name: 'Scissor',
-    tag: 'Hell & Editorial · Friseursalon',
+    name: 'Helles Studio',
+    tag: 'Warm & Ruhig · Friseur & Balayage',
     desc: 'Warme, helle Studio-Ästhetik mit viel Ruhe — perfekt für moderne Friseursalons, Farbe & Balayage.',
     img: '/images/preview-scissor.jpg',
     demoHref: '/demos/scissor',
-    previewUrl: 'scissor-studio.de',
     accentDot: '#e6c7a8',
-    mobileService: 'Balayage & Schnitt',
-    mobileSlot: 'Morgen 10:15 Uhr frei',
   },
   {
     slug: 'strop',
-    name: 'Strop',
-    tag: 'Kontrast & Signal-Orange · Urban',
+    name: 'Urban Barber',
+    tag: 'Markant & Modern · Großstadt-Barbershop',
     desc: 'Markanter Großstadt-Style mit klarem Team-Board und schnellen Termin-Buttons direkt oben.',
     img: '/images/preview-strop.jpg',
     demoHref: '/demos/strop',
-    previewUrl: 'strop-barber.de',
     accentDot: '#ff6b35',
-    mobileService: 'Classic Cut & Styling',
-    mobileSlot: 'Heute 16:00 Uhr frei',
   },
   {
     slug: 'ace-barbers',
-    name: 'Ace Barbers',
-    tag: 'Minimalistisch & Klar · Klassik',
+    name: 'Klassik & Klar',
+    tag: 'Minimalistisch · Moderner Salon',
     desc: 'Aufgeräumt, modern und schnörkellos — Preise, Team und Buchung auf einen Blick am Handy.',
     img: '/images/preview-ace-barbers.jpg',
     demoHref: '/demos/ace-barbers',
-    previewUrl: 'ace-barbers.de',
     accentDot: '#6fa7ff',
-    mobileService: 'Haarschnitt & Finish',
-    mobileSlot: 'Heute 15:15 Uhr frei',
   },
   {
     slug: 'silenus',
-    name: 'Silenus',
-    tag: 'Anthrazit & Bronze · Premium',
+    name: 'Boutique Salon',
+    tag: 'Anthrazit & Bronze · Premium-Salon',
     desc: 'Große Bilder, ruhige Typografie und starke Wirkung — ideal für Salons mit eigenem Marken-Anspruch.',
     img: '/images/preview-silenus.jpg',
     demoHref: '/demos/silenus',
-    previewUrl: 'silenus-salon.de',
     accentDot: '#c99363',
-    mobileService: 'Premium Cut & Pflege',
-    mobileSlot: 'Heute 17:00 Uhr frei',
-  },
-] as const;
-
-const heroMoments = [
-  {
-    badge: 'Neuer Termin',
-    title: 'Skin Fade + Bart',
-    meta: 'Heute 14:30 Uhr · direkt über deine Website',
-    tone: 'booking',
-  },
-  {
-    badge: 'Immer buchbar',
-    title: 'Buchungslink 24/7 aktiv',
-    meta: '0 % Provision · dein bestehendes System',
-    tone: 'active',
-  },
-  {
-    badge: 'Schnellstart',
-    title: 'In 3 Werktagen online',
-    meta: 'Mit deinen Fotos, Preisen & Öffnungszeiten',
-    tone: 'fast',
   },
 ] as const;
 
@@ -394,67 +358,12 @@ function Beam({ closing = false, tick = 0 }: { closing?: boolean; tick?: number 
   );
 }
 
-const DEMO_CYCLE_MS = 16000;
-const IFRAME_DESKTOP_WIDTH = 1280;
-
-const cursorKeyframes = [
-  { at: 0, x: 58, y: 54, pulse: false, label: '' },
-  { at: 1400, x: 34, y: 64, pulse: true, label: 'Termin buchen' },
-  { at: 2600, x: 52, y: 42, pulse: false, label: '' },
-  { at: 6300, x: 44, y: 48, pulse: true, label: 'Leistungen ansehen' },
-  { at: 8400, x: 64, y: 52, pulse: false, label: '' },
-  { at: 12100, x: 50, y: 60, pulse: true, label: 'Preise & Team' },
-  { at: 14800, x: 58, y: 46, pulse: false, label: '' },
-] as const;
-
-function easeInOutCubic(t: number) {
-  return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-}
-
-function getScrollRatioForTime(ms: number): number {
-  if (ms <= 2000) return 0;
-  if (ms <= 6000) return 0.34 * easeInOutCubic((ms - 2000) / 4000);
-  if (ms <= 7600) return 0.34;
-  if (ms <= 11800) return 0.34 + 0.38 * easeInOutCubic((ms - 7600) / 4200);
-  if (ms <= 13400) return 0.72;
-  if (ms <= 15200) return 0.72 + 0.16 * easeInOutCubic((ms - 13400) / 1800);
-  return 0.88;
-}
-
-function getCursorPose(ms: number) {
-  let prev: (typeof cursorKeyframes)[number] = cursorKeyframes[0];
-  let next: (typeof cursorKeyframes)[number] = cursorKeyframes[cursorKeyframes.length - 1];
-  for (let i = 0; i < cursorKeyframes.length - 1; i++) {
-    if (ms >= cursorKeyframes[i].at && ms <= cursorKeyframes[i + 1].at) {
-      prev = cursorKeyframes[i];
-      next = cursorKeyframes[i + 1];
-      break;
-    }
-  }
-  const span = Math.max(1, next.at - prev.at);
-  const t = Math.min(1, Math.max(0, (ms - prev.at) / span));
-  const eased = easeInOutCubic(t);
-  const pulsing =
-    (prev.pulse && ms - prev.at < 680) ||
-    (next.pulse && Math.abs(next.at - ms) < 220);
-  const label = prev.pulse && ms - prev.at < 1500 ? prev.label : '';
-  return {
-    x: prev.x + (next.x - prev.x) * eased,
-    y: prev.y + (next.y - prev.y) * eased,
-    pulsing,
-    label,
-  };
-}
-
 export default function NeuHomeClient() {
   const [menu, setMenu] = useState(false);
   const [theme, setTheme] = useState(0); // Default #367bff (existing Axon blue)
   const [heroIdx, setHeroIdx] = useState(0);
-  const [heroPaused, setHeroPaused] = useState(false);
+  const [mountFrame, setMountFrame] = useState(false);
   const [iframeLoadedIdx, setIframeLoadedIdx] = useState<number | null>(null);
-  const [stageSize, setStageSize] = useState({ width: 760, height: 480 });
-  const [cursorPose, setCursorPose] = useState({ x: 58, y: 54, pulsing: false, label: '' });
-  const [momentIdx, setMomentIdx] = useState(0);
   const [sample, setSample] = useState(0);
   const [typed, setTyped] = useState(0);
   const [designIdx, setDesignIdx] = useState(0);
@@ -462,13 +371,12 @@ export default function NeuHomeClient() {
   const [question, setQuestion] = useState<number | null>(0);
   const [activeMods, setActiveMods] = useState([true, true, true, true]);
   const dashboard = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const heroPausedRef = useRef(false);
 
   useEffect(() => {
-    heroPausedRef.current = heroPaused;
-  }, [heroPaused]);
+    const id = requestAnimationFrame(() => setMountFrame(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   useEffect(() => {
     const node = dashboard.current;
@@ -494,79 +402,7 @@ export default function NeuHomeClient() {
     };
   }, []);
 
-  useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return;
-    const update = () => {
-      const rect = el.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        setStageSize({ width: rect.width, height: rect.height });
-      }
-    };
-    update();
-    if (typeof ResizeObserver === 'undefined') {
-      window.addEventListener('resize', update);
-      return () => window.removeEventListener('resize', update);
-    }
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
   const iframeLoaded = iframeLoadedIdx === heroIdx;
-
-  useEffect(() => {
-    if (!iframeLoaded || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let rafId = 0;
-    let lastTs = 0;
-    let elapsed = 0;
-    let lastCursorUpdate = 0;
-
-    const step = (ts: number) => {
-      if (!lastTs) lastTs = ts;
-      const dt = Math.min(80, ts - lastTs);
-      lastTs = ts;
-
-      if (!heroPausedRef.current) {
-        elapsed += dt;
-        const win = iframeRef.current?.contentWindow;
-        const doc = iframeRef.current?.contentDocument;
-        if (win && doc) {
-          const maxScroll = Math.max(
-            0,
-            (doc.documentElement?.scrollHeight || doc.body?.scrollHeight || 0) - win.innerHeight
-          );
-          if (maxScroll > 40) {
-            const targetY = Math.round(maxScroll * getScrollRatioForTime(elapsed));
-            win.scrollTo({ top: targetY, left: 0, behavior: 'auto' });
-          }
-        }
-
-        if (ts - lastCursorUpdate > 32) {
-          lastCursorUpdate = ts;
-          setCursorPose(getCursorPose(elapsed));
-        }
-
-        if (elapsed >= DEMO_CYCLE_MS) {
-          setHeroIdx((v) => (v + 1) % salonDesigns.length);
-          return;
-        }
-      }
-
-      rafId = requestAnimationFrame(step);
-    };
-
-    rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
-  }, [iframeLoaded, heroIdx]);
-
-  useEffect(() => {
-    if (heroPaused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = setInterval(() => {
-      setMomentIdx((v) => (v + 1) % heroMoments.length);
-    }, 3000);
-    return () => clearInterval(id);
-  }, [heroPaused]);
 
   const handleIframeLoad = () => {
     try {
@@ -575,14 +411,9 @@ export default function NeuHomeClient() {
       if (doc && !doc.querySelector('style[data-hero-preview="true"]')) {
         const style = doc.createElement('style');
         style.setAttribute('data-hero-preview', 'true');
-        style.textContent = `
-          [data-eigenbau-bar="true"] { display: none !important; }
-          html, body { scrollbar-width: none !important; scroll-behavior: auto !important; }
-          html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; }
-        `;
+        style.textContent = `[data-eigenbau-bar="true"] { display: none !important; }`;
         doc.head?.appendChild(style);
       }
-      iframe?.contentWindow?.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     } catch {
       // Fallback if document access is unavailable
     }
@@ -591,14 +422,11 @@ export default function NeuHomeClient() {
 
   const selectHeroDesign = (idx: number) => {
     if (idx === heroIdx) {
-      iframeRef.current?.contentWindow?.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      iframeRef.current?.contentWindow?.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
       return;
     }
     setHeroIdx(idx);
   };
-
-  const iframeScale = Math.max(0.24, stageSize.width / IFRAME_DESKTOP_WIDTH);
-  const iframeInternalHeight = Math.max(680, Math.ceil(stageSize.height / iframeScale));
 
   useEffect(() => {
     const sentence = workflows[sample][0];
@@ -676,129 +504,51 @@ export default function NeuHomeClient() {
             </div>
           </div>
 
-          <div
-            className="demo hero-showcase"
-            ref={dashboard}
-            onMouseEnter={() => setHeroPaused(true)}
-            onMouseLeave={() => setHeroPaused(false)}
-            onFocusCapture={() => setHeroPaused(true)}
-            onBlurCapture={() => setHeroPaused(false)}
-          >
+          <div className="demo hero-showcase" ref={dashboard}>
             <div className="showcase-bar">
-              <div className="showcase-dots" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
-              <div className="showcase-url">
-                <i className="live-dot" aria-hidden="true" />
-                <span>{activeHeroDesign.previewUrl}</span>
-                <small>Salon-Vorschau</small>
+              <div className="showcase-tabs" role="tablist" aria-label="5 Salon-Designs auswählen">
+                {salonDesigns.map((d, i) => (
+                  <button
+                    key={d.slug}
+                    type="button"
+                    role="tab"
+                    aria-selected={heroIdx === i}
+                    className={`showcase-tab ${heroIdx === i ? 'is-active' : ''}`}
+                    onClick={() => selectHeroDesign(i)}
+                  >
+                    <span className="tab-dot" style={{ background: d.accentDot }} aria-hidden="true" />
+                    <span className="tab-label">{d.name}</span>
+                  </button>
+                ))}
               </div>
               <Link className="showcase-live-btn" href={activeHeroDesign.demoHref}>
                 Live ansehen <span aria-hidden="true">↗</span>
               </Link>
             </div>
 
-            <div className="showcase-body">
-              <div className="showcase-stage" ref={stageRef}>
-                <div className={`showcase-iframe-wrap ${iframeLoaded ? 'is-ready' : ''}`}>
-                  <iframe
-                    key={activeHeroDesign.slug}
-                    ref={iframeRef}
-                    src={activeHeroDesign.demoHref}
-                    title={`Live-Vorschau ${activeHeroDesign.name}`}
-                    className="showcase-iframe"
-                    onLoad={handleIframeLoad}
-                    style={{
-                      width: `${IFRAME_DESKTOP_WIDTH}px`,
-                      height: `${iframeInternalHeight}px`,
-                      transform: `scale(${iframeScale})`,
-                    }}
-                  />
+            <div className="showcase-stage">
+              {mountFrame && (
+                <iframe
+                  key={activeHeroDesign.slug}
+                  ref={iframeRef}
+                  src={activeHeroDesign.demoHref}
+                  title={`Interaktive Live-Vorschau ${activeHeroDesign.name}`}
+                  className={`showcase-iframe ${iframeLoaded ? 'is-ready' : ''}`}
+                  loading="lazy"
+                  onLoad={handleIframeLoad}
+                />
+              )}
+
+              {!iframeLoaded && (
+                <div className="showcase-loader" aria-hidden="true">
+                  <span>Live-Website „{activeHeroDesign.name}“ wird geladen…</span>
                 </div>
-
-                {!iframeLoaded && (
-                  <div className="showcase-loader" aria-hidden="true">
-                    <span>Live-Website „{activeHeroDesign.name}“ wird geladen…</span>
-                  </div>
-                )}
-
-                {iframeLoaded && !heroPaused && (
-                  <div
-                    className={`demo-cursor ${cursorPose.pulsing ? 'is-clicking' : ''}`}
-                    style={{ left: `${cursorPose.x}%`, top: `${cursorPose.y}%` }}
-                    aria-hidden="true"
-                  >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M5 3L19 12.2L12.1 13.7L9.3 20.3L5 3Z"
-                        fill="#ffffff"
-                        stroke="#090d16"
-                        strokeWidth="1.8"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    <span className="demo-cursor-ring" />
-                    {cursorPose.label && <span className="demo-cursor-tip">{cursorPose.label}</span>}
-                  </div>
-                )}
-              </div>
-
-              <aside className="showcase-feed" aria-label="Echte Salon-Momente">
-                <div className="feed-head">
-                  <span>
-                    <i className="live-dot" aria-hidden="true" />
-                    So wirkt dein Salon live
-                  </span>
-                  <small>24/7 bereit</small>
-                </div>
-
-                <div className="moment-list">
-                  {heroMoments.map((m, i) => (
-                    <div
-                      key={m.title}
-                      className={`moment-card ${momentIdx === i ? 'is-featured' : ''}`}
-                    >
-                      <div className="moment-top">
-                        <span className={`moment-pill tone-${m.tone}`}>{m.badge}</span>
-                        <small>{i === 0 ? 'Gerade eben' : i === 1 ? 'Aktiv' : 'Garantiert'}</small>
-                      </div>
-                      <b>{m.title}</b>
-                      <span>{m.meta}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="feed-footer">
-                  <div>
-                    <span>Aktuelles Design</span>
-                    <b>{activeHeroDesign.name}</b>
-                  </div>
-                  <Link className="feed-demo-link" href={activeHeroDesign.demoHref}>
-                    Demo öffnen ↗
-                  </Link>
-                </div>
-              </aside>
+              )}
             </div>
 
-            <div className="showcase-tabs" role="tablist" aria-label="5 Salon-Designs auswählen">
-              {salonDesigns.map((d, i) => (
-                <button
-                  key={d.slug}
-                  type="button"
-                  role="tab"
-                  aria-selected={heroIdx === i}
-                  className={`showcase-tab ${heroIdx === i ? 'is-active' : ''}`}
-                  onClick={() => selectHeroDesign(i)}
-                >
-                  <span className="tab-dot" style={{ background: d.accentDot }} aria-hidden="true" />
-                  <span className="tab-label">{d.name}</span>
-                  {heroIdx === i && iframeLoaded && !heroPaused && (
-                    <span className="tab-progress" key={`${d.slug}-progress`} aria-hidden="true" />
-                  )}
-                </button>
-              ))}
+            <div className="showcase-footer">
+              <span>Direkt ausprobieren: Du kannst oben selbst scrollen &amp; klicken</span>
+              <span>Mit deinem Buchungslink · In 3 Werktagen online</span>
             </div>
           </div>
 
